@@ -7,8 +7,17 @@ import Footer from "../components/Footer";
 import WhatsAppButton from "../components/buttons/whats-app-button";
 import { posts } from "../data/posts";
 
+const SLUG_REDIRECTS = {
+    "como-calcular-margen-ganancia-negocio": "como-calcular-margen-ganancia-negocio-rd"
+};
+
 const BlogPost = () => {
     const { slug } = useParams();
+
+    if (slug && SLUG_REDIRECTS[slug]) {
+        return <Navigate to={`/blog/${SLUG_REDIRECTS[slug]}`} replace />;
+    }
+
     const post = posts.find((p) => p.slug === slug);
     const helmetContext = {};
 

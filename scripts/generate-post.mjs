@@ -20,24 +20,103 @@ const TOPICS = [
   { category: "En RD", topic: "Cómo evitar multas de la DGII con una buena gestión fiscal" },
   { category: "Cómo lo hago", topic: "Cómo gestionar devoluciones y cambios en ProVenta" },
   { category: "Finanzas", topic: "Cómo fijar precios competitivos sin perder rentabilidad" },
-  { category: "En RD", topic: "Ventajas de los comprobantes fiscales electrónicos para PyMEs dominicanas" }
+  { category: "En RD", topic: "Ventajas de los comprobantes fiscales electrónicos para PyMEs dominicanas" },
+  // Nuevos temas para ampliar el catálogo y evitar saturación
+  { category: "Cómo lo hago", topic: "Cómo gestionar el inventario por lotes y fechas de vencimiento en ProVenta" },
+  { category: "Finanzas", topic: "Estrategias para reducir el inventario muerto o de lenta rotación en tu negocio" },
+  { category: "En RD", topic: "Comprobantes de compras y gastos menores (NCF B11 y B13) en República Dominicana" },
+  { category: "Cómo lo hago", topic: "Cómo imprimir etiquetas de código de barras desde tu sistema POS" },
+  { category: "Finanzas", topic: "Cómo calcular el punto de equilibrio para saber cuánto necesitas vender cada mes" },
+  { category: "En RD", topic: "Retenciones de ITBIS y del Impuesto Sobre la Renta (ISR) para pequeños comerciantes" },
+  { category: "Cómo lo hago", topic: "Cómo aplicar descuentos y promociones en caja sin descuadrar el inventario" },
+  { category: "Finanzas", topic: "Importancia de separar las finanzas personales de las finanzas del negocio" },
+  { category: "En RD", topic: "Obligaciones laborales y TSS: lo que un emprendedor en RD debe saber antes de contratar" },
+  { category: "Cómo lo hago", topic: "Cómo configurar permisos de cajeros para evitar fraudes en el punto de venta" },
+  { category: "Finanzas", topic: "Cómo auditar la caja y detectar fugas de dinero en tu negocio comercial" },
+  { category: "En RD", topic: "Cómo preparar el formato de envío de datos 606 y 607 para la DGII sin errores" },
+  { category: "Cómo lo hago", topic: "Cómo gestionar cuentas por cobrar y ventas a crédito en ProVenta" },
+  { category: "Finanzas", topic: "Mejores prácticas para negociar plazos y precios con distribuidores y suplidores" },
+  { category: "En RD", topic: "Transformación digital para colmados, minimarkets y tiendas de conveniencia en RD" }
 ];
 
-// 1. Lee o crea topic-index.json
+// 1. Cargar posts actuales para verificar temas ya tratados
+const postsFile = path.join(ROOT, 'src/data/posts.js');
+const currentSource = fs.readFileSync(postsFile, 'utf8');
+
+const tempFileInit = path.join(__dirname, `_temp_posts_init_${Date.now()}.mjs`);
+fs.writeFileSync(tempFileInit, currentSource);
+const { posts: existingPosts } = await import(tempFileInit);
+fs.unlinkSync(tempFileInit);
+
+// 2. Lee o crea topic-index.json y buscar el siguiente tema no cubierto
 const indexFile = path.join(__dirname, 'topic-index.json');
 let indexData = { index: 0 };
 if (fs.existsSync(indexFile)) {
   indexData = JSON.parse(fs.readFileSync(indexFile, 'utf8'));
 }
-const currentIndex = indexData.index % TOPICS.length;
-const { category, topic } = TOPICS[currentIndex];
 
-// 2. Construir la fecha
+// Función para normalizar texto para comparación
+function normalizeText(text) {
+  return text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]/g, " ")
+    .trim();
+}
+
+// Comprobar si un tema ya está cubierto en los posts existentes
+function isTopicAlreadyCovered(topicStr, posts) {
+  const normTopic = normalizeText(topicStr);
+  const words = normTopic.split(/\s+/).filter(w => w.length > 3 && !['como', 'para', 'este', 'esta', 'todo', 'sobre'].includes(w));
+  
+  return posts.some(p => {
+    const normTitle = normalizeText(p.title);
+    const normSlug = normalizeText(p.slug.replace(/-/g, ' '));
+    
+    // Si contiene la frase casi completa o la mayoría de palabras clave del tema
+    if (normTitle.includes(normTopic) || normSlug.includes(normTopic)) return true;
+    
+    const matchingWords = words.filter(w => normTitle.includes(w) || normSlug.includes(w));
+    return matchingWords.length >= Math.max(3, Math.ceil(words.length * 0.75));
+  });
+}
+
+// Buscar el siguiente índice que no esté repetido
+let targetIndex = indexData.index;
+let selectedTopicObj = null;
+let attempts = 0;
+
+while (attempts < TOPICS.length) {
+  const candidate = TOPICS[targetIndex % TOPICS.length];
+  if (!isTopicAlreadyCovered(candidate.topic, existingPosts)) {
+    selectedTopicObj = candidate;
+    break;
+  } else {
+    console.log(`⏩ Saltando tema ya existente: "${candidate.topic}"`);
+    targetIndex++;
+    attempts++;
+  }
+}
+
+if (!selectedTopicObj) {
+  console.log("ℹ️ Todos los temas predefinidos ya fueron publicados en el blog.");
+  console.log("Generando dinámicamente un tema nuevo que no se haya tratado aún...");
+  selectedTopicObj = {
+    category: "Finanzas",
+    topic: "Estrategias avanzadas de rentabilidad y gestión comercial para PyMEs dominicanas"
+  };
+}
+
+const { category, topic } = selectedTopicObj;
+console.log(`📌 Seleccionado para generar (índice ${targetIndex}): "${topic}" (${category})`);
+
+// 3. Construir la fecha
 const today = new Date();
 const months = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const dateStr = `${today.getDate()} de ${months[today.getMonth()]}, ${today.getFullYear()}`;
 
-// 3. Imagen por defecto según categoría
+// 4. Imagen por defecto según categoría
 const imageMap = {
   "Cómo lo hago": "/assets/img/blog/default-como-lo-hago.jpg",
   "Finanzas": "/assets/img/blog/default-finanzas.jpg",
@@ -45,9 +124,12 @@ const imageMap = {
 };
 const imageDefault = imageMap[category] || "/assets/img/blog/default-como-lo-hago.jpg";
 
-// 4. Llamar a Gemini API
+// 5. Llamar a Gemini API
 const apiKey = process.env.GEMINI_API_KEY;
 if (!apiKey) throw new Error('GEMINI_API_KEY no está definida');
+
+const existingSlugs = existingPosts.map(p => p.slug).join(', ');
+const existingTitles = existingPosts.map(p => `"${p.title}"`).slice(0, 15).join(', ');
 
 const prompt = `Eres un experto en SEO, redacción comercial y tecnología para pequeñas y medianas empresas en República Dominicana. 
 Escribe un artículo de blog completo en español (dominicano, natural y amigable) sobre el siguiente tema: "${topic}"
@@ -55,9 +137,15 @@ Escribe un artículo de blog completo en español (dominicano, natural y amigabl
 El artículo es para el blog de ProVenta, un software POS (punto de venta) dominicano para Windows y Android (https://www.proventa.app).
 Categoría del artículo: "${category}"
 
+IMPORTANTE - EVITAR DUPLICADOS SEO:
+Ya existen artículos con los siguientes slugs y títulos en el blog:
+Slugs existentes: ${existingSlugs}
+Títulos existentes: ${existingTitles}
+El slug generado DEBE SER ÚNICO y no coincidir con ninguno de los anteriores.
+
 Devuelve ÚNICAMENTE un JSON válido con este formato exacto (sin markdown, sin texto extra antes o después):
 {
-  "slug": "url-amigable-en-minusculas-con-guiones",
+  "slug": "url-amigable-en-minusculas-con-guiones-unica",
   "title": "Título completo del artículo aquí",
   "metaTitle": "Título SEO impactante con ProVenta (máx 60 caracteres)",
   "metaDescription": "Meta descripción atractiva con llamado a la acción (máx 155 caracteres)",
@@ -68,6 +156,44 @@ Devuelve ÚNICAMENTE un JSON válido con este formato exacto (sin markdown, sin 
   "category": "${category}",
   "image": "${imageDefault}",
   "schemaJsonLd": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://www.proventa.app/blog/{slug}/"
+    },
+    "headline": "{title}",
+    "description": "{metaDescription}",
+    "image": ["https://www.proventa.app${imageDefault}"],
+    "datePublished": "${dateStr}",
+    "author": {
+      "@type": "Organization",
+      "name": "Equipo ProVenta",
+      "url": "https://www.proventa.app"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "ProVenta",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.proventa.app/assets/img/logo-bg-black.png"
+      }
+    }
+  },
+  "content": "<p>Contenido HTML completo aquí...</p>"
+}
+
+Requisitos del contenido:
+- Slug en minúsculas separado por guiones (sin tildes ni caracteres especiales) y ABSOLUTAMENTE ÚNICO.
+- metaTitle no debe superar los 60 caracteres.
+- metaDescription no debe superar los 155 caracteres e incluir una llamada a la acción.
+- keywords debe contener entre 3 y 5 palabras clave relevantes para búsquedas en RD.
+- imageKeywords debe ser una cadena breve en INGLÉS (2 a 4 palabras clave visuales, ej. 'retail point of sale store', 'financial accounting money', 'inventory warehouse shelves') adecuada para buscar una fotografía en Unsplash.
+- schemaJsonLd debe ser un objeto válido BlogPosting con los datos reales completados.
+- El contenido HTML debe tener entre 600-900 palabras con etiquetas h3, p, ul/li, mencionando ProVenta naturalmente 2-3 veces.
+- NO incluir h1 ni h2 en content.`;
+
+console.log(`🔄 Generando post sobre: "${topic}" (${category})`);
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "mainEntityOfPage": {
@@ -219,93 +345,91 @@ if (!jsonMatch) {
 
 const newPost = JSON.parse(jsonMatch[0]);
 
-// 5. Resolución Dinámica de Imágenes (Manuales vs Unsplash vs Fallback)
-async function resolvePostImage(post) {
-  const isManual = post.category === "Cómo lo hago" || post.title.toLowerCase().includes("cómo") || post.slug.startsWith("como-");
+// 5. Resolución Dinámica y Variada de Imágenes (Sin repetición)
+async function resolvePostImage(post, existingPosts) {
+  // Historial de imágenes usadas recientemente (últimos 10 artículos)
+  const recentImages = (existingPosts || []).slice(0, 10).map(p => p.image).filter(Boolean);
 
-  // Estrategia A: Si es un Manual de Uso / Cómo lo hago -> Usar capturas reales de ProVenta
-  if (isManual) {
-    const manualScreenshotsDir = path.join(ROOT, 'public/assets/img/blog/manuales');
-    if (fs.existsSync(manualScreenshotsDir)) {
-      const files = fs.readdirSync(manualScreenshotsDir).filter(f => /\.(png|jpe?g|webp)$/i.test(f));
-      if (files.length > 0) {
-        // Seleccionar una captura del folder según el slug/índice
-        const chosen = files[Math.abs(post.slug.split('').reduce((acc, c) => acc + c.charCodeAt(0), 0)) % files.length];
-        console.log(`📸 Manual detectado: usando captura local dedicada: /assets/img/blog/manuales/${chosen}`);
-        return `/assets/img/blog/manuales/${chosen}`;
-      }
-    }
+  // Pool A: Capturas de manuales y software POS (únicamente para guías prácticas "Cómo lo hago" del software)
+  const manualPool = [
+    "/assets/img/blog/manuales/cierre_caja.png",
+    "/assets/img/blog/manuales/crear_factura_en_dolares.png",
+    "/assets/img/blog/manuales/ffbb5faf5fef644dbdde6b210b86744.png",
+    "/assets/img/blog/manuales/registro_impuestos.png",
+    "/assets/img/blog/configuracion-productos-teclas-rapidas.png",
+    "/assets/img/android/pantalla_generar_nueva_factura_android.jpeg",
+    "/assets/img/android/factura_detalle_android.jpeg",
+    "/assets/img/android/listado_productos_con_imagenes.jpeg",
+    "/assets/img/android/dashboard_android_kpis.jpeg",
+    "/assets/img/android/opciones_imprimir_android_pdf_impresora_compartir.jpeg",
+    "/assets/img/pantalla_facturacion.png",
+    "/assets/img/pantalla_facturacion_claro.png",
+    "/assets/img/factura-vista-previa.png",
+    "/assets/img/inventario.png",
+    "/assets/img/dashboard.png"
+  ];
 
-    // Si aún no hay imágenes en manuales/, usar capturas oficiales de la app Android/POS existentes
-    const appScreenshots = [
-      '/assets/img/blog/configuracion-productos-teclas-rapidas.png',
-      '/assets/img/android/pantalla_generar_nueva_factura_android.jpeg',
-      '/assets/img/android/factura_detalle_android.jpeg',
-      '/assets/img/android/listado_productos_con_imagenes.jpeg',
-      '/assets/img/android/dashboard_android_kpis.jpeg',
-      '/assets/img/android/opciones_imprimir_android_pdf_impresora_compartir.jpeg'
-    ];
-    const availableAppShots = appScreenshots.filter(p => fs.existsSync(path.join(ROOT, 'public', p.replace(/^\//, ''))));
-    if (availableAppShots.length > 0) {
-      const selectedShot = availableAppShots[Math.abs(post.slug.split('').reduce((acc, c) => acc + c.charCodeAt(0), 0)) % availableAppShots.length];
-      console.log(`📸 Manual detectado: usando captura de interfaz de ProVenta: ${selectedShot}`);
-      return selectedShot;
-    }
-  }
+  // Pool B: Finanzas, rentabilidad, contabilidad, precios, flujo de caja
+  const financePool = [
+    "/assets/img/blog/01.jpg",
+    "/assets/img/blog/03.jpg",
+    "/assets/img/blog/05.jpg",
+    "/assets/img/blog/07.jpg",
+    "/assets/img/facturacion_pos.png",
+    "/assets/img/facturacion_para_pymes_de_productos_y_servicios.png",
+    "/assets/img/android/dashboard_android_kpis.jpeg",
+    "/assets/img/dashboard.png"
+  ];
 
-  // Estrategia B: Artículos generales (Finanzas, En RD, etc.) -> Buscar en Unsplash API y descargar localmente
-  const unsplashAccessKey = process.env.UNSPLASH_ACCESS_KEY;
-  const searchTerms = post.imageKeywords || (post.category === "Finanzas" ? "finance business accounting money" : "business retail store commerce");
+  // Pool C: Negocios en RD, DGII, e-CF, comercios dominicanos
+  const dominicanBizPool = [
+    "/assets/img/colmados.jpg",
+    "/assets/img/supermercados_pos_high.png",
+    "/assets/img/ferreteria_pos_high.png",
+    "/assets/img/autopartes.jpg",
+    "/assets/img/autopartes_pos_high.png",
+    "/assets/img/salon_pos_high.png",
+    "/assets/img/spa.jpg",
+    "/assets/img/blog/02.jpg",
+    "/assets/img/blog/04.jpg",
+    "/assets/img/blog/06.jpg",
+    "/assets/img/blog/08.jpg",
+    "/assets/img/blog/09.jpg"
+  ];
 
-  if (unsplashAccessKey) {
-    try {
-      console.log(`🔍 Buscando imagen en Unsplash para términos: "${searchTerms}"...`);
-      const unsplashUrl = `https://api.unsplash.com/search/photos?page=1&per_page=1&orientation=landscape&query=${encodeURIComponent(searchTerms)}&client_id=${unsplashAccessKey}`;
-      const unsplashRes = await fetch(unsplashUrl);
-
-      if (unsplashRes.ok) {
-        const unsplashData = await unsplashRes.json();
-        const photo = unsplashData.results && unsplashData.results[0];
-        if (photo && photo.urls && (photo.urls.regular || photo.urls.small)) {
-          const downloadUrl = photo.urls.regular || photo.urls.small;
-          const imageFileName = `${post.slug}-${Date.now()}.jpg`;
-          const localDestDir = path.join(ROOT, 'public/assets/img/blog/generated');
-          fs.mkdirSync(localDestDir, { recursive: true });
-          const localFilePath = path.join(localDestDir, imageFileName);
-
-          console.log(`⬇️ Descargando imagen de Unsplash a almacenamiento local: ${imageFileName}...`);
-          const imgBlobRes = await fetch(downloadUrl);
-          if (imgBlobRes.ok) {
-            const buffer = Buffer.from(await imgBlobRes.arrayBuffer());
-            fs.writeFileSync(localFilePath, buffer);
-            const publicPath = `/assets/img/blog/generated/${imageFileName}`;
-            console.log(`✅ Imagen descargada y guardada con éxito: ${publicPath}`);
-            return publicPath;
-          }
-        }
-      } else {
-        console.warn(`⚠️ Unsplash API respondió con error ${unsplashRes.status}`);
-      }
-    } catch (unsplashErr) {
-      console.warn(`⚠️ Error conectando con Unsplash API: ${unsplashErr.message}`);
-    }
+  // Determinar el pool correspondiente
+  let candidatePool = [];
+  if (post.category === "Cómo lo hago") {
+    candidatePool = manualPool;
+  } else if (post.category === "Finanzas") {
+    candidatePool = financePool;
   } else {
-    console.log(`ℹ️ UNSPLASH_ACCESS_KEY no configurada. Usando fallback local para ${post.category}.`);
+    candidatePool = dominicanBizPool;
   }
 
-  // Estrategia C: Fallback por categoría garantizado (evita imágenes rotas)
-  const categoryFallbacks = {
-    "Cómo lo hago": "/assets/img/blog/default-como-lo-hago.jpg",
-    "Finanzas": "/assets/img/blog/default-finanzas.jpg",
-    "En RD": "/assets/img/blog/default-en-rd.jpg"
-  };
-  const fallback = categoryFallbacks[post.category] || "/assets/img/blog/default-como-lo-hago.jpg";
-  console.log(`🛡️ Usando imagen de respaldo por categoría: ${fallback}`);
-  return fallback;
+  // Filtrar solo las imágenes que realmente existan en el disco
+  const availableImages = candidatePool.filter(imgPath => {
+    const fullDiskPath = path.join(ROOT, 'public', imgPath.replace(/^\//, ''));
+    return fs.existsSync(fullDiskPath);
+  });
+
+  if (availableImages.length > 0) {
+    // Priorizar imágenes que NO se hayan usado en los últimos posts
+    const unusedImages = availableImages.filter(img => !recentImages.includes(img));
+    const poolToSelectFrom = unusedImages.length > 0 ? unusedImages : availableImages;
+
+    // Seleccionar determinísticamente según el slug para mantener consistencia, o la que tenga menos usos
+    const slugHash = Math.abs(post.slug.split('').reduce((acc, c) => acc + c.charCodeAt(0), 0));
+    const selected = poolToSelectFrom[slugHash % poolToSelectFrom.length];
+    console.log(`🎨 Imagen seleccionada del pool (${post.category}): ${selected} (de ${poolToSelectFrom.length} opciones disponibles sin repetición)`);
+    return selected;
+  }
+
+  return "/assets/img/blog/01.jpg";
 }
 
 // Asignar imagen resuelta al nuevo post
-newPost.image = await resolvePostImage(newPost);
+newPost.image = await resolvePostImage(newPost, existingPosts);
 
 // Actualizar imagen dentro de schemaJsonLd para concordancia SEO
 if (newPost.schemaJsonLd) {
@@ -337,15 +461,14 @@ function serializePost(post) {
   }`;
 }
 
-// 6. Leer posts actuales importándolos como módulo
-const postsFile = path.join(ROOT, 'src/data/posts.js');
-const currentSource = fs.readFileSync(postsFile, 'utf8');
-
-// Escribir un archivo temporal ES module para importar los posts actuales
-const tempFile = path.join(__dirname, `_temp_posts_${Date.now()}.mjs`);
-fs.writeFileSync(tempFile, currentSource);
-const { posts: existingPosts } = await import(tempFile);
-fs.unlinkSync(tempFile);
+// 6. Verificar que el nuevo slug no exista ya; si existe, agregar sufijo único
+let finalSlug = newPost.slug;
+if (existingPosts.some(p => p.slug === finalSlug)) {
+  const salt = Date.now().toString().slice(-4);
+  finalSlug = `${finalSlug}-${salt}`;
+  newPost.slug = finalSlug;
+  console.log(`⚠️ Slug ya existía, ajustado a: ${finalSlug}`);
+}
 
 const allPosts = [newPost, ...existingPosts];
 
@@ -354,7 +477,7 @@ const newContent = `export const posts = [\n${allPosts.map(serializePost).join('
 fs.writeFileSync(postsFile, newContent, 'utf8');
 
 // 7. Actualizar topic-index
-fs.writeFileSync(indexFile, JSON.stringify({ index: indexData.index + 1 }, null, 2));
+fs.writeFileSync(indexFile, JSON.stringify({ index: targetIndex + 1 }, null, 2));
 
 console.log(`✅ Post generado: ${newPost.title}`);
 console.log(`📂 Categoría: ${newPost.category}`);

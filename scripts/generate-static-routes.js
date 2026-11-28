@@ -124,6 +124,35 @@ async function run() {
 
   console.log(`Generated ${allRoutes.length} static route entries (including ${posts.length} blog posts).`);
 
+  // 1.1 Rutas de redirección SEO para evitar duplicados o páginas canibalizadas
+  const redirects = [
+    {
+      from: "blog/como-calcular-margen-ganancia-negocio",
+      to: "https://www.proventa.app/blog/como-calcular-margen-ganancia-negocio-rd/",
+      title: "Cómo calcular el margen de ganancia real en tu negocio | ProVenta"
+    }
+  ];
+
+  for (const redir of redirects) {
+    const redirHtml = `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>${redir.title}</title>
+  <link rel="canonical" href="${redir.to}">
+  <meta http-equiv="refresh" content="0; url=${redir.to}">
+  <script>window.location.replace("${redir.to}");</script>
+</head>
+<body>
+  <p>Redirigiendo a <a href="${redir.to}">${redir.to}</a>...</p>
+</body>
+</html>`;
+    const redirDest = path.join(buildDir, ...redir.from.split("/"));
+    fs.mkdirSync(redirDest, { recursive: true });
+    fs.writeFileSync(path.join(redirDest, "index.html"), redirHtml, "utf8");
+    console.log(`🔀 Redirección estática generada: /${redir.from}/ -> ${redir.to}`);
+  }
+
   // 2. Generar/Actualizar sitemap.xml automáticamente
   const today = new Date().toISOString().split("T")[0];
   let sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
