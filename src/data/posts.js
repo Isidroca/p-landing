@@ -1,5 +1,44 @@
 export const posts = [
   {
+    slug: "como-gestionar-lotes-y-fechas-de-vencimiento-en-proventa",
+    title: "Cómo gestionar el inventario por lotes y fechas de vencimiento en ProVenta",
+    metaTitle: "Gestiona lotes y vencimientos en ProVenta | Guía RD",
+    metaDescription: "Aprende a controlar los lotes y fechas de caducidad en tu negocio con ProVenta. Evita pérdidas y protege a tus clientes. ¡Lee la guía aquí!",
+    keywords: ["control de lotes","fechas de vencimiento","inventario ProVenta","sistema POS Republica Dominicana"],
+    excerpt: "Descubre cómo llevar un control exacto de tus productos perecederos por lotes y fechas de vencimiento usando ProVenta en tu negocio dominicano.",
+    date: "3 de diciembre, 2026",
+    category: "Cómo lo hago",
+    image: "/assets/img/pantalla_facturacion.png",
+    schemaJsonLd: {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://www.proventa.app/blog/como-gestionar-lotes-y-fechas-de-vencimiento-en-proventa/"
+      },
+      "headline": "Cómo gestionar el inventario por lotes y fechas de vencimiento en ProVenta",
+      "description": "Aprende a controlar los lotes y fechas de caducidad en tu negocio con ProVenta. Evita pérdidas y protege a tus clientes. ¡Lee la guía aquí!",
+      "image": [
+            "https://www.proventa.app/assets/img/pantalla_facturacion.png"
+      ],
+      "datePublished": "3 de diciembre, 2026",
+      "author": {
+            "@type": "Organization",
+            "name": "Equipo ProVenta",
+            "url": "https://www.proventa.app"
+      },
+      "publisher": {
+            "@type": "Organization",
+            "name": "ProVenta",
+            "logo": {
+                  "@type": "ImageObject",
+                  "url": "https://www.proventa.app/assets/img/logo-bg-black.png"
+            }
+      }
+},
+    content: `<p>En cualquier negocio dominicano que venda productos perecederos, como colmados, farmacias, reposterías o tiendas de cosméticos, el manejo del inventario es un reto constante. Que se te venza mercancía en la estantería es literalmente dinero que se va a la basura. Para evitar este dolor de cabeza y mantener la confianza de tus clientes, la mejor alternativa es organizar tu mercancía mediante el control por lotes y fechas de caducidad.</p><p>Si ya cuentas con un sistema en tu local, sabrás que llevar esto en una libreta o en un archivo de Excel descentralizado es una misión casi imposible cuando el negocio empieza a facturar duro. Por eso, hoy te mostramos cómo sacarle el máximo provecho a tu software favorito para mantener todo bajo control.</p><h3>Por qué es vital controlar los lotes en tu negocio</h3><p>Cuando recibes mercancía de tus suplidores, no todo viene del mismo envío. Registrar los productos por lotes te permite saber exactamente qué factura o pedido entró primero, cuánto costó y cuándo caduca. Esto te ayuda a aplicar la regla de oro del comercio: lo que entra primero, sale primero (método PEPS).</p><p>Además, si en algún momento un suplidor te avisa sobre un lote defectuoso, podrás rastrearlo de inmediato en tu inventario y retirarlo antes de que llegue a manos del consumidor final, evitando multas o problemas con ProConsumidor.</p><h3>Paso a paso para configurar lotes y vencimientos en ProVenta</h3><p>Implementar esta función en tu punto de venta es muy sencillo si sigues una rutina clara cada vez que llegue camión o pedido a tu almacén:</p><ul><li><strong>Al recibir la mercancía:</strong> Entra al módulo de compras o inventario en ProVenta y registra el producto indicando el número de lote que trae el empaque del fabricante.</li><li><strong>Asigna la fecha límite:</strong> Introduce con exactitud la fecha de vencimiento que figura en la caja o envase. El sistema se encargará de asociar estos datos al producto correspondiente.</li><li><strong>Venta en caja:</strong> Al momento de facturar, el sistema facilita la salida de los productos cuyas fechas estén más próximas a vencer, asegurando que la rotación sea impecable.</li></ul><h3>Consejos prácticos para evitar mermas por vencimiento</h3><p>Además de apoyarte en la tecnología, es importante que tú y tu equipo sigan ciertas buenas prácticas en el piso de venta:</p><ul><li><strong>Revisión semanal:</strong> Aunque el POS te avise, haz un recorrido visual por las estanterías al menos una vez por semana para reorganizar la mercancía y colocar alante lo que vence primero.</li><li><strong>Ofertas de salida rápida:</strong> Si notas que un lote está a pocas semanas de expirar, crea un special o descuento rápido en tu sistema para recuperar la inversión antes de perder el 100% del producto.</li><li><strong>Capacitación al personal:</strong> Asegúrate de que la persona que recibe la mercancía sepa exactamente dónde buscar el número de lote y cómo ingresarlo correctamente al sistema de Windows o Android.</li></ul><p>Mantener tu inventario al día no solo protege tu rentabilidad, sino que le da una imagen de profesionalismo y seguridad a tu negocio en la República Dominicana. Automatiza tus procesos hoy mismo con ProVenta y dile adiós a las pérdidas por mercancía vencida.</p>`
+  },
+  {
     slug: "ventajas-de-los-comprobantes-fiscales-electronicos-pymes-rd",
     title: "Ventajas de los comprobantes fiscales electrónicos para PyMEs dominicanas",
     metaTitle: "Comprobantes Fiscales Electrónicos PyMEs RD | ProVenta",
