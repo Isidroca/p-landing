@@ -23,7 +23,7 @@ const baseRoutes = [
   ["kiosko", "ProVenta Kiosko | POS para Tablet Android y Restaurantes", "Convierte una tablet Android en un punto de venta conectado a ProVenta. Toma pedidos, gestiona órdenes abiertas por mesa o barra y factura con comprobantes fiscales sin llenar tu negocio de computadoras.", "monthly", "0.9"],
   ["planes", "Planes y precios de ProVenta", "Conoce los planes de ProVenta para facturación, inventario y punto de venta en República Dominicana.", "monthly", "0.9"],
   ["blog", "Blog de facturación, inventario y negocios | ProVenta", "Consejos sobre facturación, inventario, ventas y gestión de negocios en República Dominicana.", "weekly", "0.8"],
-  ["registro", "Regístrate en ProVenta", "Crea tu cuenta de ProVenta y comienza a gestionar las ventas, el inventario y la facturación de tu negocio.", "monthly", "0.8"],
+  ["registro", "Empieza con ProVenta | Navegador o Windows", "Elige cómo quieres usar ProVenta: crea tu empresa desde tu navegador sin descargar nada o instala la aplicación para Windows.", "monthly", "0.8"],
   ["privacidad", "Política de privacidad | ProVenta", "Consulta la política de privacidad y tratamiento de datos de ProVenta.", "monthly", "0.5"],
   ["privacidad-meta", "Política de privacidad de Meta | ProVenta", "Consulta la política de privacidad aplicable a las integraciones de Meta de ProVenta.", "monthly", "0.5"],
 ];

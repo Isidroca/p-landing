@@ -15,9 +15,8 @@ import LandingConversion, { faqItems } from "../components/LandingConversion";
 function Index() {
   const navigate = useNavigate();
   const helmetContext = {};
-  const [version, setVersion] = useState("");
   const [appUrl, setAppUrl] = useState(
-    `https://s3.us-east-1.amazonaws.com/proventa.do/app/ProVenta.setup.${version}.exe`,
+    "https://files.proventa.do/downloads/ProVentaSetup.exe",
   );
 
   const heroImages = [
@@ -44,8 +43,9 @@ function Index() {
           throw new Error("Error al obtener la versión");
         }
         const data = await response.json();
-        setAppUrl(data.url_down);
-        setVersion(obtenerVersion(data.url_down));
+        if (typeof data.url_down === "string" && data.url_down.includes("files.proventa.do")) {
+          setAppUrl(data.url_down);
+        }
       } catch (error) {
         console.error("Error:", error);
       }
@@ -53,12 +53,6 @@ function Index() {
 
     fetchVersion();
   }, []); // Dependencias vacías para ejecutarse solo una vez al montar
-
-  function obtenerVersion(url) {
-    const regex = /ProVenta\.setup\.(\d+\.\d+\.\d+)\.exe/;
-    const coincidencia = url.match(regex);
-    return coincidencia ? coincidencia[1] : null;
-  }
 
   const download = async (e) => {
     e.preventDefault();
@@ -208,12 +202,12 @@ function Index() {
                   </div>
                   <div className="mt-3">
                     <Link
-                      to="/como-instalar-proventa/"
+                      to="/registro/"
                       className="d-inline-flex align-items-center gap-2 text-light opacity-60 small"
                       style={{ textDecoration: "none" }}
                     >
                       <i className="bx bx-info-circle fs-6" />
-                      ¿Cómo instalo ProVenta? Ver guía paso a paso
+                      Guía para empezar
                       <i className="bx bx-right-arrow-alt" />
                     </Link>
                   </div>

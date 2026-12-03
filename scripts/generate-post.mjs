@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import { fileURLToPath } from 'url';
+import { fileURLToPath, pathToFileURL } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
@@ -45,8 +45,12 @@ const currentSource = fs.readFileSync(postsFile, 'utf8');
 
 const tempFileInit = path.join(__dirname, `_temp_posts_init_${Date.now()}.mjs`);
 fs.writeFileSync(tempFileInit, currentSource);
-const { posts: existingPosts } = await import(tempFileInit);
-fs.unlinkSync(tempFileInit);
+let existingPosts = [];
+try {
+  ({ posts: existingPosts } = await import(pathToFileURL(tempFileInit).href));
+} finally {
+  if (fs.existsSync(tempFileInit)) fs.unlinkSync(tempFileInit);
+}
 
 // 2. Lee o crea topic-index.json y buscar el siguiente tema no cubierto
 const indexFile = path.join(__dirname, 'topic-index.json');
@@ -101,10 +105,11 @@ while (attempts < TOPICS.length) {
 
 if (!selectedTopicObj) {
   console.log("ℹ️ Todos los temas predefinidos ya fueron publicados en el blog.");
-  console.log("Generando dinámicamente un tema nuevo que no se haya tratado aún...");
+  console.log("Solicitando a Gemini un tema completamente nuevo que no se haya tratado aún...");
+  const fallbackCategories = ["Cómo lo hago", "Finanzas", "En RD"];
   selectedTopicObj = {
-    category: "Finanzas",
-    topic: "Estrategias avanzadas de rentabilidad y gestión comercial para PyMEs dominicanas"
+    category: fallbackCategories[targetIndex % fallbackCategories.length],
+    topic: "Un tema original y práctico sobre ventas, inventario, finanzas para PyMEs o facturación electrónica en República Dominicana que NO repita ninguno de los títulos existentes"
   };
 }
 
@@ -129,7 +134,7 @@ const apiKey = process.env.GEMINI_API_KEY;
 if (!apiKey) throw new Error('GEMINI_API_KEY no está definida');
 
 const existingSlugs = existingPosts.map(p => p.slug).join(', ');
-const existingTitles = existingPosts.map(p => `"${p.title}"`).slice(0, 15).join(', ');
+const existingTitles = existingPosts.map(p => `"${p.title}"`).join(', ');
 
 const prompt = `Eres un experto en SEO, redacción comercial y tecnología para pequeñas y medianas empresas en República Dominicana. 
 Escribe un artículo de blog completo en español (dominicano, natural y amigable) sobre el siguiente tema: "${topic}"
@@ -185,44 +190,6 @@ Devuelve ÚNICAMENTE un JSON válido con este formato exacto (sin markdown, sin 
 
 Requisitos del contenido:
 - Slug en minúsculas separado por guiones (sin tildes ni caracteres especiales) y ABSOLUTAMENTE ÚNICO.
-- metaTitle no debe superar los 60 caracteres.
-- metaDescription no debe superar los 155 caracteres e incluir una llamada a la acción.
-- keywords debe contener entre 3 y 5 palabras clave relevantes para búsquedas en RD.
-- imageKeywords debe ser una cadena breve en INGLÉS (2 a 4 palabras clave visuales, ej. 'retail point of sale store', 'financial accounting money', 'inventory warehouse shelves') adecuada para buscar una fotografía en Unsplash.
-- schemaJsonLd debe ser un objeto válido BlogPosting con los datos reales completados.
-- El contenido HTML debe tener entre 600-900 palabras con etiquetas h3, p, ul/li, mencionando ProVenta naturalmente 2-3 veces.
-- NO incluir h1 ni h2 en content.`;
-
-console.log(`🔄 Generando post sobre: "${topic}" (${category})`);
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    "mainEntityOfPage": {
-      "@type": "WebPage",
-      "@id": "https://www.proventa.app/blog/{slug}/"
-    },
-    "headline": "{title}",
-    "description": "{metaDescription}",
-    "image": ["https://www.proventa.app${imageDefault}"],
-    "datePublished": "${dateStr}",
-    "author": {
-      "@type": "Organization",
-      "name": "Equipo ProVenta",
-      "url": "https://www.proventa.app"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "ProVenta",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://www.proventa.app/assets/img/logo-bg-black.png"
-      }
-    }
-  },
-  "content": "<p>Contenido HTML completo aquí...</p>"
-}
-
-Requisitos del contenido:
-- Slug en minúsculas separado por guiones (sin tildes ni caracteres especiales).
 - metaTitle no debe superar los 60 caracteres.
 - metaDescription no debe superar los 155 caracteres e incluir una llamada a la acción.
 - keywords debe contener entre 3 y 5 palabras clave relevantes para búsquedas en RD.
@@ -468,6 +435,16 @@ if (existingPosts.some(p => p.slug === finalSlug)) {
   finalSlug = `${finalSlug}-${salt}`;
   newPost.slug = finalSlug;
   console.log(`⚠️ Slug ya existía, ajustado a: ${finalSlug}`);
+}
+
+// Sincronizar schemaJsonLd con los valores definitivos
+if (newPost.schemaJsonLd) {
+  newPost.schemaJsonLd.headline = newPost.title;
+  newPost.schemaJsonLd.description = newPost.metaDescription || newPost.excerpt;
+  newPost.schemaJsonLd.mainEntityOfPage = {
+    "@type": "WebPage",
+    "@id": `https://www.proventa.app/blog/${finalSlug}/`
+  };
 }
 
 const allPosts = [newPost, ...existingPosts];
