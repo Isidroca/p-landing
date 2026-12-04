@@ -1,5 +1,44 @@
 export const posts = [
   {
+    slug: "estrategias-reducir-inventario-muerto-negocio",
+    title: "Estrategias efectivas para reducir el inventario muerto en tu negocio",
+    metaTitle: "Reduce el Inventario Muerto en tu Negocio | ProVenta",
+    metaDescription: "Aprende a liquidar el inventario de lenta rotación y recuperar tu capital de trabajo. Descubre estrategias prácticas y optimiza tu POS hoy.",
+    keywords: ["inventario muerto","rotacion de inventario rd","gestion de stock pymes","capital de trabajo negocio"],
+    excerpt: "Tener mercancía estancada en el almacén equivale a tener billetes acumulando polvo. Descubre cómo liquidar el inventario de baja rotación y liberar flujo de caja.",
+    date: "4 de diciembre, 2026",
+    category: "Finanzas",
+    image: "/assets/img/facturacion_para_pymes_de_productos_y_servicios.png",
+    schemaJsonLd: {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://www.proventa.app/blog/estrategias-reducir-inventario-muerto-negocio/"
+      },
+      "headline": "Estrategias efectivas para reducir el inventario muerto en tu negocio",
+      "description": "Aprende a liquidar el inventario de lenta rotación y recuperar tu capital de trabajo. Descubre estrategias prácticas y optimiza tu POS hoy.",
+      "image": [
+            "https://www.proventa.app/assets/img/facturacion_para_pymes_de_productos_y_servicios.png"
+      ],
+      "datePublished": "4 de diciembre, 2026",
+      "author": {
+            "@type": "Organization",
+            "name": "Equipo ProVenta",
+            "url": "https://www.proventa.app"
+      },
+      "publisher": {
+            "@type": "Organization",
+            "name": "ProVenta",
+            "logo": {
+                  "@type": "ImageObject",
+                  "url": "https://www.proventa.app/assets/img/logo-bg-black.png"
+            }
+      }
+},
+    content: `<p>En cualquier negocio dominicano, desde una ferretería en Santiago hasta una tienda de ropa o colmado en Santo Domingo, hay una realidad dolorosa: la mercancía que no rota es dinero paralizado. A menudo vemos tramos llenos de productos que llevan meses intactos, ocupando espacio valioso y perdiendo vigencia. A esto se le conoce como <strong>inventario muerto</strong> o stock de lenta rotación.</p><p>Ese producto que compraste pensando que sería un éxito y que hoy nadie pide no solo representa una inversión estancada, sino también costos ocultos de almacenamiento, mermas por vencimiento o deterioro y, sobre todo, falta de liquidez inmediata para pagar suplidores o aprovechar nuevas oportunidades de compra.</p><h3>¿Por qué se acumula mercancía sin salida en tu negocio?</h3><p>Antes de implementar soluciones, conviene entender las causas principales detrás de este problema común:</p><ul><li><strong>Compras impulsivas o sin datos:</strong> Adquirir grandes volúmenes únicamente por un descuento por cantidad, sin verificar si el cliente realmente demanda ese producto con frecuencia.</li><li><strong>Falta de visibilidad del movimiento de ventas:</strong> Operar a ciegas sin saber con exactitud cuáles artículos tienen semanas o meses sin registrar una sola factura.</li><li><strong>Cambios en los gustos o temporadas:</strong> Productos que tuvieron su auge en diciembre o en el regreso a clases y que quedaron varados el resto del año.</li><li><strong>Mala exhibición en tienda:</strong> Artículos colocados en esquinas oscuras o estantes fuera del campo visual del comprador.</li></ul><h3>1. Detecta los productos "hueso" mediante reportes de rotación</h3><p>No puedes solucionar lo que no mides. El primer paso para atacar el inventario inactivo es identificar con nombre y código qué productos están parados. En lugar de contar a ojo en el tramo, apóyate en tu sistema de punto de venta.</p><p>Con un software POS como <strong>ProVenta</strong>, puedes generar reportes de rotación y ventas por período en cuestión de segundos. La plataforma te muestra con precisión qué artículos no han tenido movimientos durante los últimos 30, 60 o 90 días. Al tener esta lista clara, dejas de adivinar y pasas a tomar decisiones financieras fundamentadas.</p><h3>2. Diseña combos y promociones cruzadas (Bundling)</h3><p>Una de las técnicas comerciales más efectivas para mover mercancía rezagada sin devaluar tu marca es agruparla con productos estrella o de alta demanda. Por ejemplo, si tienes estancadas esponjas especiales de limpieza en tu negocio, combínalas con el jabón o detergente más vendido a un precio especial por el paquete.</p><p>El cliente sentirá que se lleva una ganga y tú lograrás recuperar el costo del artículo inactivo mientras continúas generando margen positivo con el producto líder. Además, registrar estos combos promocionales en el POS agiliza el cobro en caja y evita discrepancias de inventario.</p><h3>3. Aplica liquidaciones escalonadas con sentido de urgencia</h3><p>Mantener un producto congelado esperando recuperar el 100% de la ganancia proyectada suele ser un error financiero. Cada mes que pasa, ese producto pierde valor. Es preferible recuperar el costo inicial o incluso asumir una pequeña pérdida controlada para transformar ese inventario en efectivo líquido.</p><ul><li><strong>Fase 1 (Descuento moderado):</strong> Aplica un 20% a 30% de descuento etiquetándolo como oferta de fin de mes.</li><li><strong>Fase 2 (Promociones 2x1 o Pague 2 y Lleve 3):</strong> Ideales para multiplicar el volumen de salida rápidamente.</li><li><strong>Fase 3 (Precio de costo):</strong> En productos obsoletos o cercanos a su fecha crítica, véndelos al costo directo. Recuerda: tener el dinero en la cuenta bancaria para reinvertirlo en mercancía de rápida salida siempre rinde más que un producto acumulando polvo en un rincón.</li></ul><h3>4. Negocia con tus proveedores o distribuidores</h3><p>En el comercio local dominicano, las relaciones con los suplidores son fundamentales. Si notas que una línea de productos no tuvo la acogida esperada poco después de recibirla, no esperes seis meses para actuar. Comunícate con tu representante de ventas y plantea alternativas:</p><ul><li>Cambio por otra línea de productos de mayor rotación pagando la diferencia si aplica.</li><li>Devolución por crédito a favor en la próxima compra formal.</li><li>Apoyo en material pop, exhibidores o promociones compartidas para impulsar la salida del lote.</li></ul><h3>5. Establece límites de stock y alertas automáticas de reorden</h3><p>Una vez limpies tus tramos y recuperes tu flujo de caja, la clave está en no repetir los mismos patrones de compra. Configura en <strong>ProVenta</strong> los niveles mínimos y máximos de inventario para cada producto o variante. De esta forma, el sistema te alertará automáticamente cuando un artículo realmente necesite reposición y evitará compras excesivas de productos que se mueven a paso lento.</p><p>Reducir el inventario muerto no se trata de liquidar a lo loco, sino de aplicar disciplina en la gestión de tus compras y apoyarte en herramientas tecnológicas que cuiden la salud financiera de tu empresa todos los días.</p>`
+  },
+  {
     slug: "como-gestionar-lotes-y-fechas-de-vencimiento-en-proventa",
     title: "Cómo gestionar el inventario por lotes y fechas de vencimiento en ProVenta",
     metaTitle: "Gestiona lotes y vencimientos en ProVenta | Guía RD",
