@@ -1,5 +1,122 @@
 export const posts = [
   {
+    slug: "guia-comprobantes-compras-gastos-menores-ncf-b11-b13",
+    title: "Guía de Comprobantes B11 y B13: Compras y Gastos Menores en RD",
+    metaTitle: "NCF B11 y B13: Compras y Gastos Menores en ProVenta",
+    metaDescription: "Aprende qué son los NCF B11 y B13 en RD, cuándo usarlos y cómo deducir tus gastos sin problemas con la DGII. ¡Optimiza tu negocio hoy!",
+    keywords: ["ncf b11 compras","ncf b13 gastos menores","comprobantes fiscales dgii","gastos menores rd"],
+    excerpt: "Aprende a utilizar correctamente los comprobantes B11 y B13 para registrar compras a informales y gastos menores de caja chica sin arriesgarte a multas de la DGII.",
+    date: "8 de diciembre, 2026",
+    category: "En RD",
+    image: "/assets/img/ferreteria_pos_high.png",
+    schemaJsonLd: {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://www.proventa.app/blog/guia-comprobantes-compras-gastos-menores-ncf-b11-b13/"
+      },
+      "headline": "Guía de Comprobantes B11 y B13: Compras y Gastos Menores en RD",
+      "description": "Aprende qué son los NCF B11 y B13 en RD, cuándo usarlos y cómo deducir tus gastos sin problemas con la DGII. ¡Optimiza tu negocio hoy!",
+      "image": [
+            "https://www.proventa.app/assets/img/ferreteria_pos_high.png"
+      ],
+      "datePublished": "8 de diciembre, 2026",
+      "author": {
+            "@type": "Organization",
+            "name": "Equipo ProVenta",
+            "url": "https://www.proventa.app"
+      },
+      "publisher": {
+            "@type": "Organization",
+            "name": "ProVenta",
+            "logo": {
+                  "@type": "ImageObject",
+                  "url": "https://www.proventa.app/assets/img/logo-bg-black.png"
+            }
+      }
+},
+    content: `<p>En el día a día de un negocio dominicano ocurren decenas de transacciones pequeñas o imprevistas: mandar a comprar botellones de agua al colmado de la esquina, pagarle a un técnico independiente por reparar un aire acondicionado o comprar insumos a un proveedor informal que no emite facturas con crédito fiscal. Muchos dueños de negocios cometen el error de pagar estas cosas en efectivo y botar el papelito, perdiendo la oportunidad de deducir esos gastos de sus impuestos o, peor aún, generando descuadres en su contabilidad.</p><p>Para resolver estas situaciones de manera legal y transparente ante la Dirección General de Impuestos Internos (DGII), existen dos tipos de comprobantes fiscales fundamentales: el <strong>NCF B11 (Comprobante de Compras)</strong> y el <strong>NCF B13 (Comprobante para Gastos Menores)</strong>. En esta guía te explicamos cómo utilizarlos correctamente en tu negocio.</p><h3>¿Qué es el Comprobante de Compras (NCF B11)?</h3><p>El comprobante tipo B11 es emitido por tu propia empresa cuando le compras bienes o servicios a personas físicas que no están registradas en la DGII como contribuyentes, o que no poseen talonarios de NCF autorizados. Es decir, en lugar de que el vendedor te entregue una factura, eres tú quien emite el documento para justificar la salida de dinero y reportar la compra.</p><p>Casos habituales donde debes emitir un B11:</p><ul><li>Pagos a albañiles, plomeros, electricistas o mecánicos informales que realizan trabajos de mantenimiento en tu local.</li><li>Adquisición de productos agrícolas o materias primas directamente a campesinos o productores no formalizados.</li><li>Servicios profesionales esporádicos brindados por personas físicas sin RNC activo.</li></ul><p>Es importante recordar que al emitir un B11 para justificar un servicio o compra a un particular, la ley tributaria dominicana exige que tu empresa aplique las retenciones correspondientes del Impuesto Sobre la Renta (ISR) y de ITBIS (si aplica), las cuales deberás ingresar al fisco en tu declaración mensual.</p><h3>¿Qué es el Comprobante de Gastos Menores (NCF B13)?</h3><p>El NCF tipo B13 está diseñado para sustentar pagos de bajo monto que se realizan para el funcionamiento operativo diario del negocio y donde resulta imposible o muy complejo obtener un comprobante con valor fiscal (B01). Generalmente estos gastos se cubren a través del fondo de caja chica.</p><p>Ejemplos comunes de uso del NCF B13:</p><ul><li>Pasajes de transporte público, motoconchos o envíos rápidos para diligencias del personal.</li><li>Compra de insumos de limpieza inmediata, botellones de agua, café y azúcar en establecimientos informales.</li><li>Reparaciones menores de emergencia que no superen los montos autorizados para gastos menudos.</li><li>Peajes de vehículos comerciales de la empresa.</li></ul><p>La DGII establece parámetros específicos sobre los límites de uso de los gastos menores. No debes utilizar el B13 para pagar compras recurrentes a proveedores habituales ni compras de inventario para la venta, ya que la administración tributaria podría rechazar esos gastos en una auditoría del formato 606.</p><h3>Diferencias clave entre el B11 y el B13</h3><p>Aunque ambos son comprobantes especiales que emite tu propia empresa, tienen propósitos fiscales muy distintos:</p><ul><li><strong>Beneficiario identificado vs. no identificado:</strong> En el B11 es obligatorio identificar con su cédula a la persona física que recibe el pago. En el B13, por tratarse de gastos menudos de consumo inmediato, se emite a nombre de la propia empresa como soporte interno de la caja chica.</li><li><strong>Retenciones impositivas:</strong> El B11 generalmente conlleva retención de ISR (por ejemplo, el 10% por honorarios o 2% por servicios técnicos) y retención del 100% del ITBIS facturado. El B13 no genera retenciones, pues se asume el gasto como un costo consumido en la operación diaria.</li><li><strong>Tipo de egreso:</strong> El B11 ampara servicios o compras sustanciales a terceros no registrados, mientras que el B13 solo respalda gastos menudos auxiliares.</li></ul><h3>Cómo llevar el control de estos egresos con ProVenta</h3><p>Tener un talonario de comprobantes no sirve de nada si tus cajeros o encargados de turno no registran las salidas de dinero al instante. Cuando sale efectivo de la gaveta para pagar un botellón de agua o un servicio rápido y no se anota, el cuadre de caja al final del día se convierte en un dolor de cabeza.</p><p>Con el sistema POS <strong>ProVenta</strong>, puedes gestionar las salidas de efectivo y gastos de caja chica en tiempo real tanto en Windows como en Android. Al registrar cada movimiento en <strong>ProVenta</strong> con su debida categoría (por ejemplo, 'Gasto Menor' o 'Servicio Externo'), tu cajero mantiene la gaveta cuadrada al centavo. Al final del período, tu contador podrá conciliar los desembolsos registrados en <strong>ProVenta</strong> con las secuencias emitidas de NCF B11 y B13, facilitando el llenado del reporte 606 de la DGII sin contratiempos.</p><h3>Buenas prácticas para blindar tu negocio ante la DGII</h3><p>Para mantener una contabilidad sana y evitar multas o reparos fiscales, asegúrate de solicitar a tiempo tus secuencias de B11 y B13 en la oficina virtual de la DGII. Establece una política estricta de caja chica: nadie puede sacar un peso sin un recibo firmado, y educa a tu equipo para exigir siempre factura formal cuando compren en establecimientos comerciales constituidos. Registrar tus gastos correctamente no solo te ahorra disgustos con las autoridades, sino que te permite ver con absoluta claridad la verdadera rentabilidad de tu negocio.</p>`
+  },
+  {
+    slug: "estrategias-reducir-inventario-muerto-negocio",
+    title: "Estrategias efectivas para reducir el inventario muerto en tu negocio",
+    metaTitle: "Reduce el Inventario Muerto en tu Negocio | ProVenta",
+    metaDescription: "Aprende a liquidar el inventario de lenta rotación y recuperar tu capital de trabajo. Descubre estrategias prácticas y optimiza tu POS hoy.",
+    keywords: ["inventario muerto","rotacion de inventario rd","gestion de stock pymes","capital de trabajo negocio"],
+    excerpt: "Tener mercancía estancada en el almacén equivale a tener billetes acumulando polvo. Descubre cómo liquidar el inventario de baja rotación y liberar flujo de caja.",
+    date: "4 de diciembre, 2026",
+    category: "Finanzas",
+    image: "/assets/img/facturacion_para_pymes_de_productos_y_servicios.png",
+    schemaJsonLd: {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://www.proventa.app/blog/estrategias-reducir-inventario-muerto-negocio/"
+      },
+      "headline": "Estrategias efectivas para reducir el inventario muerto en tu negocio",
+      "description": "Aprende a liquidar el inventario de lenta rotación y recuperar tu capital de trabajo. Descubre estrategias prácticas y optimiza tu POS hoy.",
+      "image": [
+            "https://www.proventa.app/assets/img/facturacion_para_pymes_de_productos_y_servicios.png"
+      ],
+      "datePublished": "4 de diciembre, 2026",
+      "author": {
+            "@type": "Organization",
+            "name": "Equipo ProVenta",
+            "url": "https://www.proventa.app"
+      },
+      "publisher": {
+            "@type": "Organization",
+            "name": "ProVenta",
+            "logo": {
+                  "@type": "ImageObject",
+                  "url": "https://www.proventa.app/assets/img/logo-bg-black.png"
+            }
+      }
+},
+    content: `<p>En cualquier negocio dominicano, desde una ferretería en Santiago hasta una tienda de ropa o colmado en Santo Domingo, hay una realidad dolorosa: la mercancía que no rota es dinero paralizado. A menudo vemos tramos llenos de productos que llevan meses intactos, ocupando espacio valioso y perdiendo vigencia. A esto se le conoce como <strong>inventario muerto</strong> o stock de lenta rotación.</p><p>Ese producto que compraste pensando que sería un éxito y que hoy nadie pide no solo representa una inversión estancada, sino también costos ocultos de almacenamiento, mermas por vencimiento o deterioro y, sobre todo, falta de liquidez inmediata para pagar suplidores o aprovechar nuevas oportunidades de compra.</p><h3>¿Por qué se acumula mercancía sin salida en tu negocio?</h3><p>Antes de implementar soluciones, conviene entender las causas principales detrás de este problema común:</p><ul><li><strong>Compras impulsivas o sin datos:</strong> Adquirir grandes volúmenes únicamente por un descuento por cantidad, sin verificar si el cliente realmente demanda ese producto con frecuencia.</li><li><strong>Falta de visibilidad del movimiento de ventas:</strong> Operar a ciegas sin saber con exactitud cuáles artículos tienen semanas o meses sin registrar una sola factura.</li><li><strong>Cambios en los gustos o temporadas:</strong> Productos que tuvieron su auge en diciembre o en el regreso a clases y que quedaron varados el resto del año.</li><li><strong>Mala exhibición en tienda:</strong> Artículos colocados en esquinas oscuras o estantes fuera del campo visual del comprador.</li></ul><h3>1. Detecta los productos "hueso" mediante reportes de rotación</h3><p>No puedes solucionar lo que no mides. El primer paso para atacar el inventario inactivo es identificar con nombre y código qué productos están parados. En lugar de contar a ojo en el tramo, apóyate en tu sistema de punto de venta.</p><p>Con un software POS como <strong>ProVenta</strong>, puedes generar reportes de rotación y ventas por período en cuestión de segundos. La plataforma te muestra con precisión qué artículos no han tenido movimientos durante los últimos 30, 60 o 90 días. Al tener esta lista clara, dejas de adivinar y pasas a tomar decisiones financieras fundamentadas.</p><h3>2. Diseña combos y promociones cruzadas (Bundling)</h3><p>Una de las técnicas comerciales más efectivas para mover mercancía rezagada sin devaluar tu marca es agruparla con productos estrella o de alta demanda. Por ejemplo, si tienes estancadas esponjas especiales de limpieza en tu negocio, combínalas con el jabón o detergente más vendido a un precio especial por el paquete.</p><p>El cliente sentirá que se lleva una ganga y tú lograrás recuperar el costo del artículo inactivo mientras continúas generando margen positivo con el producto líder. Además, registrar estos combos promocionales en el POS agiliza el cobro en caja y evita discrepancias de inventario.</p><h3>3. Aplica liquidaciones escalonadas con sentido de urgencia</h3><p>Mantener un producto congelado esperando recuperar el 100% de la ganancia proyectada suele ser un error financiero. Cada mes que pasa, ese producto pierde valor. Es preferible recuperar el costo inicial o incluso asumir una pequeña pérdida controlada para transformar ese inventario en efectivo líquido.</p><ul><li><strong>Fase 1 (Descuento moderado):</strong> Aplica un 20% a 30% de descuento etiquetándolo como oferta de fin de mes.</li><li><strong>Fase 2 (Promociones 2x1 o Pague 2 y Lleve 3):</strong> Ideales para multiplicar el volumen de salida rápidamente.</li><li><strong>Fase 3 (Precio de costo):</strong> En productos obsoletos o cercanos a su fecha crítica, véndelos al costo directo. Recuerda: tener el dinero en la cuenta bancaria para reinvertirlo en mercancía de rápida salida siempre rinde más que un producto acumulando polvo en un rincón.</li></ul><h3>4. Negocia con tus proveedores o distribuidores</h3><p>En el comercio local dominicano, las relaciones con los suplidores son fundamentales. Si notas que una línea de productos no tuvo la acogida esperada poco después de recibirla, no esperes seis meses para actuar. Comunícate con tu representante de ventas y plantea alternativas:</p><ul><li>Cambio por otra línea de productos de mayor rotación pagando la diferencia si aplica.</li><li>Devolución por crédito a favor en la próxima compra formal.</li><li>Apoyo en material pop, exhibidores o promociones compartidas para impulsar la salida del lote.</li></ul><h3>5. Establece límites de stock y alertas automáticas de reorden</h3><p>Una vez limpies tus tramos y recuperes tu flujo de caja, la clave está en no repetir los mismos patrones de compra. Configura en <strong>ProVenta</strong> los niveles mínimos y máximos de inventario para cada producto o variante. De esta forma, el sistema te alertará automáticamente cuando un artículo realmente necesite reposición y evitará compras excesivas de productos que se mueven a paso lento.</p><p>Reducir el inventario muerto no se trata de liquidar a lo loco, sino de aplicar disciplina en la gestión de tus compras y apoyarte en herramientas tecnológicas que cuiden la salud financiera de tu empresa todos los días.</p>`
+  },
+  {
+    slug: "como-gestionar-lotes-y-fechas-de-vencimiento-en-proventa",
+    title: "Cómo gestionar el inventario por lotes y fechas de vencimiento en ProVenta",
+    metaTitle: "Gestiona lotes y vencimientos en ProVenta | Guía RD",
+    metaDescription: "Aprende a controlar los lotes y fechas de caducidad en tu negocio con ProVenta. Evita pérdidas y protege a tus clientes. ¡Lee la guía aquí!",
+    keywords: ["control de lotes","fechas de vencimiento","inventario ProVenta","sistema POS Republica Dominicana"],
+    excerpt: "Descubre cómo llevar un control exacto de tus productos perecederos por lotes y fechas de vencimiento usando ProVenta en tu negocio dominicano.",
+    date: "3 de diciembre, 2026",
+    category: "Cómo lo hago",
+    image: "/assets/img/pantalla_facturacion.png",
+    schemaJsonLd: {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://www.proventa.app/blog/como-gestionar-lotes-y-fechas-de-vencimiento-en-proventa/"
+      },
+      "headline": "Cómo gestionar el inventario por lotes y fechas de vencimiento en ProVenta",
+      "description": "Aprende a controlar los lotes y fechas de caducidad en tu negocio con ProVenta. Evita pérdidas y protege a tus clientes. ¡Lee la guía aquí!",
+      "image": [
+            "https://www.proventa.app/assets/img/pantalla_facturacion.png"
+      ],
+      "datePublished": "3 de diciembre, 2026",
+      "author": {
+            "@type": "Organization",
+            "name": "Equipo ProVenta",
+            "url": "https://www.proventa.app"
+      },
+      "publisher": {
+            "@type": "Organization",
+            "name": "ProVenta",
+            "logo": {
+                  "@type": "ImageObject",
+                  "url": "https://www.proventa.app/assets/img/logo-bg-black.png"
+            }
+      }
+},
+    content: `<p>En cualquier negocio dominicano que venda productos perecederos, como colmados, farmacias, reposterías o tiendas de cosméticos, el manejo del inventario es un reto constante. Que se te venza mercancía en la estantería es literalmente dinero que se va a la basura. Para evitar este dolor de cabeza y mantener la confianza de tus clientes, la mejor alternativa es organizar tu mercancía mediante el control por lotes y fechas de caducidad.</p><p>Si ya cuentas con un sistema en tu local, sabrás que llevar esto en una libreta o en un archivo de Excel descentralizado es una misión casi imposible cuando el negocio empieza a facturar duro. Por eso, hoy te mostramos cómo sacarle el máximo provecho a tu software favorito para mantener todo bajo control.</p><h3>Por qué es vital controlar los lotes en tu negocio</h3><p>Cuando recibes mercancía de tus suplidores, no todo viene del mismo envío. Registrar los productos por lotes te permite saber exactamente qué factura o pedido entró primero, cuánto costó y cuándo caduca. Esto te ayuda a aplicar la regla de oro del comercio: lo que entra primero, sale primero (método PEPS).</p><p>Además, si en algún momento un suplidor te avisa sobre un lote defectuoso, podrás rastrearlo de inmediato en tu inventario y retirarlo antes de que llegue a manos del consumidor final, evitando multas o problemas con ProConsumidor.</p><h3>Paso a paso para configurar lotes y vencimientos en ProVenta</h3><p>Implementar esta función en tu punto de venta es muy sencillo si sigues una rutina clara cada vez que llegue camión o pedido a tu almacén:</p><ul><li><strong>Al recibir la mercancía:</strong> Entra al módulo de compras o inventario en ProVenta y registra el producto indicando el número de lote que trae el empaque del fabricante.</li><li><strong>Asigna la fecha límite:</strong> Introduce con exactitud la fecha de vencimiento que figura en la caja o envase. El sistema se encargará de asociar estos datos al producto correspondiente.</li><li><strong>Venta en caja:</strong> Al momento de facturar, el sistema facilita la salida de los productos cuyas fechas estén más próximas a vencer, asegurando que la rotación sea impecable.</li></ul><h3>Consejos prácticos para evitar mermas por vencimiento</h3><p>Además de apoyarte en la tecnología, es importante que tú y tu equipo sigan ciertas buenas prácticas en el piso de venta:</p><ul><li><strong>Revisión semanal:</strong> Aunque el POS te avise, haz un recorrido visual por las estanterías al menos una vez por semana para reorganizar la mercancía y colocar alante lo que vence primero.</li><li><strong>Ofertas de salida rápida:</strong> Si notas que un lote está a pocas semanas de expirar, crea un special o descuento rápido en tu sistema para recuperar la inversión antes de perder el 100% del producto.</li><li><strong>Capacitación al personal:</strong> Asegúrate de que la persona que recibe la mercancía sepa exactamente dónde buscar el número de lote y cómo ingresarlo correctamente al sistema de Windows o Android.</li></ul><p>Mantener tu inventario al día no solo protege tu rentabilidad, sino que le da una imagen de profesionalismo y seguridad a tu negocio en la República Dominicana. Automatiza tus procesos hoy mismo con ProVenta y dile adiós a las pérdidas por mercancía vencida.</p>`
+  },
+  {
     slug: "ventajas-de-los-comprobantes-fiscales-electronicos-pymes-rd",
     title: "Ventajas de los comprobantes fiscales electrónicos para PyMEs dominicanas",
     metaTitle: "Comprobantes Fiscales Electrónicos PyMEs RD | ProVenta",
