@@ -71,9 +71,9 @@ const capabilities = [
   },
   {
     icon: "bx-layer",
-    title: "Entiende el contexto",
+    title: "Te ayuda según lo que estés haciendo",
     description:
-      "Comprende en qué parte del sistema estás trabajando para ofrecerte asistencia relevante.",
+      "Si estás facturando, revisando inventario o viendo tus ventas, Ema sabe en qué pantalla estás y te ayuda justo con eso.",
     status: "En producción",
     soon: false,
   },
@@ -188,7 +188,7 @@ function EmaSection({ headingAs = "h2", showPageLink = true }) {
             </p>
 
             <div className="ema-slogan mb-4">
-              <i className="bx bx-sparkles fs-5" aria-hidden="true"></i>
+              <i className="bi bi-stars fs-5" aria-hidden="true"></i>
               <span>Menos tareas. Más decisiones inteligentes.</span>
             </div>
 

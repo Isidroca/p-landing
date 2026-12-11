@@ -32,23 +32,6 @@ const Header = ({ dark = true }) => {
                                 <Link to="/" className="nav-link">Inicio</Link>
                             </li>
                             <li className="nav-item">
-                                <Link to="/ema/" className="nav-link d-inline-flex align-items-center gap-1">
-                                    <span>Ema IA</span>
-                                    <span
-                                        className="badge rounded-pill px-2 py-0"
-                                        style={{
-                                            fontSize: "0.65rem",
-                                            fontWeight: 700,
-                                            background: "linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%)",
-                                            color: "#ffffff",
-                                            lineHeight: 1.5
-                                        }}
-                                    >
-                                        Nuevo
-                                    </span>
-                                </Link>
-                            </li>
-                            <li className="nav-item">
                                 <Link to="/pos/" className="nav-link">POS</Link>
                             </li>
                             <li className="nav-item">

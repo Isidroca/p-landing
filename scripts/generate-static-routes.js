@@ -163,6 +163,11 @@ async function run() {
       from: "blog/como-calcular-margen-ganancia-negocio",
       to: "https://www.proventa.app/blog/como-calcular-margen-ganancia-negocio-rd/",
       title: "Cómo calcular el margen de ganancia real en tu negocio | ProVenta"
+    },
+    {
+      from: "blog/guia-comprobantes-compras-gastos-menores-ncf-b11-b13",
+      to: "https://www.proventa.app/blog/guia-comprobantes-electronicos-compras-gastos-menores-e41-e43/",
+      title: "Guía de Comprobantes Electrónicos E41 y E43: Compras y Gastos Menores en RD | ProVenta"
     }
   ];
 

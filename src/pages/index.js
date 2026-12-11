@@ -89,7 +89,7 @@ function Index() {
         <main className="page-wrapper" id="top">
           <Header />
           <section
-            className="home-hero dark-mode bg-dark position-relative overflow-hidden mb-4"
+            className="home-hero dark-mode bg-dark position-relative overflow-hidden"
             style={{
               minHeight: "85vh",
               display: "flex",
@@ -134,17 +134,6 @@ function Index() {
                       </span>
                       <span>Conoce a Ema · Tu asistente inteligente</span>
                       <i className="bx bx-down-arrow-alt ms-1 fs-6"></i>
-                    </a>
-                    <a
-                      href="https://app.proventa.do"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="badge bg-primary bg-opacity-20 text-white border border-primary border-opacity-30 px-3 py-2 rounded-pill text-decoration-none d-inline-flex align-items-center hero-badge-pulse"
-                      style={{ backdropFilter: "blur(10px)" }}
-                    >
-                      <span className="badge bg-primary text-white rounded-pill px-2 py-0-5 me-2 fw-bold" style={{ fontSize: "0.75rem" }}>¡NUEVO!</span>
-                      <span>Versión Web ya disponible · Usar en el navegador</span>
-                      <i className="bx bx-right-arrow-alt ms-1 fs-6"></i>
                     </a>
                     <div
                       className="badge rounded-pill d-none d-sm-inline-flex align-items-center px-3 py-2 text-white"
@@ -227,7 +216,7 @@ function Index() {
                       <span>15 días de prueba gratis</span>
                     </div>
                     <div className="d-flex align-items-center fs-sm text-light">
-                      <i className="bx bx-sparkles me-2 fs-5" style={{ color: "#a78bfa" }}></i>
+                      <i className="bi bi-stars me-2 fs-5" style={{ color: "#a78bfa" }}></i>
                       <span>Incluye Ema IA (15 consultas gratis)</span>
                     </div>
                   </div>
