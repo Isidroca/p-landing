@@ -10,6 +10,7 @@ const baseRoutes = [
   ["android", "ProVenta Mobile - POS para Android en República Dominicana", "Descarga ProVenta para Android. Factura, controla inventario, imprime recibos y gestiona tu negocio desde tu celular.", "monthly", "0.8"],
   ["como-instalar-proventa", "Cómo descargar e instalar ProVenta para Windows", "Aprende cómo descargar e instalar ProVenta para Windows y comienza a gestionar la facturación y el inventario de tu negocio.", "monthly", "0.8"],
   ["pos", "Punto de Venta POS - Rápido, Silencioso y Seguro | ProVenta", "Software Punto de Venta (POS) en República Dominicana: impresión silenciosa de tickets, integración con Verifones Azul y CardNET, autorización por PIN, arqueo ciego y Modo Caja.", "weekly", "0.9"],
+  ["ema", "Ema | Asistente Virtual con Inteligencia Artificial | ProVenta", "Conoce a Ema, el asistente virtual con inteligencia artificial integrado en ProVenta. Software de facturación, sistema POS y gestión de inventario con IA en República Dominicana.", "weekly", "0.9"],
   ["funcionalidades/pos", "Punto de Venta POS - Rápido, Silencioso y Seguro | ProVenta", "Software Punto de Venta (POS) en República Dominicana: impresión silenciosa de tickets, integración con Verifones Azul y CardNET, autorización por PIN, arqueo ciego y Modo Caja.", "monthly", "0.8"],
   ["funcionalidades/teclas-rapidas", "Teclas Rápidas para Facturación POS | ProVenta", "Agiliza las ventas de tu negocio con teclas rápidas para productos y facturación POS en ProVenta.", "monthly", "0.8"],
   ["funcionalidades/facturacion-electronica", "Facturación Electrónica e-CF con la DGII | ProVenta", "Emite comprobantes fiscales electrónicos e-CF integrados con la DGII desde ProVenta.", "monthly", "0.8"],
@@ -29,6 +30,32 @@ const baseRoutes = [
 ];
 
 const { pathToFileURL } = require("url");
+
+const SPANISH_MONTHS = {
+  enero: "01",
+  febrero: "02",
+  marzo: "03",
+  abril: "04",
+  mayo: "05",
+  junio: "06",
+  julio: "07",
+  agosto: "08",
+  septiembre: "09",
+  octubre: "10",
+  noviembre: "11",
+  diciembre: "12"
+};
+
+function toIsoDate(dateStr) {
+  if (!dateStr) return undefined;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return dateStr;
+  const match = dateStr.toLowerCase().match(/(\d{1,2})\s+de\s+([a-záéíóú]+),?\s+(\d{4})/);
+  if (!match) return dateStr;
+  const day = match[1].padStart(2, "0");
+  const month = SPANISH_MONTHS[match[2]];
+  const year = match[3];
+  return month ? `${year}-${month}-${day}` : dateStr;
+}
 
 // Cargar posts dinámicamente desde src/data/posts.js
 async function run() {
@@ -52,31 +79,37 @@ async function run() {
     const image = post.image && post.image.startsWith("http") ? post.image : `https://www.proventa.app${post.image}`;
     const canonical = `https://www.proventa.app/${route}/`;
 
-    const schemaData = post.schemaJsonLd || {
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": canonical
-      },
-      "headline": post.title,
-      "description": description,
-      "image": [image],
-      "datePublished": post.date,
-      "author": {
-        "@type": "Organization",
-        "name": "Equipo ProVenta",
-        "url": "https://www.proventa.app"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "ProVenta",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://www.proventa.app/assets/img/logo-bg-black.png"
+    const isoDate = toIsoDate(post.date);
+    const schemaData = post.schemaJsonLd
+      ? {
+          ...post.schemaJsonLd,
+          datePublished: toIsoDate(post.schemaJsonLd.datePublished) || isoDate
         }
-      }
-    };
+      : {
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": canonical
+          },
+          "headline": post.title,
+          "description": description,
+          "image": [image],
+          "datePublished": isoDate,
+          "author": {
+            "@type": "Organization",
+            "name": "Equipo ProVenta",
+            "url": "https://www.proventa.app"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "ProVenta",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://www.proventa.app/assets/img/logo-bg-black.png"
+            }
+          }
+        };
 
     allRoutes.push([
       route,

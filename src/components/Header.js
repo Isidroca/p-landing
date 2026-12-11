@@ -32,6 +32,23 @@ const Header = ({ dark = true }) => {
                                 <Link to="/" className="nav-link">Inicio</Link>
                             </li>
                             <li className="nav-item">
+                                <Link to="/ema/" className="nav-link d-inline-flex align-items-center gap-1">
+                                    <span>Ema IA</span>
+                                    <span
+                                        className="badge rounded-pill px-2 py-0"
+                                        style={{
+                                            fontSize: "0.65rem",
+                                            fontWeight: 700,
+                                            background: "linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%)",
+                                            color: "#ffffff",
+                                            lineHeight: 1.5
+                                        }}
+                                    >
+                                        Nuevo
+                                    </span>
+                                </Link>
+                            </li>
+                            <li className="nav-item">
                                 <Link to="/pos/" className="nav-link">POS</Link>
                             </li>
                             <li className="nav-item">
@@ -56,6 +73,7 @@ const Header = ({ dark = true }) => {
                                 </div>
 
                                 <ul className="dropdown-menu dropdown-menu-dark show-on-mobile" aria-labelledby="navbarDropdown">
+                                    <li><Link className="dropdown-item d-flex align-items-center justify-content-between" to="/ema/"><span>Ema (Asistente IA)</span><span className="badge rounded-pill ms-2" style={{ fontSize: "0.65rem", background: "#7c3aed" }}>Nuevo</span></Link></li>
                                     <li><Link className="dropdown-item" to="/pos/">Punto de Venta (POS)</Link></li>
                                     <li><Link className="dropdown-item" to="/funcionalidades/teclas-rapidas/">Teclas Rápidas (POS)</Link></li>
                                     <li><Link className="dropdown-item" to="/android/">Versión Android</Link></li>
@@ -69,9 +87,9 @@ const Header = ({ dark = true }) => {
                                     <li><a className="dropdown-item" href="/#modulos">Todos los módulos</a></li>
                                 </ul>
                             </li>
-                            {/* <li className="nav-item">
+                            <li className="nav-item">
                                 <Link className="nav-link" to="/planes/">Planes</Link>
-                            </li> */}
+                            </li>
                             <li className="nav-item">
                                 <Link className="nav-link" to="/blog/">Blog</Link>
                             </li>

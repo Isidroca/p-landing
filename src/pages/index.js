@@ -11,6 +11,7 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import LandingRedesign from "../components/LandingRedesign";
 import LandingConversion, { faqItems } from "../components/LandingConversion";
+import EmaSection from "../components/EmaSection";
 
 function Index() {
   const navigate = useNavigate();
@@ -64,16 +65,20 @@ function Index() {
   return (
     <HelmetProvider context={helmetContext}>
       <Helmet>
-        <title>ProVenta | Software de Facturación, POS e Inventario en RD</title>
+        <title>ProVenta | Software de Facturación, POS e Inventario con IA en RD</title>
         <meta
           name="description"
-          content="Software de facturación, POS e inventario para negocios en República Dominicana. Facturación electrónica DGII, multimoneda y aplicación Android."
+          content="Software de facturación con inteligencia artificial, sistema POS e inventario para negocios en República Dominicana. Conoce a Ema, tu asistente virtual de negocios."
+        />
+        <meta
+          name="keywords"
+          content="software de facturación con inteligencia artificial, sistema POS con inteligencia artificial, asistente virtual para negocios, gestión de inventario con inteligencia artificial, software empresarial con IA en República Dominicana, ProVenta, Ema"
         />
         <meta name="author" content="Isidro Calderon Abreu" />
         <link rel="canonical" href="https://www.proventa.app/" />
         <meta property="og:type" content="website" />
-        <meta property="og:title" content="ProVenta | Software de Facturación, POS e Inventario en RD" />
-        <meta property="og:description" content="Facturación electrónica DGII, POS, inventario, compras y aplicación Android para negocios dominicanos." />
+        <meta property="og:title" content="ProVenta | Software de Facturación, POS e Inventario con IA en RD" />
+        <meta property="og:description" content="Facturación electrónica DGII, sistema POS, inventario y Ema, tu asistente virtual con inteligencia artificial para negocios en República Dominicana." />
         <meta property="og:url" content="https://www.proventa.app/" />
         <meta name="twitter:card" content="summary_large_image" />
         <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"SoftwareApplication",name:"ProVenta",applicationCategory:"BusinessApplication",operatingSystem:"Windows, Android",url:"https://www.proventa.app/",description:"Software de facturación, POS e inventario para negocios en República Dominicana."})}</script>
@@ -108,6 +113,28 @@ function Index() {
               <div className="row align-items-center g-xl-5">
                 <div className="col-xl-5 col-lg-5 text-center text-lg-start mb-5 mb-lg-0">
                   <div className="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start gap-2 mb-4 animate__animated animate__fadeInDown">
+                    <a
+                      href="#ema"
+                      className="badge text-white px-3 py-2 rounded-pill text-decoration-none d-inline-flex align-items-center"
+                      style={{
+                        background: "rgba(139, 92, 246, 0.2)",
+                        border: "1px solid rgba(167, 139, 250, 0.45)",
+                        backdropFilter: "blur(10px)"
+                      }}
+                    >
+                      <span
+                        className="badge rounded-pill px-2 py-0-5 me-2 fw-bold"
+                        style={{
+                          fontSize: "0.7rem",
+                          background: "linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%)",
+                          color: "#fff"
+                        }}
+                      >
+                        IA
+                      </span>
+                      <span>Conoce a Ema · Tu asistente inteligente</span>
+                      <i className="bx bx-down-arrow-alt ms-1 fs-6"></i>
+                    </a>
                     <a
                       href="https://app.proventa.do"
                       target="_blank"
@@ -198,6 +225,10 @@ function Index() {
                     <div className="d-flex align-items-center fs-sm text-light">
                       <i className="bx bx-check-circle text-success me-2 fs-5"></i>
                       <span>15 días de prueba gratis</span>
+                    </div>
+                    <div className="d-flex align-items-center fs-sm text-light">
+                      <i className="bx bx-sparkles me-2 fs-5" style={{ color: "#a78bfa" }}></i>
+                      <span>Incluye Ema IA (15 consultas gratis)</span>
                     </div>
                   </div>
                   <div className="mt-3">
@@ -304,6 +335,8 @@ function Index() {
           </section>
 
           <AndroidBanner />
+
+          <EmaSection headingAs="h2" showPageLink={true} />
 
           <hr />
           <section className="container py-5 my-lg-4 my-xl-5">
@@ -636,7 +669,7 @@ function Index() {
           </section>
 
           <LandingRedesign />
-          <LandingConversion onDownload={async (e) => download(e)} />
+          <LandingConversion />
 
           <section className="d-none container pb-5 pt-5 mb-md-0 mb-lg-0 mb-xl-0">
             <div className="row align-items-center pt-2 pb-3">

@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { Helmet } from "react-helmet";
 import { HelmetProvider } from "react-helmet-async";
+import { Link } from "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import WhatsAppButton from "../components/buttons/whats-app-button";
@@ -8,44 +9,6 @@ import ShareButton from "../components/buttons/share-button";
 
 const Planes = () => {
     const helmetContext = {};
-    const [version, setVersion] = useState("");
-    const [appUrl, setAppUrl] = useState(
-        `https://s3.us-east-1.amazonaws.com/proventa.do/app/ProVenta.setup.${version}.exe`
-    );
-
-    useEffect(() => {
-        const fetchVersion = async () => {
-            try {
-                const response = await fetch("https://core.proventa.do/api/version");
-                if (!response.ok) {
-                    throw new Error("Error al obtener la versión");
-                }
-                const data = await response.json();
-                setAppUrl(data.url_down);
-                setVersion(obtenerVersion(data.url_down));
-            } catch (error) {
-                console.error("Error:", error);
-            }
-        };
-
-        fetchVersion();
-    }, []);
-
-    function obtenerVersion(url) {
-        const regex = /ProVenta\.setup\.(\d+\.\d+\.\d+)\.exe/;
-        const coincidencia = url.match(regex);
-        return coincidencia ? coincidencia[1] : null;
-    }
-
-    const handleDownload = (e) => {
-        e.preventDefault();
-        const link = document.createElement('a');
-        link.href = appUrl;
-        link.download = `ProVenta.setup.${version}.exe`;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-    };
 
     return (
         <HelmetProvider context={helmetContext}>
@@ -94,13 +57,13 @@ const Planes = () => {
                                             RD$1,000
                                         </div>
                                         <div className="text-muted mb-4">por mes</div>
-                                        <button
-                                            onClick={handleDownload}
+                                        <Link
+                                            to="/registro/"
                                             className="btn btn-outline-primary btn-lg w-75"
                                         >
-                                            <i className="bx bx-cloud-download fs-5 lh-1 me-1"></i>
-                                            Descargar
-                                        </button>
+                                            <i className="bx bx-rocket fs-5 lh-1 me-1"></i>
+                                            Empezar gratis
+                                        </Link>
                                     </div>
                                 </div>
                             </div>
@@ -126,13 +89,13 @@ const Planes = () => {
                                             RD$1,800
                                         </div>
                                         <div className="opacity-70 mb-4">por mes</div>
-                                        <button
-                                            onClick={handleDownload}
+                                        <Link
+                                            to="/registro/"
                                             className="btn btn-light btn-lg w-75 shadow-sm"
                                         >
-                                            <i className="bx bx-cloud-download fs-5 lh-1 me-1"></i>
-                                            Descargar Gratis
-                                        </button>
+                                            <i className="bx bx-rocket fs-5 lh-1 me-1"></i>
+                                            Probar 15 días gratis
+                                        </Link>
                                     </div>
                                 </div>
                             </div>
@@ -155,13 +118,13 @@ const Planes = () => {
                                             RD$2,300
                                         </div>
                                         <div className="text-muted mb-4">por mes</div>
-                                        <button
-                                            onClick={handleDownload}
+                                        <Link
+                                            to="/registro/"
                                             className="btn btn-outline-primary btn-lg w-75"
                                         >
-                                            <i className="bx bx-cloud-download fs-5 lh-1 me-1"></i>
-                                            Descargar
-                                        </button>
+                                            <i className="bx bx-rocket fs-5 lh-1 me-1"></i>
+                                            Empezar gratis
+                                        </Link>
                                     </div>
                                 </div>
                             </div>

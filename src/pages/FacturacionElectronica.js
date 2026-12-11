@@ -729,9 +729,14 @@ const FacturacionElectronica = () => {
             </div>
             <p className="text-white opacity-60 mt-4 mb-0 small">
               ¿No tienes ProVenta aún?{" "}
-              <Link to="/" className="text-white fw-bold text-decoration-underline">
+              <a
+                href="https://app.proventa.do/#/register?utm_source=landing&utm_medium=cta&utm_campaign=facturacion_electronica"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white fw-bold text-decoration-underline"
+              >
                 Prueba gratis 15 días →
-              </Link>
+              </a>
             </p>
           </div>
         </section>

@@ -120,6 +120,7 @@ console.log(`📌 Seleccionado para generar (índice ${targetIndex}): "${topic}"
 const today = new Date();
 const months = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const dateStr = `${today.getDate()} de ${months[today.getMonth()]}, ${today.getFullYear()}`;
+const isoDateStr = today.toISOString().split('T')[0];
 
 // 4. Imagen por defecto según categoría
 const imageMap = {
@@ -170,7 +171,7 @@ Devuelve ÚNICAMENTE un JSON válido con este formato exacto (sin markdown, sin 
     "headline": "{title}",
     "description": "{metaDescription}",
     "image": ["https://www.proventa.app${imageDefault}"],
-    "datePublished": "${dateStr}",
+    "datePublished": "${isoDateStr}",
     "author": {
       "@type": "Organization",
       "name": "Equipo ProVenta",
@@ -441,6 +442,7 @@ if (existingPosts.some(p => p.slug === finalSlug)) {
 if (newPost.schemaJsonLd) {
   newPost.schemaJsonLd.headline = newPost.title;
   newPost.schemaJsonLd.description = newPost.metaDescription || newPost.excerpt;
+  newPost.schemaJsonLd.datePublished = isoDateStr;
   newPost.schemaJsonLd.mainEntityOfPage = {
     "@type": "WebPage",
     "@id": `https://www.proventa.app/blog/${finalSlug}/`

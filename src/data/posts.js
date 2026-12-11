@@ -21,7 +21,7 @@ export const posts = [
       "image": [
             "https://www.proventa.app/assets/img/blog/default-en-rd.jpg"
       ],
-      "datePublished": "17 de noviembre, 2026",
+      "datePublished": "2026-11-17",
       "author": {
             "@type": "Organization",
             "name": "Equipo ProVenta",
@@ -60,7 +60,7 @@ export const posts = [
       "image": [
             "https://www.proventa.app/assets/img/blog/manuales/ffbb5faf5fef644dbdde6b210b86744.png"
       ],
-      "datePublished": "13 de noviembre, 2026",
+      "datePublished": "2026-11-13",
       "author": {
             "@type": "Organization",
             "name": "Equipo ProVenta",
@@ -99,7 +99,7 @@ export const posts = [
       "image": [
             "https://www.proventa.app/assets/img/blog/manuales/crear_factura_en_dolares.png"
       ],
-      "datePublished": "6 de noviembre, 2026",
+      "datePublished": "2026-11-06",
       "author": {
             "@type": "Organization",
             "name": "Equipo ProVenta",
@@ -138,7 +138,7 @@ export const posts = [
       "image": [
             "https://www.proventa.app/assets/img/blog/manuales/crear_factura_en_dolares.png"
       ],
-      "datePublished": "6 de noviembre, 2026",
+      "datePublished": "2026-11-06",
       "author": {
             "@type": "Organization",
             "name": "Equipo ProVenta",
@@ -177,7 +177,7 @@ export const posts = [
       "image": [
             "https://www.proventa.app/assets/img/blog/default-finanzas.jpg"
       ],
-      "datePublished": "3 de noviembre, 2026",
+      "datePublished": "2026-11-03",
       "author": {
             "@type": "Organization",
             "name": "Equipo ProVenta",
@@ -216,7 +216,7 @@ export const posts = [
       "image": [
             "https://www.proventa.app/assets/img/blog/manuales/registro_impuestos.png"
       ],
-      "datePublished": "30 de octubre, 2026",
+      "datePublished": "2026-10-30",
       "author": {
             "@type": "Organization",
             "name": "Equipo ProVenta",
@@ -255,7 +255,7 @@ export const posts = [
       "image": [
             "https://www.proventa.app/assets/img/blog/default-en-rd.jpg"
       ],
-      "datePublished": "27 de octubre, 2026",
+      "datePublished": "2026-10-27",
       "author": {
             "@type": "Organization",
             "name": "Equipo ProVenta",
@@ -294,7 +294,7 @@ export const posts = [
       "image": [
             "https://www.proventa.app/assets/img/blog/manuales/crear_factura_en_dolares.png"
       ],
-      "datePublished": "23 de octubre, 2026",
+      "datePublished": "2026-10-23",
       "author": {
             "@type": "Organization",
             "name": "Equipo ProVenta",
@@ -333,7 +333,7 @@ export const posts = [
       "image": [
             "https://www.proventa.app/assets/img/blog/manuales/cierre_caja.png"
       ],
-      "datePublished": "20 de octubre, 2026",
+      "datePublished": "2026-10-20",
       "author": {
             "@type": "Organization",
             "name": "Equipo ProVenta",
@@ -372,7 +372,7 @@ export const posts = [
       "image": [
             "https://www.proventa.app/assets/img/blog/manuales/registro_impuestos.png"
       ],
-      "datePublished": "16 de octubre, 2026",
+      "datePublished": "2026-10-16",
       "author": {
             "@type": "Organization",
             "name": "Equipo ProVenta",
@@ -411,7 +411,7 @@ export const posts = [
       "image": [
             "https://www.proventa.app/assets/img/android/opciones_imprimir_android_pdf_impresora_compartir.jpeg"
       ],
-      "datePublished": "16 de octubre, 2026",
+      "datePublished": "2026-10-16",
       "author": {
             "@type": "Organization",
             "name": "Equipo ProVenta",
@@ -537,7 +537,7 @@ export const posts = [
       "image": [
             "https://www.proventa.app/assets/img/blog/default-finanzas.jpg"
       ],
-      "datePublished": "1 de Marzo, 2026",
+      "datePublished": "2026-03-01",
       "author": {
             "@type": "Organization",
             "name": "Equipo ProVenta",
@@ -576,7 +576,7 @@ export const posts = [
       "image": [
             "https://www.proventa.app/assets/img/blog/default-en-rd.jpg"
       ],
-      "datePublished": "25 de Febrero, 2026",
+      "datePublished": "2026-02-25",
       "author": {
             "@type": "Organization",
             "name": "Equipo ProVenta",
