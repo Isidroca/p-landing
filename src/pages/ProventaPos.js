@@ -63,6 +63,51 @@ const ProventaPos = () => {
     },
   ];
 
+  const affiliateHighlights = [
+    "Programas de afiliación personalizados.",
+    "Beneficios y descuentos exclusivos.",
+    "Identificación de afiliados desde el POS.",
+    "Aplicación de beneficios durante la facturación.",
+    "Fidelización y recurrencia de compra.",
+  ];
+
+  const promoHighlights = [
+    "Ofertas y descuentos configurables.",
+    "Promociones por productos.",
+    "Promociones por períodos determinados.",
+    "Aplicación automática de promociones elegibles.",
+    "Mayor agilidad durante la facturación.",
+  ];
+
+  const promoTypes = [
+    "Toda la tienda",
+    "Compra X y lleva Y",
+    "% de descuento",
+    "Monto fijo de descuento",
+    "Por categoría",
+    "Por marca",
+    "Por proveedor",
+    "Por cliente VIP",
+    "Por volumen de compra",
+    "Happy Hour",
+    "Black Friday",
+    "Cyber Monday",
+    "Navidad",
+    "Cumpleaños del cliente",
+    "Primera compra",
+    "Cliente inactivo (reactivación)",
+    "Combo o paquete",
+    "Cashback",
+  ];
+
+  const salesChannelHighlights = [
+    "Registro de ventas por canal (PedidosYa y Uber Eats) directo en el POS.",
+    "Soporte para pago en efectivo por plataforma o registro de venta pagada en la app.",
+    "Diferenciación clara entre ventas de mostrador y plataformas de delivery.",
+    "Arqueo y cuadre de caja exacto por plataforma al cierre de turno.",
+    "Control centralizado de tus ingresos sin planillas ni apuntes aparte.",
+  ];
+
   const paymentPlatforms = [
     {
       name: "Azul (Banco Popular)",
@@ -132,31 +177,31 @@ const ProventaPos = () => {
     offers: {
       "@type": "Offer",
       priceCurrency: "DOP",
-      description: "Punto de venta (POS) de alta velocidad con soporte de verifones Azul/CardNET, impresión silenciosa y arqueo ciego.",
+      description: "Sistema Punto de Venta (POS) en República Dominicana con programa de afiliados, fidelización de clientes, ofertas y promociones automáticas, canales de venta PedidosYa y Uber Eats, soporte de verifones Azul/CardNET, impresión silenciosa y arqueo ciego.",
     },
   };
 
   return (
     <React.Fragment>
       <Helmet>
-        <title>Punto de Venta POS - Rápido, Silencioso y Seguro | ProVenta</title>
+        <title>Punto de Venta POS - Fidelización, Promociones y Cobro Rápido | ProVenta</title>
         <meta
           name="description"
-          content="Conoce el software Punto de Venta (POS) de ProVenta: impresión silenciosa de tickets, integración con Verifones Azul y CardNET, autorización por PIN, arqueo ciego y Modo Caja dedicada."
+          content="Sistema Punto de Venta (POS) de ProVenta en República Dominicana: programa de afiliados, ofertas y promociones automáticas, canales de venta PedidosYa y Uber Eats con arqueo por plataforma, impresión silenciosa, Verifones Azul y CardNET."
         />
         <meta
           name="keywords"
-          content="punto de venta republica dominicana, proventa pos, impresion silenciosa 80mm, verifone azul, cardnet rd, arqueo ciego pos, fast cash botones de cobro, software para supermercados y tiendas rd"
+          content="punto de venta republica dominicana, sistema pos republica dominicana, proventa pos, programa de afiliados pos, fidelizacion de clientes rd, ofertas y promociones pos, descuentos automaticos punto de venta, cashback pos rd, canales de venta pos, pedidosya pos rd, uber eats pos rd, arqueo pedidosya uber eats, impresion silenciosa 80mm, verifone azul, cardnet rd, arqueo ciego pos, fast cash botones de cobro, software para supermercados y tiendas rd"
         />
         <link rel="canonical" href="https://www.proventa.app/pos/" />
         <meta property="og:type" content="website" />
         <meta
           property="og:title"
-          content="Punto de Venta POS - Rápido, Silencioso y Seguro | ProVenta"
+          content="Punto de Venta POS - Fidelización, Promociones y Cobro Rápido | ProVenta"
         />
         <meta
           property="og:description"
-          content="Acelera el cobro en caja con impresión silenciosa de tickets, integración con Verifones Azul y CardNET, arqueo ciego y Modo Caja dedicada."
+          content="Acelera el cobro en caja y vende más con programa de afiliados, ofertas y promociones inteligentes, impresión silenciosa de tickets, integración con Verifones Azul y CardNET y arqueo ciego."
         />
         <meta property="og:url" content="https://www.proventa.app/pos/" />
         <meta
@@ -166,11 +211,11 @@ const ProventaPos = () => {
         <meta name="twitter:card" content="summary_large_image" />
         <meta
           name="twitter:title"
-          content="Punto de Venta POS - Rápido, Silencioso y Seguro | ProVenta"
+          content="Punto de Venta POS - Fidelización, Promociones y Cobro Rápido | ProVenta"
         />
         <meta
           name="twitter:description"
-          content="Acelera el cobro en caja con impresión silenciosa de tickets, integración con Verifones Azul y CardNET, arqueo ciego y Modo Caja dedicada."
+          content="Acelera el cobro en caja y vende más con programa de afiliados, ofertas y promociones inteligentes, impresión silenciosa de tickets, integración con Verifones Azul y CardNET y arqueo ciego."
         />
         <meta
           name="twitter:image"
@@ -305,6 +350,151 @@ const ProventaPos = () => {
                   </div>
                 </div>
               ))}
+            </div>
+
+            {/* PROGRAMA DE AFILIADOS & OFERTAS Y PROMOCIONES */}
+            <div className="row g-4 mt-2 align-items-stretch">
+              <div className="col-lg-6">
+                <div className="pos-card h-100 d-flex flex-column justify-content-between">
+                  <div>
+                    <div className="d-flex align-items-center justify-content-between mb-3">
+                      <div className="pos-icon-box pos-icon-purple mb-0">
+                        <i className="bx bx-id-card" aria-hidden="true"></i>
+                      </div>
+                      <span className="badge bg-light text-primary border border-primary border-opacity-25 rounded-pill px-3 py-1">
+                        Programa de Afiliados
+                      </span>
+                    </div>
+                    <small className="text-muted text-uppercase fw-bold letter-spacing-1">
+                      Fidelización de Clientes
+                    </small>
+                    <h3 className="h4 fw-bold text-dark mt-1 mb-2">
+                      Fideliza a tus clientes y hazlos volver.
+                    </h3>
+                    <p className="text-muted fs-sm mb-4">
+                      Crea programas de afiliados que recompensen la fidelidad de tus clientes mediante beneficios exclusivos, descuentos por membresía y compras acumuladas, directamente desde tu punto de venta.
+                    </p>
+                    <ul className="list-unstyled d-flex flex-column gap-2 mb-0">
+                      {affiliateHighlights.map((item, idx) => (
+                        <li className="d-flex align-items-start gap-2" key={idx}>
+                          <i className="bx bx-check-circle text-success fs-5 mt-1 flex-shrink-0"></i>
+                          <span className="text-dark fs-sm">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div className="col-lg-6">
+                <div className="pos-card h-100 d-flex flex-column justify-content-between">
+                  <div>
+                    <div className="d-flex align-items-center justify-content-between mb-3">
+                      <div className="pos-icon-box pos-icon-amber mb-0">
+                        <i className="bx bx-purchase-tag" aria-hidden="true"></i>
+                      </div>
+                      <span className="badge bg-light text-primary border border-primary border-opacity-25 rounded-pill px-3 py-1">
+                        Ofertas y Promociones
+                      </span>
+                    </div>
+                    <small className="text-muted text-uppercase fw-bold letter-spacing-1">
+                      Impulso Comercial en Caja
+                    </small>
+                    <h3 className="h4 fw-bold text-dark mt-1 mb-2">
+                      Vende más con promociones inteligentes.
+                    </h3>
+                    <p className="text-muted fs-sm mb-4">
+                      Impulsa tus ventas creando ofertas y descuentos personalizados que se aplican desde el punto de venta, agilizando la facturación y mejorando la experiencia de compra.
+                    </p>
+                    <ul className="list-unstyled d-flex flex-column gap-2 mb-0">
+                      {promoHighlights.map((item, idx) => (
+                        <li className="d-flex align-items-start gap-2" key={idx}>
+                          <i className="bx bx-check-circle text-success fs-5 mt-1 flex-shrink-0"></i>
+                          <span className="text-dark fs-sm">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div className="col-12">
+                <div className="pos-card">
+                  <div className="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
+                    <div>
+                      <span className="pos-badge pos-badge-emerald mb-2">
+                        <i className="bx bxs-discount fs-6" aria-hidden="true"></i> Campañas y Reglas Comerciales
+                      </span>
+                      <h3 className="h4 fw-bold text-dark mb-1">
+                        Crea ofertas y promociones adaptadas a cada estrategia de venta
+                      </h3>
+                      <p className="text-muted fs-sm mb-0">
+                        Configura descuentos, combos y beneficios en tu sistema POS en República Dominicana para atraer nuevos compradores, aumentar el ticket promedio y reactivar clientes.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="row g-2 g-md-3">
+                    {promoTypes.map((promo, idx) => (
+                      <div className="col-12 col-sm-6 col-md-4" key={idx}>
+                        <div className="pos-promo-item d-flex align-items-center gap-2 h-100">
+                          <i className="bx bxs-check-circle text-success fs-5 flex-shrink-0" aria-hidden="true"></i>
+                          <span className="fw-medium text-dark fs-sm">{promo}</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* CANALES DE VENTA (PEDIDOSYA Y UBER EATS) */}
+              <div className="col-12">
+                <div className="pos-card">
+                  <div className="row g-4 align-items-center">
+                    <div className="col-lg-6">
+                      <div className="d-flex align-items-center justify-content-between mb-3">
+                        <div className="pos-icon-box pos-icon-cyan mb-0">
+                          <i className="bx bx-cycling" aria-hidden="true"></i>
+                        </div>
+                        <span className="badge bg-light text-primary border border-primary border-opacity-25 rounded-pill px-3 py-1">
+                          Canales de Venta
+                        </span>
+                      </div>
+                      <small className="text-muted text-uppercase fw-bold letter-spacing-1">
+                        Delivery &amp; Arqueo por Plataforma
+                      </small>
+                      <h3 className="h4 fw-bold text-dark mt-1 mb-2">
+                        Registra y cuadra tus ventas de PedidosYa y Uber Eats.
+                      </h3>
+                      <p className="text-muted fs-sm mb-3">
+                        Centraliza en tu punto de venta los pedidos realizados por PedidosYa y Uber Eats. Registra ventas pagadas en efectivo por plataforma o directamente en la app para lograr un arqueo de caja exacto al cierre del turno.
+                      </p>
+                      <div className="d-flex flex-wrap gap-2">
+                        <span className="pos-badge pos-badge-amber text-dark">
+                          <i className="bx bx-shopping-bag fs-6" aria-hidden="true"></i> PedidosYa
+                        </span>
+                        <span className="pos-badge pos-badge-emerald">
+                          <i className="bx bx-shopping-bag fs-6" aria-hidden="true"></i> Uber Eats
+                        </span>
+                        <span className="pos-badge pos-badge-cyan">
+                          <i className="bx bx-money fs-6" aria-hidden="true"></i> Efectivo o Plataforma
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="col-lg-6">
+                      <ul className="list-unstyled d-flex flex-column gap-2 mb-0">
+                        {salesChannelHighlights.map((item, idx) => (
+                          <li className="d-flex align-items-start gap-2" key={idx}>
+                            <i className="bx bx-check-circle text-success fs-5 mt-1 flex-shrink-0"></i>
+                            <span className="text-dark fs-sm">{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </section>
