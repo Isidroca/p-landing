@@ -1,5 +1,44 @@
 export const posts = [
   {
+    slug: "como-imprimir-etiquetas-codigo-barras-pos",
+    title: "Cómo imprimir etiquetas de código de barras desde tu sistema POS",
+    metaTitle: "Imprimir etiquetas de código de barras en POS | ProVenta",
+    metaDescription: "Aprende paso a paso cómo imprimir etiquetas de código de barras en tu negocio con tu POS. Acelera tus cobros y organiza tu stock. ¡Pruébalo con ProVenta!",
+    keywords: ["imprimir etiquetas codigo de barras","sistema pos republica dominicana","impresora termica de etiquetas","control de inventario rd","software punto de venta"],
+    excerpt: "Descubre cómo generar e imprimir etiquetas de código de barras directamente desde tu POS para acelerar los cobros y organizar el inventario de tu negocio dominicano.",
+    date: "12 de diciembre, 2026",
+    category: "Cómo lo hago",
+    image: "/assets/img/factura-vista-previa.png",
+    schemaJsonLd: {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://www.proventa.app/blog/como-imprimir-etiquetas-codigo-barras-pos/"
+      },
+      "headline": "Cómo imprimir etiquetas de código de barras desde tu sistema POS",
+      "description": "Aprende paso a paso cómo imprimir etiquetas de código de barras en tu negocio con tu POS. Acelera tus cobros y organiza tu stock. ¡Pruébalo con ProVenta!",
+      "image": [
+            "https://www.proventa.app/assets/img/factura-vista-previa.png"
+      ],
+      "datePublished": "2026-12-12",
+      "author": {
+            "@type": "Organization",
+            "name": "Equipo ProVenta",
+            "url": "https://www.proventa.app"
+      },
+      "publisher": {
+            "@type": "Organization",
+            "name": "ProVenta",
+            "logo": {
+                  "@type": "ImageObject",
+                  "url": "https://www.proventa.app/assets/img/logo-bg-black.png"
+            }
+      }
+},
+    content: `<p>A todos nos ha pasado: un cliente llega a la caja con una camisa bonita, un repuesto o una libra de queso empacada por ti mismo, y el cajero tiene que ponerse a buscar en el sistema escribiendo letra por letra o preguntando en voz alta: «¿A cuánto es que está esto?». Esa pequeña demora crea filas innecesarias, hace que los clientes se desesperen y abre la puerta a que se cobren precios desactualizados o productos equivocados.</p><p>Muchos comerciantes en República Dominicana creen que el código de barras es exclusivo de las grandes marcas que ya traen su empaque impreso de fábrica. Sin embargo, generar e imprimir tus propios códigos adhesivos es un proceso económico, rápido y totalmente accesible para cualquier pequeña o mediana empresa.</p><h3>¿Por qué imprimir tus propias etiquetas en el negocio?</h3><p>Implementar etiquetas autoadhesivas en tu mercancía transforma por completo la operación de tu tienda por varias razones clave:</p><ul><li><strong>Cobro en segundos:</strong> Solo pasas el lector y el sistema reconoce al instante la descripción, precio e impuestos, reduciendo los tiempos de espera al mínimo.</li><li><strong>Cero confusión con precios:</strong> Si cambias el precio en el sistema, no tienes que lidiar con tachaduras en marcador o etiquetas manuales que se despegan o confunden.</li><li><strong>Control absoluto del inventario:</strong> Al recibir pedidos o hacer conteos físicos, un escaneo veloz te permite cuadrar existencias sin perder horas anotando en papelitos.</li><li><strong>Imagen profesional:</strong> Un artículo con su etiqueta clara, nombre de tu negocio, precio y código de barras genera mucha más confianza en el consumidor dominicano.</li></ul><h3>¿Qué equipos necesitas para empezar?</h3><p>No necesitas gastar una fortuna ni montar un centro de imprenta complejo. Para poner a rodar esta solución en tu local solo requieres tres elementos básicos:</p><ul><li><strong>Impresora térmica de etiquetas:</strong> Marcas populares en el mercado local como Xprinter, Zebra o modelos similares con conexión USB, red o Bluetooth. No requieren tinta, ya que imprimen por calor sobre papel térmico.</li><li><strong>Rollos de etiquetas térmicas:</strong> Las medidas estándar más comunes para comercios son de 50x25 mm o 40x30 mm, ideales para colocar código, nombre del producto y precio sin sobrecargar espacio.</li><li><strong>Un software POS compatible:</strong> Tu programa de facturación debe permitirte asociar códigos (sean propios o generados automáticamente) y mandar la orden de impresión por lotes de forma limpia.</li></ul><h3>Paso a paso para imprimir etiquetas desde ProVenta</h3><p>Integrar la impresión de etiquetas dentro de tu rutina diaria es sumamente intuitivo con <strong>ProVenta</strong>, ya sea que trabajes en una computadora con Windows o desde una tableta Android en tu mostrador:</p><ul><li><strong>1. Registra el producto o genera su código:</strong> Cuando creas un artículo en el catálogo de ProVenta, puedes ingresar un código de barras existente (usando tu lector) o permitir que el sistema le asigne automáticamente un código numérico único.</li><li><strong>2. Configura tu impresora de etiquetas:</strong> En los ajustes de hardware, selecciona tu impresora térmica y ajusta el tamaño de la etiqueta que tienes instalada en el rollo para asegurar que el contenido quede centrado.</li><li><strong>3. Selecciona los productos a etiquetar:</strong> Desde el módulo de inventario, puedes seleccionar los artículos que acabas de recibir en una compra de mercancía y especificar cuántas etiquetas necesitas por cada uno.</li><li><strong>4. Manda a imprimir y coloca:</strong> Con un solo clic, la impresora expulsará la tira exacta de etiquetas listas para despegar y adherir a tus empaques, repisas o perchas de ropa.</li></ul><h3>Recomendaciones prácticas para el comercio dominicano</h3><p>El clima tropical y el polvo pueden desgastar las etiquetas si no tomas en cuenta algunos detalles. Aquí tienes un par de consejos que te ahorrarán dolores de cabeza:</p><p>Primero, utiliza papel térmico de buena densidad para evitar que la impresión se desvanezca rápidamente con el calor o la fricción. Segundo, haz una prueba de escaneo con tu lector antes de etiquetar 100 artículos seguidos; esto te asegura que el contraste y los márgenes sean legibles al primer intento. Por último, ubica la etiqueta en una superficie plana y limpia del empaque para que el código no quede doblado.</p><p>Organizar tu inventario y acelerar tus ventas no tiene que ser complicado. Al incorporar la impresión de códigos con una herramienta ágil como <strong>ProVenta</strong>, liberas a tu equipo de tareas repetitivas y le ofreces a tus clientes una experiencia de compra rápida y moderna.</p>`
+  },
+  {
     slug: "guia-comprobantes-electronicos-compras-gastos-menores-e41-e43",
     title: "Guía de Comprobantes Electrónicos E41 y E43: Compras y Gastos Menores en RD",
     metaTitle: "e-CF E41 y E43: Compras y Gastos Menores en ProVenta",
