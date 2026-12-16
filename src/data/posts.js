@@ -1,5 +1,44 @@
 export const posts = [
   {
+    slug: "calcular-punto-de-equilibrio-negocio-rd",
+    title: "Cómo calcular el punto de equilibrio para saber cuánto necesitas vender cada mes",
+    metaTitle: "Calcula el punto de equilibrio de tu negocio | ProVenta",
+    metaDescription: "Aprende a calcular el punto de equilibrio de tu negocio en RD y descubre tu meta mínima mensual de ventas. ¡Optimiza tus finanzas hoy con ProVenta!",
+    keywords: ["punto de equilibrio","finanzas pymes rd","calcular ventas minimas","costos fijos y variables"],
+    excerpt: "Descubre la fórmula sencilla para calcular el punto de equilibrio de tu negocio y tener claro cuánto dinero necesitas vender cada mes para no perder ni un peso.",
+    date: "16 de diciembre, 2026",
+    category: "Finanzas",
+    image: "/assets/img/android/dashboard_android_kpis.jpeg",
+    schemaJsonLd: {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://www.proventa.app/blog/calcular-punto-de-equilibrio-negocio-rd/"
+      },
+      "headline": "Cómo calcular el punto de equilibrio para saber cuánto necesitas vender cada mes",
+      "description": "Aprende a calcular el punto de equilibrio de tu negocio en RD y descubre tu meta mínima mensual de ventas. ¡Optimiza tus finanzas hoy con ProVenta!",
+      "image": [
+            "https://www.proventa.app/assets/img/android/dashboard_android_kpis.jpeg"
+      ],
+      "datePublished": "2026-12-16",
+      "author": {
+            "@type": "Organization",
+            "name": "Equipo ProVenta",
+            "url": "https://www.proventa.app"
+      },
+      "publisher": {
+            "@type": "Organization",
+            "name": "ProVenta",
+            "logo": {
+                  "@type": "ImageObject",
+                  "url": "https://www.proventa.app/assets/img/logo-bg-black.png"
+            }
+      }
+},
+    content: `<p>Muchos comerciantes en República Dominicana comienzan el mes con la misma inquietud: «¿Cuánto tengo que facturar este mes para no quedar en rojo?». Trabajar duro sin saber con exactitud cuánto dinero debe entrar a la caja para cubrir todos los compromisos es como manejar de noche por la Autopista Duarte sin luces.</p><p>Para tener certeza financiera necesitas conocer tu <strong>punto de equilibrio</strong> (o <em>break-even point</em>). Este indicador representa el nivel de ventas exacto en el que tus ingresos igualan la suma de tus costos y gastos. En ese punto, tu negocio no gana ni un peso, pero tampoco pierde. A partir de esa cifra, cada venta adicional se convierte en ganancia real para tu bolsillo.</p><h3>1. Separa tus costos fijos de tus costos variables</h3><p>El primer paso para hacer este cálculo en tu colmado, tienda de ropa, repuesto o ferretería es clasificar el dinero que sale de tu negocio en dos grupos:</p><ul><li><strong>Costos fijos:</strong> Son aquellos gastos que debes pagar religiosamente a fin de mes, sin importar si vendiste RD$10,000 o RD$1,000,000. Aquí entran el alquiler del local, la nómina fija, el internet, la suscripción de tus herramientas de gestión y los servicios básicos indispensables.</li><li><strong>Costos variables:</strong> Son los gastos que suben o bajan en proporción directa con tus ventas. El ejemplo clásico es el costo de adquisición de la mercancía que compras a tus suplidores, las fundas plásticas o cajas de empaque, y las comisiones bancarias por transacciones con tarjeta.</li></ul><h3>2. Determina tu margen de contribución promedio</h3><p>El margen de contribución es el porcentaje de cada venta que queda disponible para pagar los costos fijos una vez deducido el costo directo del producto. Si compras un artículo en RD$60 y lo vendes en RD$100, tu ganancia bruta unitaria es de RD$40, lo que equivale a un margen de contribución del 40% (0.40).</p><p>En un negocio con cientos de productos con diferentes márgenes, calcular esto a mano puede ser una pesadilla. Un sistema como <strong>ProVenta</strong> simplifica este proceso, ya que registra el costo de compra y el precio de venta de cada artículo en tiempo real, arrojándote de forma automática el margen bruto promedio de todo tu inventario en sus reportes financieros.</p><h3>3. Aplica la fórmula del punto de equilibrio en pesos (DOP)</h3><p>Con estos dos datos a mano, calcular tu meta mínima de facturación mensual es muy fácil aplicando la siguiente fórmula:</p><p><strong>Punto de Equilibrio en Ventas (RD$) = Costos Fijos Totales / Margen de Contribución Promedio</strong></p><p>Veamos un ejemplo real para una pequeña tienda en Santo Domingo:</p><ul><li><strong>Costos fijos mensuales:</strong> RD$80,000 (Local: RD$35,000 + Sueldos: RD$35,000 + Luz e Internet: RD$10,000).</li><li><strong>Margen de contribución promedio:</strong> 35% (o 0.35).</li></ul><p>Cálculo: RD$80,000 / 0.35 = <strong>RD$228,571.43</strong>.</p><p>Esto significa que el dueño de este negocio debe vender como mínimo RD$228,572 al mes para cubrir todas sus obligaciones operativas. Si divide esa cifra entre 26 días laborables, sabe que su meta diaria de facturación en caja debe ser de unos RD$8,791. Cualquier venta por encima de ese monto ya genera utilidad neta.</p><h3>4. Estrategias para alcanzar y superar tu punto de equilibrio</h3><p>Una vez que tienes tu número mágico, la meta es superarlo lo antes posible en el mes. Aquí tienes tres recomendaciones prácticas:</p><ul><li><strong>Controla las mermas y el inventario muerto:</strong> La mercancía vencida o dañada eleva tus costos sin aportar ingresos. Llevar un control riguroso de inventario en tu software POS te asegura que cada peso invertido en mercancía genere retorno.</li><li><strong>Impulsa los productos de mayor margen:</strong> No todos los productos dejan el mismo beneficio. Identifica en tus reportes cuáles artículos tienen mayor margen de contribución y colócalos en lugares visibles o prepáralos como combos atractivos.</li><li><strong>Monitorea el avance diario en tu POS:</strong> En lugar de esperar el cierre de mes para llevarte sorpresas, utiliza <strong>ProVenta</strong> en tu computadora o tableta para revisar diariamente cuánto llevas facturado versus tu meta del punto de equilibrio.</li></ul><p>Conocer tu punto de equilibrio te da la tranquilidad de tomar decisiones basadas en números reales y no en corazonadas. Da el paso hacia una administración profesional y haz que tu negocio dominicano crezca con bases financieras sólidas.</p>`
+  },
+  {
     slug: "como-imprimir-etiquetas-codigo-barras-pos",
     title: "Cómo imprimir etiquetas de código de barras desde tu sistema POS",
     metaTitle: "Imprimir etiquetas de código de barras en POS | ProVenta",
