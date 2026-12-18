@@ -1,5 +1,44 @@
 export const posts = [
   {
+    slug: "guia-retenciones-itbis-isr-pequenos-negocios-rd",
+    title: "Guía de Retenciones de ITBIS e ISR para Pequeños Comerciantes en RD",
+    metaTitle: "Retenciones ITBIS e ISR en RD: Guía para Comerciantes",
+    metaDescription: "Aprende cuándo y cuánto retener de ITBIS e ISR en tu negocio dominicano. ¡Evita multas de la DGII y organiza tus cuentas con ProVenta!",
+    keywords: ["retenciones ITBIS RD","retención ISR servicios","impuestos pymes dominicanas","DGII para comerciantes"],
+    excerpt: "Descubre cómo aplicar correctamente las retenciones de impuestos en tu negocio y evita confusiones con la DGII al trabajar con proveedores y servicios profesionales.",
+    date: "18 de diciembre, 2026",
+    category: "En RD",
+    image: "/assets/img/colmados.jpg",
+    schemaJsonLd: {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://www.proventa.app/blog/guia-retenciones-itbis-isr-pequenos-negocios-rd/"
+      },
+      "headline": "Guía de Retenciones de ITBIS e ISR para Pequeños Comerciantes en RD",
+      "description": "Aprende cuándo y cuánto retener de ITBIS e ISR en tu negocio dominicano. ¡Evita multas de la DGII y organiza tus cuentas con ProVenta!",
+      "image": [
+            "https://www.proventa.app/assets/img/colmados.jpg"
+      ],
+      "datePublished": "2026-12-18",
+      "author": {
+            "@type": "Organization",
+            "name": "Equipo ProVenta",
+            "url": "https://www.proventa.app"
+      },
+      "publisher": {
+            "@type": "Organization",
+            "name": "ProVenta",
+            "logo": {
+                  "@type": "ImageObject",
+                  "url": "https://www.proventa.app/assets/img/logo-bg-black.png"
+            }
+      }
+},
+    content: `<p>Para muchos dueños de negocios en República Dominicana, desde una pequeña tienda de repuestos hasta una cafetería o un salón de belleza, el tema de los impuestos suele generar un poco de dolor de cabeza. Entre facturas con NCF, el reporte del IT-1 y el cierre de año, aparece un concepto que a veces confunde: las <strong>retenciones</strong>. ¿Por qué tengo que pagarle menos a un proveedor? ¿Por qué mi contador me dice que me 'quedé' con un dinero que no es mío? En este artículo te explicamos de forma llana qué son las retenciones de ITBIS e ISR y cómo manejarlas sin morir en el intento.</p><h3>¿Qué es exactamente una retención?</h3><p>En términos dominicanos, una retención es como si la DGII te nombrara su 'cobrador oficial' por un ratico. Cuando tú, como negocio formalizado, compras un servicio o un bien, la ley te obliga a no entregarle el pago completo a la otra persona, sino a guardarle una parte a la DGII. Ese dinero que 'aguantas' no es una ganancia para ti ni un gasto extra; es un pago a cuenta que tú tienes la responsabilidad de reportar y pagar al Estado a nombre de quien te dio el servicio. Si no lo haces, la DGII te cobrará a ti ese dinero más moras y recargos.</p><h3>La Retención del ITBIS: Cuándo aplica</h3><p>El ITBIS (Impuesto sobre Transferencia de Bienes Industrializados y Servicios) es el impuesto más común, pero sus retenciones tienen reglas específicas según quién le compre a quién. Aquí te detallo los casos más frecuentes para un pequeño comerciante en RD:</p><ul><li><strong>Servicios profesionales:</strong> Si contratas a un contador independiente, un abogado o un diseñador gráfico (personas físicas) que te factura con NCF de crédito fiscal, debes retenerle el <strong>100% del ITBIS</strong> facturado. Es decir, si el servicio son RD$1,000 + RD$180 de ITBIS, tú le pagas los RD$1,000 y guardas los RD$180 para pagarlos a la DGII en tu próximo formulario IT-1.</li><li><strong>Servicios de seguridad o limpieza:</strong> Si contratas a una empresa (persona jurídica) para estos fines, la norma establece que debes retener el <strong>100% del ITBIS</strong>.</li><li><strong>Comisiones:</strong> Si pagas comisiones por ventas o servicios, la retención también suele ser del 100% del ITBIS involucrado.</li></ul><p>Es importante que tu sistema de ventas y gestión, como <strong>ProVenta</strong>, te permita registrar estos gastos de manera organizada para que, al final del mes, sepas exactamente cuánto dinero tienes acumulado por concepto de retenciones que debes entregar a la DGII.</p><h3>La Retención del Impuesto Sobre la Renta (ISR)</h3><p>Mientras que el ITBIS grava el consumo, el ISR grava la ganancia o el ingreso. Aquí las tasas varían dependiendo de la naturaleza de lo que estás pagando:</p><ul><li><strong>Honorarios por servicios profesionales:</strong> Si le pagas a una persona física (alguien que no es una empresa constituida como SRL o SAS), debes retenerle el <strong>10% de ISR</strong> sobre el monto bruto.</li><li><strong>Alquileres:</strong> Si el local de tu negocio es de una persona física, tienes la obligación de retener el <strong>10% de ISR</strong> del monto de la renta.</li><li><strong>Servicios técnicos:</strong> Para trabajos como plomería, albañilería o mecánica realizados por personas físicas, la retención de ISR es del <strong>2%</strong>.</li></ul><p>Recuerda que estas retenciones se reportan mensualmente a través del formulario IR-17. No dejes esto para último minuto, porque las multas por no pagar retenciones a tiempo son de las más altas en el sistema tributario dominicano.</p><h3>¿Por qué es vital usar un sistema como ProVenta?</h3><p>Llevar todo esto en un cuaderno o en una hoja de Excel suelta es una receta para el desastre. Como pequeño comerciante, tu enfoque debe estar en vender y crecer. Al utilizar <strong>ProVenta</strong>, puedes mantener un control estricto de tus compras y gastos. Aunque las retenciones son procesos contables, tener el registro claro de a quién le pagaste, cuánto le retuviste y qué comprobante fiscal se utilizó, te facilita la vida enormemente cuando llega el momento de sentarte con tu contador.</p><h3>Consejos finales para evitar problemas con la DGII</h3><p>Primero, siempre solicita facturas con Comprobante de Crédito Fiscal (el que empieza con B01) a tus proveedores si estás formalizado. Si el proveedor no tiene facturas, podrías tener que emitir un Comprobante de Compras (B11), el cual también conlleva retenciones de ITBIS (100%) e ISR (10% o 2% según el caso). Segundo, mantén una cuenta de ahorros aparte o un 'fondo' virtual donde separes el dinero de las retenciones; recuerda que ese dinero no es flujo de caja de tu negocio, es dinero que le pertenece al fisco y tú solo lo estás custodiando.</p><p>Finalmente, la formalización no tiene por qué ser un castigo. Al manejar bien tus retenciones de ITBIS e ISR, demuestras que tu negocio es serio y organizado, lo que te abre puertas a mejores créditos bancarios y una mayor confianza de tus proveedores. Con herramientas como <strong>ProVenta</strong> y un poco de disciplina, los impuestos en RD dejarán de ser un dolor de cabeza para convertirse en un paso más en el crecimiento de tu empresa.</p>`
+  },
+  {
     slug: "calcular-punto-de-equilibrio-negocio-rd",
     title: "Cómo calcular el punto de equilibrio para saber cuánto necesitas vender cada mes",
     metaTitle: "Calcula el punto de equilibrio de tu negocio | ProVenta",
