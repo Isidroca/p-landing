@@ -106,6 +106,12 @@ const BlogPost = () => {
           };
 
     const [firstPart, secondPart] = splitContentAtMiddle(post.content);
+    const hasInlineCalculator =
+        post.slug === "como-calcular-margen-ganancia-negocio-rd" &&
+        firstPart.includes("<!-- MARGIN_CALCULATOR -->");
+    const [beforeCalc, afterCalc] = hasInlineCalculator
+        ? firstPart.split("<!-- MARGIN_CALCULATOR -->")
+        : [firstPart, ""];
     const shareUrl = `https://wa.me/?text=${encodeURIComponent(`${post.title} ${canonicalUrl}`)}`;
     const supportUrl = `https://wa.me/18097874963?text=${encodeURIComponent(
         `Hola, leí el artículo "${post.title}" y quiero información sobre ProVenta.`
@@ -172,13 +178,26 @@ const BlogPost = () => {
                                     className="img-fluid rounded-4 shadow-sm mb-5"
                                     alt={post.title}
                                 />
-                                {post.slug === "como-calcular-margen-ganancia-negocio-rd" && (
-                                    <MarginCalculator />
+                                {hasInlineCalculator ? (
+                                    <>
+                                        <div
+                                            className="blog-content fs-lg lh-base pb-2"
+                                            dangerouslySetInnerHTML={{ __html: beforeCalc }}
+                                        />
+                                        <MarginCalculator />
+                                        {afterCalc && (
+                                            <div
+                                                className="blog-content fs-lg lh-base pb-3"
+                                                dangerouslySetInnerHTML={{ __html: afterCalc }}
+                                            />
+                                        )}
+                                    </>
+                                ) : (
+                                    <div
+                                        className="blog-content fs-lg lh-base pb-3"
+                                        dangerouslySetInnerHTML={{ __html: firstPart }}
+                                    />
                                 )}
-                                <div
-                                    className="blog-content fs-lg lh-base pb-3"
-                                    dangerouslySetInnerHTML={{ __html: firstPart }}
-                                />
 
                                 {secondPart && (
                                     <>
