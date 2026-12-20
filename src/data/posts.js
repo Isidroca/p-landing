@@ -1,5 +1,83 @@
 export const posts = [
   {
+    slug: "guia-retenciones-itbis-isr-pequenos-negocios-rd",
+    title: "Guía de Retenciones de ITBIS e ISR para Pequeños Comerciantes en RD",
+    metaTitle: "Retenciones ITBIS e ISR en RD: Guía para Comerciantes",
+    metaDescription: "Aprende cuándo y cuánto retener de ITBIS e ISR en tu negocio dominicano. ¡Evita multas de la DGII y organiza tus cuentas con ProVenta!",
+    keywords: ["retenciones ITBIS RD","retención ISR servicios","impuestos pymes dominicanas","DGII para comerciantes"],
+    excerpt: "Descubre cómo aplicar correctamente las retenciones de impuestos en tu negocio y evita confusiones con la DGII al trabajar con proveedores y servicios profesionales.",
+    date: "18 de diciembre, 2026",
+    category: "En RD",
+    image: "/assets/img/colmados.jpg",
+    schemaJsonLd: {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://www.proventa.app/blog/guia-retenciones-itbis-isr-pequenos-negocios-rd/"
+      },
+      "headline": "Guía de Retenciones de ITBIS e ISR para Pequeños Comerciantes en RD",
+      "description": "Aprende cuándo y cuánto retener de ITBIS e ISR en tu negocio dominicano. ¡Evita multas de la DGII y organiza tus cuentas con ProVenta!",
+      "image": [
+            "https://www.proventa.app/assets/img/colmados.jpg"
+      ],
+      "datePublished": "2026-12-18",
+      "author": {
+            "@type": "Organization",
+            "name": "Equipo ProVenta",
+            "url": "https://www.proventa.app"
+      },
+      "publisher": {
+            "@type": "Organization",
+            "name": "ProVenta",
+            "logo": {
+                  "@type": "ImageObject",
+                  "url": "https://www.proventa.app/assets/img/logo-bg-black.png"
+            }
+      }
+},
+    content: `<p>Para muchos dueños de negocios en República Dominicana, desde una pequeña tienda de repuestos hasta una cafetería o un salón de belleza, el tema de los impuestos suele generar un poco de dolor de cabeza. Entre facturas con NCF, el reporte del IT-1 y el cierre de año, aparece un concepto que a veces confunde: las <strong>retenciones</strong>. ¿Por qué tengo que pagarle menos a un proveedor? ¿Por qué mi contador me dice que me 'quedé' con un dinero que no es mío? En este artículo te explicamos de forma llana qué son las retenciones de ITBIS e ISR y cómo manejarlas sin morir en el intento.</p><h3>¿Qué es exactamente una retención?</h3><p>En términos dominicanos, una retención es como si la DGII te nombrara su 'cobrador oficial' por un ratico. Cuando tú, como negocio formalizado, compras un servicio o un bien, la ley te obliga a no entregarle el pago completo a la otra persona, sino a guardarle una parte a la DGII. Ese dinero que 'aguantas' no es una ganancia para ti ni un gasto extra; es un pago a cuenta que tú tienes la responsabilidad de reportar y pagar al Estado a nombre de quien te dio el servicio. Si no lo haces, la DGII te cobrará a ti ese dinero más moras y recargos.</p><h3>La Retención del ITBIS: Cuándo aplica</h3><p>El ITBIS (Impuesto sobre Transferencia de Bienes Industrializados y Servicios) es el impuesto más común, pero sus retenciones tienen reglas específicas según quién le compre a quién. Aquí te detallo los casos más frecuentes para un pequeño comerciante en RD:</p><ul><li><strong>Servicios profesionales:</strong> Si contratas a un contador independiente, un abogado o un diseñador gráfico (personas físicas) que te factura con NCF de crédito fiscal, debes retenerle el <strong>100% del ITBIS</strong> facturado. Es decir, si el servicio son RD$1,000 + RD$180 de ITBIS, tú le pagas los RD$1,000 y guardas los RD$180 para pagarlos a la DGII en tu próximo formulario IT-1.</li><li><strong>Servicios de seguridad o limpieza:</strong> Si contratas a una empresa (persona jurídica) para estos fines, la norma establece que debes retener el <strong>100% del ITBIS</strong>.</li><li><strong>Comisiones:</strong> Si pagas comisiones por ventas o servicios, la retención también suele ser del 100% del ITBIS involucrado.</li></ul><p>Es importante que tu sistema de ventas y gestión, como <strong>ProVenta</strong>, te permita registrar estos gastos de manera organizada para que, al final del mes, sepas exactamente cuánto dinero tienes acumulado por concepto de retenciones que debes entregar a la DGII.</p><h3>La Retención del Impuesto Sobre la Renta (ISR)</h3><p>Mientras que el ITBIS grava el consumo, el ISR grava la ganancia o el ingreso. Aquí las tasas varían dependiendo de la naturaleza de lo que estás pagando:</p><ul><li><strong>Honorarios por servicios profesionales:</strong> Si le pagas a una persona física (alguien que no es una empresa constituida como SRL o SAS), debes retenerle el <strong>10% de ISR</strong> sobre el monto bruto.</li><li><strong>Alquileres:</strong> Si el local de tu negocio es de una persona física, tienes la obligación de retener el <strong>10% de ISR</strong> del monto de la renta.</li><li><strong>Servicios técnicos:</strong> Para trabajos como plomería, albañilería o mecánica realizados por personas físicas, la retención de ISR es del <strong>2%</strong>.</li></ul><p>Recuerda que estas retenciones se reportan mensualmente a través del formulario IR-17. No dejes esto para último minuto, porque las multas por no pagar retenciones a tiempo son de las más altas en el sistema tributario dominicano.</p><h3>¿Por qué es vital usar un sistema como ProVenta?</h3><p>Llevar todo esto en un cuaderno o en una hoja de Excel suelta es una receta para el desastre. Como pequeño comerciante, tu enfoque debe estar en vender y crecer. Al utilizar <strong>ProVenta</strong>, puedes mantener un control estricto de tus compras y gastos. Aunque las retenciones son procesos contables, tener el registro claro de a quién le pagaste, cuánto le retuviste y qué comprobante fiscal se utilizó, te facilita la vida enormemente cuando llega el momento de sentarte con tu contador.</p><h3>Consejos finales para evitar problemas con la DGII</h3><p>Primero, siempre solicita facturas con Comprobante de Crédito Fiscal (el que empieza con B01) a tus proveedores si estás formalizado. Si el proveedor no tiene facturas, podrías tener que emitir un Comprobante de Compras (B11), el cual también conlleva retenciones de ITBIS (100%) e ISR (10% o 2% según el caso). Segundo, mantén una cuenta de ahorros aparte o un 'fondo' virtual donde separes el dinero de las retenciones; recuerda que ese dinero no es flujo de caja de tu negocio, es dinero que le pertenece al fisco y tú solo lo estás custodiando.</p><p>Finalmente, la formalización no tiene por qué ser un castigo. Al manejar bien tus retenciones de ITBIS e ISR, demuestras que tu negocio es serio y organizado, lo que te abre puertas a mejores créditos bancarios y una mayor confianza de tus proveedores. Con herramientas como <strong>ProVenta</strong> y un poco de disciplina, los impuestos en RD dejarán de ser un dolor de cabeza para convertirse en un paso más en el crecimiento de tu empresa.</p>`
+  },
+  {
+    slug: "calcular-punto-de-equilibrio-negocio-rd",
+    title: "Cómo calcular el punto de equilibrio para saber cuánto necesitas vender cada mes",
+    metaTitle: "Calcula el punto de equilibrio de tu negocio | ProVenta",
+    metaDescription: "Aprende a calcular el punto de equilibrio de tu negocio en RD y descubre tu meta mínima mensual de ventas. ¡Optimiza tus finanzas hoy con ProVenta!",
+    keywords: ["punto de equilibrio","finanzas pymes rd","calcular ventas minimas","costos fijos y variables"],
+    excerpt: "Descubre la fórmula sencilla para calcular el punto de equilibrio de tu negocio y tener claro cuánto dinero necesitas vender cada mes para no perder ni un peso.",
+    date: "16 de diciembre, 2026",
+    category: "Finanzas",
+    image: "/assets/img/android/dashboard_android_kpis.jpeg",
+    schemaJsonLd: {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://www.proventa.app/blog/calcular-punto-de-equilibrio-negocio-rd/"
+      },
+      "headline": "Cómo calcular el punto de equilibrio para saber cuánto necesitas vender cada mes",
+      "description": "Aprende a calcular el punto de equilibrio de tu negocio en RD y descubre tu meta mínima mensual de ventas. ¡Optimiza tus finanzas hoy con ProVenta!",
+      "image": [
+            "https://www.proventa.app/assets/img/android/dashboard_android_kpis.jpeg"
+      ],
+      "datePublished": "2026-12-16",
+      "author": {
+            "@type": "Organization",
+            "name": "Equipo ProVenta",
+            "url": "https://www.proventa.app"
+      },
+      "publisher": {
+            "@type": "Organization",
+            "name": "ProVenta",
+            "logo": {
+                  "@type": "ImageObject",
+                  "url": "https://www.proventa.app/assets/img/logo-bg-black.png"
+            }
+      }
+},
+    content: `<p>Muchos comerciantes en República Dominicana comienzan el mes con la misma inquietud: «¿Cuánto tengo que facturar este mes para no quedar en rojo?». Trabajar duro sin saber con exactitud cuánto dinero debe entrar a la caja para cubrir todos los compromisos es como manejar de noche por la Autopista Duarte sin luces.</p><p>Para tener certeza financiera necesitas conocer tu <strong>punto de equilibrio</strong> (o <em>break-even point</em>). Este indicador representa el nivel de ventas exacto en el que tus ingresos igualan la suma de tus costos y gastos. En ese punto, tu negocio no gana ni un peso, pero tampoco pierde. A partir de esa cifra, cada venta adicional se convierte en ganancia real para tu bolsillo.</p><h3>1. Separa tus costos fijos de tus costos variables</h3><p>El primer paso para hacer este cálculo en tu colmado, tienda de ropa, repuesto o ferretería es clasificar el dinero que sale de tu negocio en dos grupos:</p><ul><li><strong>Costos fijos:</strong> Son aquellos gastos que debes pagar religiosamente a fin de mes, sin importar si vendiste RD$10,000 o RD$1,000,000. Aquí entran el alquiler del local, la nómina fija, el internet, la suscripción de tus herramientas de gestión y los servicios básicos indispensables.</li><li><strong>Costos variables:</strong> Son los gastos que suben o bajan en proporción directa con tus ventas. El ejemplo clásico es el costo de adquisición de la mercancía que compras a tus suplidores, las fundas plásticas o cajas de empaque, y las comisiones bancarias por transacciones con tarjeta.</li></ul><h3>2. Determina tu margen de contribución promedio</h3><p>El margen de contribución es el porcentaje de cada venta que queda disponible para pagar los costos fijos una vez deducido el costo directo del producto. Si compras un artículo en RD$60 y lo vendes en RD$100, tu ganancia bruta unitaria es de RD$40, lo que equivale a un margen de contribución del 40% (0.40).</p><p>En un negocio con cientos de productos con diferentes márgenes, calcular esto a mano puede ser una pesadilla. Un sistema como <strong>ProVenta</strong> simplifica este proceso, ya que registra el costo de compra y el precio de venta de cada artículo en tiempo real, arrojándote de forma automática el margen bruto promedio de todo tu inventario en sus reportes financieros.</p><h3>3. Aplica la fórmula del punto de equilibrio en pesos (DOP)</h3><p>Con estos dos datos a mano, calcular tu meta mínima de facturación mensual es muy fácil aplicando la siguiente fórmula:</p><p><strong>Punto de Equilibrio en Ventas (RD$) = Costos Fijos Totales / Margen de Contribución Promedio</strong></p><p>Veamos un ejemplo real para una pequeña tienda en Santo Domingo:</p><ul><li><strong>Costos fijos mensuales:</strong> RD$80,000 (Local: RD$35,000 + Sueldos: RD$35,000 + Luz e Internet: RD$10,000).</li><li><strong>Margen de contribución promedio:</strong> 35% (o 0.35).</li></ul><p>Cálculo: RD$80,000 / 0.35 = <strong>RD$228,571.43</strong>.</p><p>Esto significa que el dueño de este negocio debe vender como mínimo RD$228,572 al mes para cubrir todas sus obligaciones operativas. Si divide esa cifra entre 26 días laborables, sabe que su meta diaria de facturación en caja debe ser de unos RD$8,791. Cualquier venta por encima de ese monto ya genera utilidad neta.</p><h3>4. Estrategias para alcanzar y superar tu punto de equilibrio</h3><p>Una vez que tienes tu número mágico, la meta es superarlo lo antes posible en el mes. Aquí tienes tres recomendaciones prácticas:</p><ul><li><strong>Controla las mermas y el inventario muerto:</strong> La mercancía vencida o dañada eleva tus costos sin aportar ingresos. Llevar un control riguroso de inventario en tu software POS te asegura que cada peso invertido en mercancía genere retorno.</li><li><strong>Impulsa los productos de mayor margen:</strong> No todos los productos dejan el mismo beneficio. Identifica en tus reportes cuáles artículos tienen mayor margen de contribución y colócalos en lugares visibles o prepáralos como combos atractivos.</li><li><strong>Monitorea el avance diario en tu POS:</strong> En lugar de esperar el cierre de mes para llevarte sorpresas, utiliza <strong>ProVenta</strong> en tu computadora o tableta para revisar diariamente cuánto llevas facturado versus tu meta del punto de equilibrio.</li></ul><p>Conocer tu punto de equilibrio te da la tranquilidad de tomar decisiones basadas en números reales y no en corazonadas. Da el paso hacia una administración profesional y haz que tu negocio dominicano crezca con bases financieras sólidas.</p>`
+  },
+  {
     slug: "como-imprimir-etiquetas-codigo-barras-pos",
     title: "Cómo imprimir etiquetas de código de barras desde tu sistema POS",
     metaTitle: "Imprimir etiquetas de código de barras en POS | ProVenta",
