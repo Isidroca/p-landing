@@ -5,6 +5,7 @@ import { HelmetProvider } from "react-helmet-async";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import WhatsAppButton from "../components/buttons/whats-app-button";
+import MarginCalculator from "../components/MarginCalculator";
 import { posts } from "../data/posts";
 
 const SLUG_REDIRECTS = {
@@ -171,6 +172,9 @@ const BlogPost = () => {
                                     className="img-fluid rounded-4 shadow-sm mb-5"
                                     alt={post.title}
                                 />
+                                {post.slug === "como-calcular-margen-ganancia-negocio-rd" && (
+                                    <MarginCalculator />
+                                )}
                                 <div
                                     className="blog-content fs-lg lh-base pb-3"
                                     dangerouslySetInnerHTML={{ __html: firstPart }}
