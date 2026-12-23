@@ -1,5 +1,44 @@
 export const posts = [
   {
+    slug: "como-aplicar-descuentos-y-promociones-en-caja-sin-descuadrar-el-inventario",
+    title: "Cómo aplicar descuentos y promociones en caja sin descuadrar el inventario",
+    metaTitle: "Descuentos en caja sin descuadrar inventario | ProVenta",
+    metaDescription: "Aprende a aplicar ofertas en tu negocio dominicano sin perder control del inventario ni la caja. ¡Prueba ProVenta hoy mismo!",
+    keywords: ["descuentos en caja POS","promociones inventario RD","software POS dominicano","cuadrar caja registradora"],
+    excerpt: "Descubre el método correcto para ofrecer rebajas y ofertas especiales en tu punto de venta sin que tu inventario ni tu caja sufran descuadres.",
+    date: "22 de diciembre, 2026",
+    category: "Cómo lo hago",
+    image: "/assets/img/android/opciones_imprimir_android_pdf_impresora_compartir.jpeg",
+    schemaJsonLd: {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://www.proventa.app/blog/como-aplicar-descuentos-y-promociones-en-caja-sin-descuadrar-el-inventario/"
+      },
+      "headline": "Cómo aplicar descuentos y promociones en caja sin descuadrar el inventario",
+      "description": "Aprende a aplicar ofertas en tu negocio dominicano sin perder control del inventario ni la caja. ¡Prueba ProVenta hoy mismo!",
+      "image": [
+            "https://www.proventa.app/assets/img/android/opciones_imprimir_android_pdf_impresora_compartir.jpeg"
+      ],
+      "datePublished": "2026-12-22",
+      "author": {
+            "@type": "Organization",
+            "name": "Equipo ProVenta",
+            "url": "https://www.proventa.app"
+      },
+      "publisher": {
+            "@type": "Organization",
+            "name": "ProVenta",
+            "logo": {
+                  "@type": "ImageObject",
+                  "url": "https://www.proventa.app/assets/img/logo-bg-black.png"
+            }
+      }
+},
+    content: `<p>Hacer ofertas, rebajas del 15% o el clásico "lleve dos y pague uno" son estrategias infalibles para mover la mercancía que se queda estancada en tu negocio y atraer a más clientes en República Dominicana. Sin embargo, muchos emprendedores cometen un error grave al momento de cobrar: aplican el descuento de manera informal o "inventan" un precio al vuelo en la caja registradora. Esto no solo genera dolores de cabeza al final del día, sino que arruina por completo el control de tu stock.</p><h3 class="text-xl font-bold mt-6 mb-2">El peligro de los descuentos manuales sin control</h3><p>Cuando un cajero modifica el precio de un producto directamente en la pantalla de cobro sin que el sistema lo registre como una promoción oficial, ocurren dos cosas negativas. Primero, el dinero que entra a la gaveta no coincide con el valor contable esperado, lo que provoca descuadres misteriosos en el cierre de caja. Segundo, el sistema sigue descontando unidades del inventario, pero el margen de ganancia real se distorsiona, dándote reportes de ventas erróneos que afectan tus futuras compras a suplidores.</p><h3 class="text-xl font-bold mt-6 mb-2">Cómo registrar ofertas sin perder el hilo de tu stock</h3><p>Para mantener tus finanzas sanas y el almacén al día, es fundamental utilizar herramientas tecnológicas adecuadas. Un buen sistema punto de venta debe permitirte configurar promociones predeterminadas. De esta forma, cuando el cajero escanea el artículo, el software calcula automáticamente la rebaja, ajusta el total a cobrar y descuenta exactamente la cantidad física de mercancía que salió del local, sin dejar espacio para la improvisación.</p><h3 class="text-xl font-bold mt-6 mb-2">Ventajas de gestionar tus promociones con ProVenta</h3><p>Implementar campañas de descuento en tu colmado, tienda de ropa o repuestos es sumamente sencillo si cuentas con el aliado correcto. Al utilizar <strong>ProVenta</strong>, nuestro software POS diseñado específicamente para Windows y Android, puedes crear ofertas especiales y establecer precios promocionales con anticipación. Esto te otorga múltiples beneficios:</p><ul class="list-disc pl-6 space-y-2 my-4"><li><strong>Cero descuadres:</strong> Cada peso cobrado se registra fielmente junto al motivo del descuento aplicado.</li><li><strong>Inventario en tiempo real:</strong> Sabes exactamente cuántas unidades se vendieron a precio regular y cuántas en promoción.</li><li><strong>Agilidad en el mostrador:</strong> Tus cajeros no pierden tiempo calculando rebajas a mano, evitando filas largas y errores humanos.</li><li><strong>Reportes claros:</strong> Descubre qué promociones realmente atrajeron clientes y cuáles solo disminuyeron tu margen sin gran impacto.</li></ul><h3 class="text-xl font-bold mt-6 mb-2">Buenas prácticas para lanzar promociones rentables</h3><p>Antes de anunciar una rebaja a bombo y platillo en tus redes sociales o frente a tu local, asegúrate de revisar tu inventario actual para saber con qué volumen cuentas. Define un límite de tiempo para la oferta y asegúrate de que todo tu personal conozca los términos. Lo más importante: capacita a tu equipo para que utilicen las funciones de descuento autorizadas dentro de <strong>ProVenta</strong>. Así mantendrás contentos a tus compradores con buenos precios, mientras proteges la rentabilidad y el orden administrativo de tu PyME dominicana.</p>`
+  },
+  {
     slug: "guia-retenciones-itbis-isr-pequenos-negocios-rd",
     title: "Guía de Retenciones de ITBIS e ISR para Pequeños Comerciantes en RD",
     metaTitle: "Retenciones ITBIS e ISR en RD: Guía para Comerciantes",
@@ -685,7 +724,7 @@ export const posts = [
     title: "Cómo calcular el margen de ganancia de un producto",
     metaTitle: "Calculadora de Margen de Ganancia + Fórmula y Ejemplos",
     metaDescription: "Calcula gratis el margen de ganancia de tus productos. Aprende a establecer precios de venta con ejemplos en pesos dominicanos y fórmulas sencillas.",
-    keywords: ["calculadora de margen de ganancia", "como calcular margen de ganancia", "margen bruto", "markup vs margen", "ITBIS margen de ganancia", "precios de venta RD"],
+    keywords: ["calculadora de margen de ganancia","como calcular margen de ganancia","margen bruto","markup vs margen","ITBIS margen de ganancia","precios de venta RD"],
     excerpt: "Calcula gratis el margen de ganancia de tus productos y aprende a fijar precios de venta con ejemplos en pesos dominicanos, ITBIS, descuentos y recargo sobre el costo.",
     date: "14 de octubre, 2026",
     category: "Finanzas",
