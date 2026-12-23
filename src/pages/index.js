@@ -1,10 +1,8 @@
 import "../App.css";
 import { useEffect, useState } from "react";
-import { Helmet } from "react-helmet";
-import { HelmetProvider } from "react-helmet-async";
+import { Helmet, HelmetProvider } from "react-helmet-async";
 import ShareButton from "../components/buttons/share-button";
 import WhatsAppButton from "../components/buttons/whats-app-button";
-import InvoiceSlider from "../components/buttons/general/invoice-slider";
 import { Link, useNavigate } from "react-router-dom";
 import AndroidBanner from "../components/AndroidBanner";
 import Header from "../components/Header";
@@ -12,6 +10,63 @@ import Footer from "../components/Footer";
 import LandingRedesign from "../components/LandingRedesign";
 import LandingConversion, { faqItems } from "../components/LandingConversion";
 import EmaSection from "../components/EmaSection";
+
+const coreNeeds = [
+  {
+    icon: "bx bx-receipt",
+    color: "#60a5fa",
+    title: "Facturación",
+    description: "Facturas, cotizaciones, conduces y comprobantes listos para imprimir o enviar por WhatsApp.",
+    linkLabel: "Ver modalidades",
+    to: "#pos-inteligente",
+    external: false,
+  },
+  {
+    icon: "bx bx-store-alt",
+    color: "#38bdf8",
+    title: "Punto de venta",
+    description: "Rapidez de cobro, código de barras, teclas rápidas y operación de caja por turno.",
+    linkLabel: "Conocer el POS",
+    to: "/pos/",
+    external: false,
+  },
+  {
+    icon: "bx bx-package",
+    color: "#34d399",
+    title: "Inventario",
+    description: "Existencias actualizadas con cada venta, kardex, costos, variantes y reportes de rentabilidad.",
+    linkLabel: "Ver inventario",
+    to: "/funcionalidades/inventario/",
+    external: false,
+  },
+  {
+    icon: "bx bx-check-shield",
+    color: "#22c55e",
+    title: "Facturación electrónica",
+    description: "Integración con la DGII para emitir y dar seguimiento a comprobantes fiscales electrónicos e-CF.",
+    linkLabel: "Ver facturación e-CF",
+    to: "/funcionalidades/facturacion-electronica/",
+    external: false,
+  },
+  {
+    icon: "bx bx-buildings",
+    color: "#f59e0b",
+    title: "Negocios",
+    description: "Adaptado a colmados, ferreterías, salones, farmacias, talleres y distribuidoras en RD.",
+    linkLabel: "Ver sectores",
+    to: "#sectores",
+    external: false,
+  },
+  {
+    icon: "bi bi-stars",
+    color: "#a78bfa",
+    title: "Ema",
+    description: "Consultas inteligentes sobre tus ventas, inventario, clientes y rentabilidad en lenguaje natural.",
+    linkLabel: "Conocer a Ema",
+    to: "#ema",
+    external: false,
+  },
+];
 
 function Index() {
   const navigate = useNavigate();
@@ -21,10 +76,10 @@ function Index() {
   );
 
   const heroImages = [
-    "assets/img/post-facturacion-claro.png",
-    "assets/img/pantalla_facturacion_claro.png",
-    "assets/img/facturacion_teclas_rapidas_pos.png",
-    "assets/img/kiosko/kiosko-pos-tablet.png"
+    "/assets/img/post-facturacion-claro.png",
+    "/assets/img/pantalla_facturacion_claro.png",
+    "/assets/img/facturacion_teclas_rapidas_pos.png",
+    "/assets/img/kiosko/kiosko-pos-tablet.png"
   ];
   const heroImageLabels = ["Panel de facturación", "Punto de venta", "Teclas rápidas", "ProVenta Kiosko"];
   const [currentHeroImage, setCurrentHeroImage] = useState(0);
@@ -53,7 +108,7 @@ function Index() {
     };
 
     fetchVersion();
-  }, []); // Dependencias vacías para ejecutarse solo una vez al montar
+  }, []);
 
   const download = async (e) => {
     e.preventDefault();
@@ -65,24 +120,46 @@ function Index() {
   return (
     <HelmetProvider context={helmetContext}>
       <Helmet>
-        <title>ProVenta | Software de Facturación, POS e Inventario con IA en RD</title>
+        <title>Sistema de Facturación, POS e Inventario en RD | ProVenta</title>
         <meta
           name="description"
-          content="Software de facturación con inteligencia artificial, sistema POS e inventario para negocios en República Dominicana. Conoce a Ema, tu asistente virtual de negocios."
+          content="Administra tus ventas, inventario y facturación electrónica DGII con ProVenta. Disponible en Windows, Android y web. Prueba gratis por 15 días."
         />
         <meta
           name="keywords"
-          content="software de facturación con inteligencia artificial, sistema POS con inteligencia artificial, asistente virtual para negocios, gestión de inventario con inteligencia artificial, software empresarial con IA en República Dominicana, ProVenta, Ema"
+          content="sistema de facturación, sistema POS, control de inventario, facturación electrónica DGII, punto de venta, software de facturación República Dominicana, ProVenta, Ema"
         />
         <meta name="author" content="Isidro Calderon Abreu" />
         <link rel="canonical" href="https://www.proventa.app/" />
         <meta property="og:type" content="website" />
-        <meta property="og:title" content="ProVenta | Software de Facturación, POS e Inventario con IA en RD" />
-        <meta property="og:description" content="Facturación electrónica DGII, sistema POS, inventario y Ema, tu asistente virtual con inteligencia artificial para negocios en República Dominicana." />
+        <meta property="og:title" content="Sistema de Facturación, POS e Inventario en RD | ProVenta" />
+        <meta property="og:description" content="Administra tus ventas, inventario y facturación electrónica DGII con ProVenta. Disponible en Windows, Android y web. Prueba gratis por 15 días." />
         <meta property="og:url" content="https://www.proventa.app/" />
+        <meta property="og:image" content="https://www.proventa.app/assets/img/post-facturacion-claro.png" />
         <meta name="twitter:card" content="summary_large_image" />
-        <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"SoftwareApplication",name:"ProVenta",applicationCategory:"BusinessApplication",operatingSystem:"Windows, Android",url:"https://www.proventa.app/",description:"Software de facturación, POS e inventario para negocios en República Dominicana."})}</script>
-        <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:faqItems.map(([question,answer])=>({"@type":"Question",name:question,acceptedAnswer:{"@type":"Answer",text:answer}}))})}</script>
+        <script type="application/ld+json">{JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          name: "ProVenta",
+          applicationCategory: "BusinessApplication",
+          operatingSystem: "Windows, Android, Web",
+          url: "https://www.proventa.app/",
+          description: "Administra tus ventas, inventario y facturación electrónica DGII con ProVenta. Disponible en Windows, Android y web.",
+          offers: {
+            "@type": "Offer",
+            price: "1000",
+            priceCurrency: "DOP",
+          },
+        })}</script>
+        <script type="application/ld+json">{JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqItems.map(([question, answer]) => ({
+            "@type": "Question",
+            name: question,
+            acceptedAnswer: { "@type": "Answer", text: answer },
+          })),
+        })}</script>
       </Helmet>
 
       <div className="App">
@@ -149,13 +226,13 @@ function Index() {
                       <i className="bx bx-check-shield me-1" style={{ color: "#4ade80", fontSize: "1rem" }}></i>
                       <span>Facturación DGII</span>
                     </div>
-                    <ShareButton floating={false} title="ProVenta" text="ProVenta: Software de Facturación y POS Inteligente en República Dominicana (Windows, Web y Android)" url="https://www.proventa.app/" />
+                    <ShareButton floating={false} title="ProVenta" text="Sistema de Facturación, POS e Inventario en República Dominicana (Windows, Web y Android)" url="https://www.proventa.app/" />
                   </div>
-                  <h1 className="display-2 fw-extra-bold pb-2 pb-sm-3 mb-4 animate__animated animate__fadeInUp" style={{ lineHeight: "1.1" }}>
-                    Facturación y POS <span className="text-primary text-gradient-blue">Inteligente</span> en Web, Windows y Android
+                  <h1 className="display-3 fw-extra-bold pb-2 pb-sm-3 mb-4 animate__animated animate__fadeInUp" style={{ lineHeight: "1.12" }}>
+                    Sistema de <span className="text-primary text-gradient-blue">facturación y punto de venta</span> para negocios en República Dominicana
                   </h1>
                   <p className="fs-xl text-light opacity-80 mb-4 animate__animated animate__fadeInUp animate__delay-1s" style={{ maxWidth: "560px" }}>
-                    Vende desde cualquier lugar y en cualquier dispositivo. Accede a ProVenta directo en tu navegador web o descarga nuestras aplicaciones nativas para tu negocio.
+                    Controla tu facturación, inventario, POS y facturación electrónica DGII desde un solo lugar. Disponible en Windows, Android y web, con Ema como tu asistente inteligente.
                   </p>
 
                   {/* CTAs con jerarquía premium */}
@@ -168,7 +245,6 @@ function Index() {
                     >
                       x
                     </a>
-                    {/* Botón Principal: registro directo en la App Web */}
                     <a
                       href="https://app.proventa.do/#/register"
                       target="_blank"
@@ -180,7 +256,6 @@ function Index() {
                       <span>Registra tu empresa ahora</span>
                       <i className="bx bx-chevron-right fs-4 ms-1 opacity-75"></i>
                     </a>
-                    {/* Botón Windows Desktop */}
                     <a
                       href={"/"}
                       onClick={async (e) => download(e)}
@@ -190,7 +265,6 @@ function Index() {
                       <i className="bx bxl-windows fs-4 me-2 text-info"></i>
                       Descargar Windows
                     </a>
-                    {/* Botón Android */}
                     <Link
                       to="/android"
                       className="btn btn-lg btn-outline-light border-opacity-25 px-3 py-3 d-inline-flex align-items-center justify-content-center"
@@ -235,7 +309,6 @@ function Index() {
 
                 <div className="col-xl-7 col-lg-7 d-flex justify-content-center animate__animated animate__fadeInRight">
                   <div className="home-hero-product position-relative">
-                    {/* Glass Card Backdrop (Increased size and blur) */}
                     <div className="position-absolute top-50 start-50 translate-middle bg-primary opacity-15 rounded-circle"
                       style={{
                         width: "120%",
@@ -269,61 +342,53 @@ function Index() {
                         ></button>
                       ))}
                     </div>
-
-                    {/* Floating Info Card ocultar por ahora, no se ve bien 
-                    <div className=" position-absolute bottom-0 start-0 translate-middle-x mb-5 ms-md-n5 d-none d-md-block animate__animated animate__bounceIn">
-                      <div className="bg-dark bg-opacity-80 border border-white border-opacity-10 rounded-4 p-3 shadow-lg" style={{ backdropFilter: "blur(15px)", minWidth: "220px" }}>
-                        <div className="d-flex align-items-center mb-2">
-                          <div className="bg-success bg-opacity-20 text-success rounded-circle p-1 me-2">
-                            <i className="bx bx-trending-up"></i>
-                          </div>
-                          <span className="fs-xs fw-bold text-light">VENTAS DEL DÍA</span>
-                        </div>
-                        <div className="h4 text-white mb-0">RD$ 45,200.00</div>
-                        <div className="fs-xs text-success mt-1">
-                          <i className="bx bx-caret-up"></i> +12.5% vs ayer
-                        </div>
-                      </div>
-                    </div>
-                    */}
                   </div>
                 </div>
               </div>
             </div>
           </section>
 
-          {/* aunque lo tenemos mas abajo no quiero ponerlo tan arriba, algunas personas podrian pensar que solo funciona para estos rublos */}
-          <section className="d-none container py-4 mb-2 mb-md-4 mb-lg-5">
-            <div className="d-flex flex-wrap align-items-center justify-content-center justify-content-md-between border-top border-bottom border-light border-opacity-10 py-4 py-md-5 gap-4">
-              <div className="text-center text-md-start mb-2 mb-md-0">
-                <h4 className="h5 mb-1 opacity-60">Ideal para:</h4>
-              </div>
-              <div className="d-flex flex-wrap justify-content-center gap-4 gap-md-5 opacity-40 grayscale-filter-hover transition-all">
-                <div className="text-center" style={{ minWidth: "100px" }}>
-                  <i className="bx bx-store fs-1 mb-2"></i>
-                  <div className="fs-xs fw-bold">FERRETERÍAS</div>
+          <AndroidBanner />
+
+          {/* Seis necesidades clave */}
+          <section className="container py-5 my-lg-4" aria-labelledby="core-needs-title">
+            <div className="text-center mx-auto mb-5" style={{ maxWidth: "760px" }}>
+              <span className="badge bg-primary bg-opacity-10 text-primary rounded-pill px-3 py-2 mb-3 fw-semibold">
+                FACTURACIÓN, POS E INVENTARIO
+              </span>
+              <h2 id="core-needs-title" className="h1 mb-3">
+                Todo lo esencial para administrar y hacer crecer tu negocio
+              </h2>
+              <p className="fs-lg text-muted mb-0">
+                Desde el cobro rápido en caja hasta el control de existencias, comprobantes fiscales DGII y análisis inteligente con Ema.
+              </p>
+            </div>
+            <div className="row g-4">
+              {coreNeeds.map((need) => (
+                <div className="col-md-6 col-lg-4" key={need.title}>
+                  <article className="h-100 p-4 rounded-4 border bg-white shadow-sm d-flex flex-column">
+                    <div
+                      className="d-inline-flex align-items-center justify-content-center rounded-3 mb-3"
+                      style={{ width: 52, height: 52, background: `${need.color}1f` }}
+                    >
+                      <i className={`${need.icon} fs-3`} style={{ color: need.color }} aria-hidden="true"></i>
+                    </div>
+                    <h3 className="h5 mb-2">{need.title}</h3>
+                    <p className="text-muted mb-4 flex-grow-1">{need.description}</p>
+                    {need.to.startsWith("#") ? (
+                      <a href={need.to} className="fw-semibold text-decoration-none d-inline-flex align-items-center">
+                        {need.linkLabel} <i className="bx bx-right-arrow-alt ms-1 fs-5" aria-hidden="true"></i>
+                      </a>
+                    ) : (
+                      <Link to={need.to} className="fw-semibold text-decoration-none d-inline-flex align-items-center">
+                        {need.linkLabel} <i className="bx bx-right-arrow-alt ms-1 fs-5" aria-hidden="true"></i>
+                      </Link>
+                    )}
+                  </article>
                 </div>
-                <div className="text-center" style={{ minWidth: "100px" }}>
-                  <i className="bx bx-plus-medical fs-1 mb-2"></i>
-                  <div className="fs-xs fw-bold">FARMACIAS</div>
-                </div>
-                <div className="text-center" style={{ minWidth: "100px" }}>
-                  <i className="bx bx-wine fs-1 mb-2"></i>
-                  <div className="fs-xs fw-bold">COLMADOS</div>
-                </div>
-                <div className="text-center" style={{ minWidth: "100px" }}>
-                  <i className="bx bx-cut fs-1 mb-2"></i>
-                  <div className="fs-xs fw-bold">SALONES</div>
-                </div>
-                <div className="text-center" style={{ minWidth: "100px" }}>
-                  <i className="bx bx-book fs-1 mb-2"></i>
-                  <div className="fs-xs fw-bold">LIBRERÍAS</div>
-                </div>
-              </div>
+              ))}
             </div>
           </section>
-
-          <AndroidBanner />
 
           <EmaSection headingAs="h2" showPageLink={true} />
 
@@ -344,28 +409,29 @@ function Index() {
                 venta en la nube está diseñado para negocios en República
                 Dominicana que buscan rapidez, control de inventario,
                 integración con tienda en línea y una interfaz intuitiva para
-                cajeros. Ideal para supermercados, colmados, salones, librerías
-                y mucho más.
+                cajeros. Ideal para supermercados, colmados, ferreterías,
+                farmacias, salones, librerías y mucho más.
               </p>
             </div>
 
             <div className="position-relative px-4 px-sm-5 mb-3 mb-md-4">
               <img
-                src="assets/img/pantalla_facturacion_claro.png"
+                src="/assets/img/pantalla_facturacion_claro.png"
                 width="1079"
                 className="d-block mx-auto"
                 style={{
                   borderRadius: "1.5rem",
                   boxShadow: "0 1.875rem 7.5rem -.625rem rgba(124,125,152, .2)",
                 }}
-                alt="consulta cliente en la DGII con su rnc, un software fácil de usar."
+                alt="Consulta cliente en la DGII con su RNC desde el software de facturación ProVenta"
+                loading="lazy"
               />
               <div
                 className="position-absolute w-100"
                 style={{ left: "0", bottom: "13%", paddingRight: "74.33%" }}
               >
                 <img
-                  src="assets/img/factura-vista-previa.png"
+                  src="/assets/img/factura-vista-previa.png"
                   width="308"
                   className="rellax d-block"
                   style={{
@@ -373,40 +439,13 @@ function Index() {
                     boxShadow:
                       "0 1.875rem 7.5rem -.625rem rgba(124,125,152, .2)",
                   }}
-                  alt="vista previa de factura y generación de pdf."
+                  alt="Vista previa de factura en PDF lista para enviar por email y WhatsApp"
                   data-rellax-percentage="0.5"
                   data-rellax-speed="1"
                   data-disable-parallax-down="lg"
+                  loading="lazy"
                 />
               </div>
-              <div
-                className="position-absolute w-100"
-                style={{ left: "0", bottom: "12%", paddingRight: "74.16%" }}
-              >
-                <img
-                  src="assets/img/factura-vista-previa.png"
-                  width="310"
-                  className="rellax d-block"
-                  style={{
-                    borderRadius: ".75rem",
-                    boxShadow:
-                      "0 1.875rem 7.5rem -.625rem rgba(124,125,152, .2)",
-                  }}
-                  alt="envia facturas por email y whatsapp a tu clientes"
-                  data-rellax-percentage="0.5"
-                  data-rellax-speed="1"
-                  data-disable-parallax-down="lg"
-                />
-              </div>
-              <div
-                className="position-absolute w-100"
-                style={{
-                  right: "0",
-                  bottom: "9.4%",
-                  paddingLeft: "64.83%",
-                  paddingRight: "5.5%",
-                }}
-              ></div>
             </div>
           </section>
 
@@ -536,9 +575,9 @@ function Index() {
                           Facturación ágil, códigos de barras, inventario en tiempo real y una operación pensada para
                           atender más clientes con velocidad y precisión.
                         </p>
-                        <a href="#pos-inteligente" className="proventa-feature-link">
-                          Conocer el POS <i className="bx bx-down-arrow-alt"></i>
-                        </a>
+                        <Link to="/pos/" className="proventa-feature-link">
+                          Conocer el POS <i className="bx bx-right-arrow-alt"></i>
+                        </Link>
                       </div>
                     </div>
                   </article>
@@ -660,875 +699,6 @@ function Index() {
           <LandingRedesign />
           <LandingConversion />
 
-          <section className="d-none container pb-5 pt-5 mb-md-0 mb-lg-0 mb-xl-0">
-            <div className="row align-items-center pt-2 pb-3">
-              <div className="col-md-6 col-xl-5 text-center text-md-start mb-5 mb-md-0">
-                <h2 className="h1 pb-2 pb-lg-3">POS Inteligente</h2>
-                <p className="pb-2 mb-4 mb-lg-5">
-                  Transforma tu punto de venta con tecnología avanzada, diseñada
-                  para procesar transacciones sin esfuerzo. Ideal para el uso
-                  con código de barras en supermercados, ferreterías, farmacias
-                  y colmados. Maximiza la velocidad y precisión en cada venta,
-                  reduciendo tiempos de espera para tus clientes.
-                </p>
-                <hr />
-                <div className="d-flex justify-content-center justify-content-md-between pt-4 pt-lg-5">
-                  <div className="mx-3 mx-md-0">
-                    <div className="display-3 text-dark mb-1">100%</div>
-                    <span>
-                      En la nube. Conéctate desde cualquier lugar, seguro y ágil
-                    </span>
-                  </div>
-                  <div className="mx-3 mx-md-0 ms-3">
-                    <div className="display-3 text-dark mb-1">Temas</div>
-                    <span>
-                      Soporte para múltiples temas. Trabaja como te sientas
-                      cómodo
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="col-md-6 offset-xl-1">
-                <div
-                  className="parallax ratio ratio-1x1 mx-auto"
-                  style={{ maxWidth: "550px" }}
-                >
-                  <div
-                    className="parallax-layer position-absolute zindex-2"
-                    data-depth="-0.15"
-                  >
-                    <img
-                      src="assets/img/landing/saas-3/feature-2/avatars.png"
-                      alt="Avatar"
-                    />
-                  </div>
-                  <div
-                    className="parallax-layer d-flex justify-content-center align-items-center position-absolute top-0 start-0 w-100 h-100"
-                    data-depth="0.1"
-                  >
-                    <div
-                      className="rounded-circle bg-primary"
-                      style={{ width: "70%", height: "70%", opacity: ".06" }}
-                    ></div>
-                  </div>
-                  <div
-                    className="parallax-layer d-flex justify-content-center align-items-center position-absolute top-0 start-0 w-100 h-100"
-                    data-depth="0.2"
-                  >
-                    <div
-                      className="rounded-circle bg-primary"
-                      style={{ width: "55%", height: "55%", opacity: ".06" }}
-                    ></div>
-                  </div>
-                  <div
-                    className="parallax-layer d-flex justify-content-center align-items-center position-absolute top-0 start-0 w-100 h-100 zindex-3"
-                    data-depth="0.4"
-                  >
-                    <div
-                      className="d-flex justify-content-center align-items-center rounded-circle bg-primary"
-                      style={{
-                        width: "93px",
-                        height: "93px",
-                        boxShadow:
-                          "0 .1875rem 1.875rem -.125rem rgba(99,102,241, .95)",
-                      }}
-                    >
-                      <span className="h5 text-light mb-0">
-                        <i className="bi bi-shop"></i> +
-                      </span>
-                    </div>
-                  </div>
-                  <div
-                    className="parallax-layer d-flex justify-content-center align-items-center position-absolute top-0 start-0 w-100 h-100"
-                    data-depth="0.3"
-                  >
-                    <div
-                      className="rounded-circle bg-primary"
-                      style={{ width: "40%", height: "40%", opacity: ".06" }}
-                    ></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section className="d-none container pt-0 pt-sm-0 pb-5 mb-md-2 mb-lg-4 mb-xl-5">
-            <div className="row align-items-center mb-2 pb-sm-3 pb-md-4">
-              <div className="col-md-5 col-lg-6 col-xl-5 offset-xl-1 order-md-2 text-center text-md-start mb-5 mb-md-0">
-                <h2 className="h1 pb-2 pb-lg-3">Simplifica tu Facturación</h2>
-                <p>
-                  Optimiza y acelera tus ventas con ProVenta, un avanzado
-                  sistema diseñado específicamente para negocios que requieren
-                  un control preciso y detallado de sus operaciones. Desde la
-                  facturación de productos y servicios hasta la gestión de
-                  comisiones de empleados, ProVenta te permite manejar cada
-                  aspecto de tu negocio con total facilidad. Genera facturas
-                  personalizadas basadas en cotizaciones en cuestión de
-                  segundos, asegurando un flujo de trabajo rápido y eficiente.
-                </p>
-                <p>
-                  Este sistema es ideal para una amplia gama de negocios como
-                  salones de belleza, spas, librerías, y más. Además, su
-                  interfaz intuitiva y amigable permite una operación sin
-                  complicaciones, incluso desde dispositivos táctiles,
-                  reduciendo la necesidad del uso del teclado. Con ProVenta,
-                  llevar el control de tu negocio nunca ha sido tan fácil ni tan
-                  eficiente.
-                </p>
-                <hr />
-                <div className="d-flex flex-wrap flex-sm-nowrap justify-content-center justify-content-md-between pt-3">
-                  <img
-                    src="assets/img/ferreteria_pos_high.png"
-                    width="120"
-                    className="d-block m-2 mx-md-0"
-                    alt="facturación ferreterías"
-                    style={{ height: "250px", objectFit: "cover" }}
-                  />
-                  <img
-                    src="assets/img/salon_pos_high.png"
-                    width="120"
-                    className="d-block m-2 mx-md-0"
-                    alt="facturación para salones de belleza con comision a empleados"
-                    style={{ height: "250px", objectFit: "cover" }}
-                  />
-                  <img
-                    src="assets/img/spa.jpg"
-                    width="120"
-                    className="d-block m-2 mx-md-0"
-                    alt="BlockFi"
-                    style={{ height: "250px" }}
-                  />
-                  <img
-                    src="assets/img/autopartes_pos_high.png"
-                    width="120"
-                    className="d-block m-2 mx-md-0"
-                    alt="facturacion para repuestos de vehículos y autopartes"
-                    style={{ height: "250px", objectFit: "cover" }}
-                  />
-                </div>
-              </div>
-
-              <div className="col-md-7 col-lg-6 order-md-1">
-                <div
-                  className="position-relative"
-                  style={{ maxWidth: "636px" }}
-                >
-                  <img
-                    src="assets/img/temas-claro-oscuro.png"
-                    className="d-block rounded-3 mt-md-0"
-                    alt="trabaja como te sientas mas cómodo, elije entre temas claro o oscuro"
-                    style={{
-                      boxShadow:
-                        "0 1.875rem 7.5rem -.625rem rgba(124,125,152, .2)",
-                    }}
-                  />
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section className="d-none dark-mode bg-dark pt-5 pb-5 mb-md-2 mb-lg-4 mb-xl-5">
-            <div className="row justify-content-center mb-5">
-              <div className="col-lg-7 text-center">
-                <h2 className="display-4 mb-3">Todo lo que necesitas en un <span className="text-primary">solo lugar</span></h2>
-                <p className="fs-lg text-muted">Gestión integral diseñada para simplificar el caos operativo de tu negocio.</p>
-              </div>
-            </div>
-
-            <div className="row g-4">
-              <div className="col-lg-3 col-md-4 col-sm-6">
-                <div className="card h-100 border-0 shadow-sm card-hover bg-transparent">
-                  <div className="card-body">
-                    <div className="d-inline-block bg-primary bg-opacity-10 text-primary rounded-3 p-3 mb-4">
-                      <i className="bx bx-package fs-2"></i>
-                    </div>
-                    <h3 className="h5 mb-2">Gestión de Inventario</h3>
-                    <p className="fs-sm text-muted mb-0">Alertas de stock bajo, historial de movimientos y control preciso por sucursal.</p>
-                  </div>
-                </div>
-              </div>
-              <div className="col-lg-3 col-md-4 col-sm-6">
-                <div className="card h-100 border-0 shadow-sm card-hover bg-transparent">
-                  <div className="card-body">
-                    <div className="d-inline-block bg-info bg-opacity-10 text-info rounded-3 p-3 mb-4">
-                      <i className="bx bx-user-voice fs-2"></i>
-                    </div>
-                    <h3 className="h5 mb-2">Manejo de Clientes</h3>
-                    <p className="fs-sm text-muted mb-0">Perfiles de clientes, historial de compras y envío de facturas por WhatsApp.</p>
-                  </div>
-                </div>
-              </div>
-              <div className="col-lg-3 col-md-4 col-sm-6">
-                <div className="card h-100 border-0 shadow-sm card-hover bg-transparent">
-                  <div className="card-body">
-                    <div className="d-inline-block bg-success bg-opacity-10 text-success rounded-3 p-3 mb-4">
-                      <i className="bx bx-cart-alt fs-2"></i>
-                    </div>
-                    <h3 className="h5 mb-2">Pedidos Online</h3>
-                    <p className="fs-sm text-muted mb-0">Recibe pedidos de tus clientes directamente en tu sistema de POS.</p>
-                  </div>
-                </div>
-              </div>
-              <div className="col-lg-3 col-md-4 col-sm-6">
-                <div className="card h-100 border-0 shadow-sm card-hover bg-transparent">
-                  <div className="card-body">
-                    <div className="d-inline-block bg-warning bg-opacity-10 text-warning rounded-3 p-3 mb-4">
-                      <i className="bx bx-file fs-2"></i>
-                    </div>
-                    <h3 className="h5 mb-2">Cotizaciones</h3>
-                    <p className="fs-sm text-muted mb-0">Convierte cotizaciones en facturas reales con un solo clic.</p>
-                  </div>
-                </div>
-              </div>
-              <div className="col-lg-3 col-md-4 col-sm-6">
-                <div className="card h-100 border-0 shadow-sm card-hover bg-transparent">
-                  <div className="card-body">
-                    <div className="d-inline-block bg-danger bg-opacity-10 text-danger rounded-3 p-3 mb-4">
-                      <i className="bx bx-id-card fs-2"></i>
-                    </div>
-                    <h3 className="h5 mb-2">Nómina y Comisiones</h3>
-                    <p className="fs-sm text-muted mb-0">Control de pagos a empleados y comisiones por ventas automáticas.</p>
-                  </div>
-                </div>
-              </div>
-              <div className="col-lg-3 col-md-4 col-sm-6">
-                <div className="card h-100 border-0 shadow-sm card-hover bg-transparent">
-                  <div className="card-body">
-                    <div className="d-inline-block bg-dark bg-opacity-10 text-dark rounded-3 p-3 mb-4">
-                      <i className="bx bx-group fs-2"></i>
-                    </div>
-                    <h3 className="h5 mb-2">Multi-Usuarios</h3>
-                    <p className="fs-sm text-muted mb-0">Roles personalizados para cajeros, administradores y contables.</p>
-                  </div>
-                </div>
-              </div>
-              <div className="col-lg-3 col-md-4 col-sm-6">
-                <div className="card h-100 border-0 shadow-sm card-hover bg-transparent">
-                  <div className="card-body">
-                    <div className="d-inline-block bg-primary bg-opacity-10 text-primary rounded-3 p-3 mb-4">
-                      <i className="bx bx-image-alt fs-2"></i>
-                    </div>
-                    <h3 className="h5 mb-2">Productos con Fotos</h3>
-                    <p className="fs-sm text-muted mb-0">Identifica tus productos rápidamente con hasta 6 fotos por artículo.</p>
-                  </div>
-                </div>
-              </div>
-              <div className="col-lg-3 col-md-4 col-sm-6">
-                <div className="card h-100 border-0 shadow-sm card-hover bg-transparent">
-                  <div className="card-body">
-                    <div className="d-inline-block bg-success bg-opacity-10 text-success rounded-3 p-3 mb-4">
-                      <i className="bx bx-support fs-2"></i>
-                    </div>
-                    <h3 className="h5 mb-2">Soporte Vitalicio</h3>
-                    <p className="fs-sm text-muted mb-0">Estamos contigo en cada paso con soporte local en español.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* Section: Pricing (Premium Dark Mode) */}
-          <section className="dark-mode bg-dark py-5 mt-5" id="planes" style={{ background: "linear-gradient(180deg, #0b0f19 0%, #05070a 100%)", display: 'none' }} >
-            <div className="container mt-lg-5 my-md-4 my-3 py-xl-3">
-              <div className="text-center mb-5 animate__animated animate__fadeIn">
-                <h2 className="display-4 text-white mb-3">Planes que <span className="text-primary">Crecen Contigo</span></h2>
-                <p className="fs-xl text-light opacity-70">Precios transparentes, sin sorpresas. Comienza tu transformación digital hoy.</p>
-              </div>
-
-              <div className="row g-4 justify-content-center">
-                {/* Personal */}
-                <div className="col-lg-4 col-md-6">
-                  <div className="card h-100 border-white border-opacity-10 bg-secondary p-4 rounded-4 shadow-lg animate__animated animate__fadeInLeft" style={{ backdropFilter: "blur(10px)" }}>
-                    <div className="card-body">
-                      <h3 className="h4 text-white mb-2">Personal</h3>
-                      <p className="fs-sm text-light opacity-60 mb-4">Ideal para emprendedores y negocios que están dando sus primeros pasos.</p>
-                      <div className="display-5 text-white mb-1">RD$1,000</div>
-                      <div className="fs-sm text-light opacity-50 mb-4">por mes</div>
-                      <ul className="list-unstyled fs-sm text-light opacity-80 mb-5">
-                        <li className="d-flex align-items-center mb-3"><i className="bx bx-check-circle text-primary me-2 fs-5"></i> 1 Usuarios incluidos</li>
-                        <li className="d-flex align-items-center mb-3"><i className="bx bx-check-circle text-primary me-2 fs-5"></i> 5 Empleados</li>
-                        <li className="d-flex align-items-center mb-3"><i className="bx bx-check-circle text-primary me-2 fs-5"></i> Facturas Ilimitadas</li>
-                        <li className="d-flex align-items-center mb-3"><i className="bx bx-check-circle text-primary me-2 fs-5"></i> Versión Android Incluida</li>
-                      </ul>
-                    </div>
-                    <div className="card-footer bg-transparent border-0 pt-0">
-                      <a href={"/"} onClick={async (e) => download(e)} className="btn btn-outline-light w-100 py-3 rounded-pill border-opacity-25">Probar Gratis</a>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Emprendedor - Most Popular */}
-                <div className="col-lg-4 col-md-6">
-                  <div className="card h-100 border-0 shadow-primary bg-primary p-4 rounded-4 position-relative overflow-hidden animate__animated animate__pulse animate__infinite animate__slower" style={{ animationDuration: "3s" }}>
-                    <div className="position-absolute top-0 end-0 bg-warning text-dark px-4 py-1 fs-xs fw-bold" style={{ transform: "rotate(45deg) translate(25px, -10px)", width: "160px", textAlign: "center", boxShadow: "0 2px 10px rgba(0,0,0,0.2)" }}>MÁS VENDIDO</div>
-                    <div className="card-body text-white">
-                      <h3 className="h4 text-white mb-2">Emprendedor</h3>
-                      <p className="fs-sm opacity-80 mb-4">La solución perfecta para pequeños comercios y PYMEs en crecimiento.</p>
-                      <div className="display-5 text-white mb-1">RD$1,800</div>
-                      <div className="fs-sm opacity-70 mb-4">por mes</div>
-                      <ul className="list-unstyled fs-sm mb-5">
-                        <li className="d-flex align-items-center mb-3"><i className="bx bx-check-circle text-warning me-2 fs-5"></i> 3 Usuarios incluidos</li>
-                        <li className="d-flex align-items-center mb-3"><i className="bx bx-check-circle text-warning me-2 fs-5"></i> 10 Empleados</li>
-                        <li className="d-flex align-items-center mb-3"><i className="bx bx-check-circle text-warning me-2 fs-5"></i> Reportes de Ventas Avanzados</li>
-                        <li className="d-flex align-items-center mb-3"><i className="bx bx-check-circle text-warning me-2 fs-5"></i> Pedidos Online Integrados</li>
-                      </ul>
-                    </div>
-                    <div className="card-footer bg-transparent border-0 pt-0">
-                      <a href={"/"} onClick={async (e) => download(e)} className="btn btn-light w-100 py-3 rounded-pill shadow-sm fw-bold">Descargar Ahora</a>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Profesional */}
-                <div className="col-lg-4 col-md-6">
-                  <div className="card h-100 border-white border-opacity-10 bg-secondary p-4 rounded-4 shadow-lg animate__animated animate__fadeInRight" style={{ backdropFilter: "blur(10px)" }}>
-                    <div className="card-body">
-                      <h3 className="h4 text-white mb-2">Profesional</h3>
-                      <p className="fs-sm text-light opacity-60 mb-4">Para empresas con alto volumen y múltiples puntos de venta.</p>
-                      <div className="display-5 text-white mb-1">RD$2,300</div>
-                      <div className="fs-sm text-light opacity-50 mb-4">por mes</div>
-                      <ul className="list-unstyled fs-sm text-light opacity-80 mb-5">
-                        <li className="d-flex align-items-center mb-3"><i className="bx bx-check-circle text-primary me-2 fs-5"></i> 5 Ilimitados</li>
-                        <li className="d-flex align-items-center mb-3"><i className="bx bx-check-circle text-primary me-2 fs-5"></i> Empleados Ilimitados</li>
-                        <li className="d-flex align-items-center mb-3"><i className="bx bx-check-circle text-primary me-2 fs-5"></i> Soporte local en español</li>
-                        <li className="d-flex align-items-center mb-3"><i className="bx bx-check-circle text-primary me-2 fs-5"></i> Multisuclursales</li>
-                      </ul>
-                    </div>
-                    <div className="card-footer bg-transparent border-0 pt-0">
-                      <a href={"/"} onClick={async (e) => download(e)} className="btn btn-outline-light w-100 py-3 rounded-pill border-opacity-25">Hablar con Ventas</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* Section: Business Types (Clean Light Mode) */}
-          <section className="d-none bg-white py-5 my-md-2 my-lg-4 my-xl-5 overflow-hidden">
-            <div className="container py-2 py-md-4">
-              <div className="row justify-content-center pt-1 pb-1 mb-5">
-                <div className="col-lg-8 col-md-9 text-center">
-                  <div className="badge bg-secondary text-dark mb-3 px-3 py-2 rounded-pill fw-bold">CASOS DE USO</div>
-                  <h2 className="display-4 text-dark mb-4">Una solución <span className="text-primary">a tu medida</span></h2>
-                  <p className="fs-lg text-muted mb-0">
-                    No importa el sector de tu negocio. ProVenta está diseñado para adaptarse y potenciar cada una de tus operaciones diarias con herramientas específicas.
-                  </p>
-                </div>
-              </div>
-
-              <div className="row g-4 g-xl-5 justify-content-center">
-                <div className="col-md-6 col-lg-3">
-                  <div className="card border-0 shadow-sm h-100 card-hover transition-all">
-                    <img src="assets/img/ferreteria_pos_high.png" className="card-img-top" alt="Ferreterías" style={{ height: "250px", objectFit: "cover" }} />
-                    <div className="card-body p-4">
-                      <h3 className="h5 mb-3">Ferreterías</h3>
-                      <p className="fs-sm text-muted mb-0">Modalidad de "caja única": los vendedores despachan y el cajero factura. Control total de inventario por libras, metros o unidades.</p>
-                      <div className="mt-4 pt-2 border-top border-light">
-                        <span className="text-primary fw-bold fs-xs text-uppercase">Ver más detalles <i className="bx bx-right-arrow-alt align-middle ms-1"></i></span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="col-md-6 col-lg-3">
-                  <div className="card border-0 shadow-sm h-100 card-hover transition-all">
-                    <img src="assets/img/autopartes_pos_high.png" className="card-img-top" alt="Auto partes" style={{ height: "250px", objectFit: "cover" }} />
-                    <div className="card-body p-4">
-                      <h3 className="h5 mb-3">Auto partes</h3>
-                      <p className="fs-sm text-muted mb-0">Gestión de repuestos y accesorios con búsqueda inteligente. Convierte cotizaciones de clientes en facturas en segundos.</p>
-                      <div className="mt-4 pt-2 border-top border-light">
-                        <span className="text-primary fw-bold fs-xs text-uppercase">Optimizar ventas <i className="bx bx-right-arrow-alt align-middle ms-1"></i></span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="col-md-6 col-lg-3">
-                  <div className="card border-0 shadow-sm h-100 card-hover transition-all">
-                    <img src="assets/img/supermercados_pos_high.png" className="card-img-top" alt="Supermercados" style={{ height: "250px", objectFit: "cover" }} />
-                    <div className="card-body p-4">
-                      <h3 className="h5 mb-3">Supermercados</h3>
-                      <p className="fs-sm text-muted mb-0">Facturación ultra-rápida con atajos de teclado y códigos de barras. Cierres de caja precisos por cajero y turno.</p>
-                      <div className="mt-4 pt-2 border-top border-light">
-                        <span className="text-primary fw-bold fs-xs text-uppercase">Configurar POS <i className="bx bx-right-arrow-alt align-middle ms-1"></i></span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="col-md-6 col-lg-3">
-                  <div className="card border-0 shadow-sm h-100 card-hover transition-all">
-                    <img src="assets/img/salon_pos_high.png" className="card-img-top" alt="Salones de belleza" style={{ height: "250px", objectFit: "cover" }} />
-                    <div className="card-body p-4">
-                      <h3 className="h5 mb-3">Salones y Spas</h3>
-                      <p className="fs-sm text-muted mb-0">Cálculo automático de comisiones por servicio para cada empleado. Gestión de propinas y agenda de clientes integrada.</p>
-                      <div className="mt-4 pt-2 border-top border-light">
-                        <span className="text-primary fw-bold fs-xs text-uppercase">Probar sistema <i className="bx bx-right-arrow-alt align-middle ms-1"></i></span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-          <section className="d-none position-relative dark-mode bg-dark py-5 my-md-2 my-lg-4 my-xl-0 overflow-hidden">
-            <div className="container position-relative zindex-2">
-              <div className="row justify-content-center pt-1 pb-1 mb-2 mb-md-3 mb-lg-4">
-                <div className="col-lg-8 col-md-10 text-center my-3">
-                  <h2 className="display-5 mb-4">
-                    Tu negocio en tu bolsillo 📱
-                  </h2>
-                  <p
-                    className="fs-lg text-light opacity-70 mb-5 mx-auto"
-                    style={{ maxWidth: "600px" }}
-                  >
-                    Gestiona facturas, revisa tus KPIs y controla tu inventario
-                    desde cualquier lugar con nuestra nueva versión para
-                    Android.
-                  </p>
-
-                  <div
-                    className="position-relative mt-5 mb-5 d-flex justify-content-center align-items-center"
-                    style={{ minHeight: "500px" }}
-                  >
-                    {/* Círculo de brillo de fondo corregido */}
-                    <div
-                      className="position-absolute top-50 start-50 translate-middle rounded-circle bg-primary opacity-20"
-                      style={{
-                        width: "400px",
-                        height: "400px",
-                        filter: "blur(100px)",
-                        zIndex: 0,
-                      }}
-                    ></div>
-
-                    {/* Imagen Izquierda (Facturación) */}
-                    <img
-                      src="/assets/img/android/pantalla_generar_nueva_factura_android.jpeg"
-                      alt="Facturación Android"
-                      className="img-fluid rounded-4 shadow-lg border border-white border-opacity-10 d-none d-md-block position-absolute"
-                      style={{
-                        maxHeight: "400px",
-                        transform: "rotate(-15deg) translateX(-140%)",
-                        zIndex: 1,
-                      }}
-                    />
-
-                    {/* Imagen Central (KPIs - Principal) */}
-                    <img
-                      src="/assets/img/android/dashboard_android_kpis.jpeg"
-                      alt="Dashboard ProVenta Android"
-                      className="img-fluid rounded-4 shadow-lg border border-primary border-opacity-25 position-relative"
-                      style={{
-                        maxHeight: "500px",
-                        zIndex: 3,
-                        boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.5)",
-                      }}
-                    />
-
-                    {/* Imagen Derecha (Detalle Factura) */}
-                    <img
-                      src="/assets/img/android/factura_detalle_android.jpeg"
-                      alt="Detalle Factura Android"
-                      className="img-fluid rounded-4 shadow-lg border border-white border-opacity-10 d-none d-md-block position-absolute"
-                      style={{
-                        maxHeight: "400px",
-                        transform: "rotate(15deg) translateX(140%)",
-                        zIndex: 1,
-                      }}
-                    />
-                  </div>
-
-                  <div className="pt-4">
-                    <Link
-                      to="/android"
-                      className="btn btn-primary btn-lg rounded-pill shadow-primary px-5"
-                    >
-                      <i className="bx bxl-android fs-4 me-2"></i>
-                      Descubrir versión Mobile
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section className="d-none bg-secondary py-5">
-            <div className="container my-2 py-md-2 py-lg-5">
-              <div className="row">
-                <div className="col-xl-4 col-md-5 text-center text-md-start pb-2 pb-md-0 mb-4 mb-md-0">
-                  <h2 className="pb-3 mb-1 mb-lg-2">
-                    ¿Tienes preguntas? <br className="d-none d-md-inline" />
-                    Estas son las más comunes
-                  </h2>
-                  <p className="fs-lg pb-3 mb-2 mb-lg-3">
-                    ¿Todavía tiene preguntas sin responder y necesita ponerse en
-                    contacto?
-                  </p>
-                  <a
-                    href="/"
-                    onClick={(e) => e.preventDefault()}
-                    className="btn btn-primary"
-                  >
-                    <i className="bx bxl-whatsapp fs-4 me-2"></i> (809) 787-4963
-                  </a>
-                </div>
-                <div className="col-md-7 offset-xl-1">
-                  <div className="accordion" id="faq">
-                    <div className="accordion-item border-0 rounded-3 shadow-sm mb-3">
-                      <h2 className="accordion-header" id="q1-heading">
-                        <button
-                          className="accordion-button shadow-none rounded-3 collapsed"
-                          type="button"
-                          data-bs-toggle="collapse"
-                          data-bs-target="#q1"
-                          aria-expanded="false"
-                          aria-controls="q1"
-                        >
-                          ¿Cómo sé qué plan es el adecuado para mí?
-                        </button>
-                      </h2>
-                      <div
-                        id="q1"
-                        className="accordion-collapse collapse"
-                        aria-labelledby="q1-heading"
-                        data-bs-parent="#faq"
-                      >
-                        <div className="accordion-body pt-0">
-                          <p>
-                            Al elegir el plan adecuado para ti, es importante
-                            considerar tus necesidades específicas y el tamaño
-                            de tu negocio. ProVenta ofrece diferentes planes que
-                            se adaptan a distintos niveles de operación. Aquí
-                            hay algunos factores a tener en cuenta al decidir
-                            qué plan es el adecuado para ti:
-                            <div>
-                              <ul>
-                                <li className="mt-4">
-                                  Tamaño del negocio: Evalúa el tamaño de tu
-                                  negocio en términos de ventas, número de
-                                  productos y clientes. Si tienes un negocio
-                                  pequeño con volúmenes de facturación y niveles
-                                  de inventario limitados, es posible que un
-                                  plan básico sea suficiente. Para negocios más
-                                  grandes con un alto volumen de transacciones y
-                                  un inventario extenso, es posible que un plan
-                                  más completo y escalable sea la mejor opción.
-                                </li>
-                                <li className="mt-4">
-                                  Funcionalidades requeridas: Revisa las
-                                  funcionalidades que necesitas para tu negocio.
-                                  Cada plan de ProVenta ofrece diferentes
-                                  características y capacidades. Considera si
-                                  necesitas características adicionales como
-                                  control de gastos, reportes detallados,
-                                  integraciones con otros sistemas, entre otros.
-                                  Evalúa qué funcionalidades son esenciales para
-                                  tu negocio y busca un plan que las incluya.
-                                </li>
-                              </ul>
-                            </div>
-                          </p>
-                          <p>
-                            Para ayudarte a elegir el plan adecuado, ProVenta
-                            proporciona descripciones detalladas de cada plan en
-                            nuestro sitio web. Puedes comparar las
-                            características y capacidades de cada plan y tomar
-                            una decisión informada en función de tus necesidades
-                            comerciales.
-                          </p>
-                          <p>
-                            Recuerda que si tienes dificultades para elegir el
-                            plan adecuado, nuestro equipo de atención al cliente
-                            está disponible para responder tus preguntas y
-                            brindarte asesoramiento personalizado. Estaremos
-                            encantados de ayudarte a encontrar la mejor opción
-                            para tu negocio.
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="accordion-item border-0 rounded-3 shadow-sm mb-3">
-                      <h2 className="accordion-header" id="q2-heading">
-                        <button
-                          className="accordion-button shadow-none rounded-3 collapsed"
-                          type="button"
-                          data-bs-toggle="collapse"
-                          data-bs-target="#q2"
-                          aria-expanded="false"
-                          aria-controls="q2"
-                        >
-                          ¿Existen compromisos a largo plazo o tarifas de
-                          cancelación?
-                        </button>
-                      </h2>
-                      <div
-                        id="q2"
-                        className="accordion-collapse collapse"
-                        aria-labelledby="q2-heading"
-                        data-bs-parent="#faq"
-                      >
-                        <div className="accordion-body pt-0">
-                          <p>
-                            No hay compromisos a largo plazo ni pagos por
-                            cancelación
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="accordion-item border-0 rounded-3 shadow-sm mb-3">
-                      <h2 className="accordion-header" id="q3-heading">
-                        <button
-                          className="accordion-button shadow-none rounded-3 collapsed"
-                          type="button"
-                          data-bs-toggle="collapse"
-                          data-bs-target="#q3"
-                          aria-expanded="false"
-                          aria-controls="q3"
-                        >
-                          ¿Cómo cancelo mi suscripción?
-                        </button>
-                      </h2>
-                      <div
-                        id="q3"
-                        className="accordion-collapse collapse"
-                        aria-labelledby="q3-heading"
-                        data-bs-parent="#faq"
-                      >
-                        <div className="accordion-body pt-0">
-                          <p>
-                            Cancelar tu suscripción mensual en ProVenta es un
-                            proceso sencillo. Sigue estos pasos:
-                          </p>
-                          <p className="mb-0">
-                            <div>
-                              <ol>
-                                <li className="mt-1">
-                                  Inicia sesión en tu cuenta de ProVenta
-                                  utilizando tus credenciales de acceso.
-                                </li>
-                                <li className="mt-1">
-                                  Una vez que hayas iniciado sesión, busca la
-                                  sección de "Configuración" o "Cuenta" en el
-                                  menú principal. Puede variar según la interfaz
-                                  de usuario de ProVenta.
-                                </li>
-                                <li className="mt-1">
-                                  Dentro de la sección de configuración o
-                                  cuenta, busca la opción de "Suscripción" o
-                                  "Facturación". Haz clic en esa opción para
-                                  acceder a los detalles de tu suscripción
-                                  actual.
-                                </li>
-                                <li className="mt-1">
-                                  Dentro de los detalles de la suscripción,
-                                  deberías encontrar la opción para cancelar la
-                                  suscripción, "Cancelar suscripción" o algo
-                                  similar. Haz clic en esa opción.
-                                </li>
-                              </ol>
-                            </div>
-                          </p>
-                          <p>
-                            Es importante tener en cuenta que al cancelar tu
-                            suscripción mensual, perderás el acceso a las
-                            funcionalidades y características de ProVenta una
-                            vez finalizado el período de facturación actual.
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="accordion-item border-0 rounded-3 shadow-sm mb-3">
-                      <h2 className="accordion-header" id="q4-heading">
-                        <button
-                          className="accordion-button shadow-none rounded-3 collapsed"
-                          type="button"
-                          data-bs-toggle="collapse"
-                          data-bs-target="#q4"
-                          aria-expanded="false"
-                          aria-controls="q4"
-                        >
-                          ¿Qué tipo de entrenamiento o soporte recibo?
-                        </button>
-                      </h2>
-                      <div
-                        id="q4"
-                        className="accordion-collapse collapse"
-                        aria-labelledby="q4-heading"
-                        data-bs-parent="#faq"
-                      >
-                        <div className="accordion-body pt-0">
-                          <p>
-                            Nuestro objetivo es brindarte el soporte necesario
-                            para garantizar tu éxito. Si tienes necesidades
-                            específicas de entrenamiento o requieres un nivel
-                            más personalizado de soporte estaremos ahí para ti.
-                          </p>
-                          <p className="mb-0">
-                            Recuerda que estamos comprometidos a ayudarte en
-                            cada paso.
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-          <section className="d-none position-relative dark-mode bg-dark py-5 my-md-2 my-lg-4 my-xl-0">
-            <div className="row justify-content-center pt-1 pb-1 mb-2 mb-md-3 mb-lg-4">
-              <div className="col-lg-8 col-md-9 text-center my-3">
-                <h2 className="h1 mb-md-4 mb-3 pb-lg-3 pb-2 text-center">
-                  Modelos de facturas y estados de cuenta profesionales
-                </h2>
-                <p className="fs-lg text-muted mb-0">
-                  Facturas, cotizaciones, conduces y estados de cuenta listos
-                  para imprimir, enviar por correo o compartir por WhatsApp.
-                  Diseños modernos que se adaptan a cualquier tipo de negocio,
-                  con soporte para imágenes en productos firma digital y sellos.
-                </p>
-              </div>
-            </div>
-            <InvoiceSlider />
-          </section>
-          <section className="d-none container py-5 my-md-2 my-lg-4 my-xl-5">
-            <div className="row justify-content-center pt-1 pb-1 mb-2 mb-md-3 mb-lg-4">
-              <div className="col-lg-8 col-md-9 text-center">
-                <h2 className="h1 mb-4">
-                  Visitamos tu negocio y te dejamos todo listo
-                </h2>
-                <p className="fs-lg text-muted mb-0">
-                  Olvídate de complicaciones. Nos encargamos de configurar
-                  ProVenta en tu negocio, para que puedas empezar a facturar sin
-                  esfuerzo.
-                </p>
-              </div>
-            </div>
-            <div className="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4 pb-lg-2 pb-xl-3">
-              <div className="col">
-                <div className="card card-hover border-0 bg-transparent h-100">
-                  <div className="position-relative">
-                    <a
-                      href="https://proventa.do"
-                      target="_blank"
-                      className="text-decoration-none"
-                      rel="noreferrer"
-                    >
-                      <img
-                        src="/assets/img/market/tienda-en-linea.jpg"
-                        className="rounded-3 w-100"
-                        alt="tu tienda en línea"
-                        style={{ height: "250px", objectFit: "cover" }}
-                      />
-                    </a>
-                    <div className="card-img-overlay d-flex flex-column align-items-center justify-content-center rounded-3">
-                      <span className="position-absolute top-0 start-0 w-100 h-100 bg-primary opacity-35 rounded-3"></span>
-                      <div className="position-relative d-flex zindex-2"></div>
-                    </div>
-                  </div>
-                  <div className="card-body text-center p-3">
-                    <h3 className="fs-lg fw-semibold pt-1 mb-2">
-                      <a
-                        href="https://proventa.do"
-                        target="_blank"
-                        className="text-decoration-none"
-                        rel="noreferrer"
-                      >
-                        Tienda en Linea
-                      </a>
-                    </h3>
-                    <p className="fs-sm mb-0">
-                      Instalamos y configuramos el sistema en tu negocio,
-                      incluyendo la integración con tu{" "}
-                      <a
-                        href="https://proventa.do"
-                        target="_blank"
-                        className="text-decoration-none"
-                        rel="noreferrer"
-                      >
-                        tienda en línea.
-                      </a>
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="col">
-                <div className="card card-hover border-0 bg-transparent h-100">
-                  <div className="position-relative">
-                    <img
-                      src="/assets/img/market/cargamos-tu-inventario.jpg"
-                      className="rounded-3 w-100"
-                      alt="Cargamos tu inventario"
-                      style={{ height: "250px", objectFit: "cover" }}
-                    />
-                    <div className="card-img-overlay d-flex flex-column align-items-center justify-content-center rounded-3">
-                      <span className="position-absolute top-0 start-0 w-100 h-100 bg-primary opacity-35 rounded-3"></span>
-                      <div className="position-relative d-flex zindex-2"></div>
-                    </div>
-                  </div>
-                  <div className="card-body text-center p-3">
-                    <h3 className="fs-lg fw-semibold pt-1 mb-2">Inventario</h3>
-                    <p className="fs-sm mb-0">
-                      Cargamos tu inventario inicial de forma rápida y
-                      eficiente. Puedes importar tus productos fácilmente desde
-                      un archivo Excel o ingresarlos manualmente.
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="col">
-                <div className="card card-hover border-0 bg-transparent h-100">
-                  <div className="position-relative">
-                    <img
-                      src="assets/img/market/entrenamos-a-tu-personal.jpg"
-                      className="rounded-3 w-100"
-                      alt="Entrenamos a tu personal"
-                      style={{ height: "250px", objectFit: "cover" }}
-                    />
-                    <div className="card-img-overlay d-flex flex-column align-items-center justify-content-center rounded-3">
-                      <span className="position-absolute top-0 start-0 w-100 h-100 bg-primary opacity-35 rounded-3"></span>
-                      <div className="position-relative d-flex zindex-2"></div>
-                    </div>
-                  </div>
-                  <div className="card-body text-center p-3">
-                    <h3 className="fs-lg fw-semibold pt-1 mb-2">
-                      Capacitación
-                    </h3>
-                    <p className="fs-sm mb-0">
-                      Brindamos una capacitación rápida y práctica para ti y tu
-                      equipo, asegurándonos de que todos sepan cómo usar el
-                      sistema de manera eficiente.
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="col">
-                <div className="card card-hover border-0 bg-transparent h-100">
-                  <div className="position-relative">
-                    <img
-                      src="assets/img/market/asesoria-en-facturación-POS-y-comprobantes-fiscales.jpg"
-                      className="rounded-3 w-100"
-                      alt="asesoría"
-                      style={{ height: "250px", objectFit: "cover" }}
-                    />
-                    <div className="card-img-overlay d-flex flex-column align-items-center justify-content-center rounded-3">
-                      <span className="position-absolute top-0 start-0 w-100 h-100 bg-primary opacity-35 rounded-3"></span>
-                      <div className="position-relative d-flex zindex-2"></div>
-                    </div>
-                  </div>
-                  <div className="card-body text-center p-3">
-                    <h3 className="fs-lg fw-semibold pt-1 mb-2">Asesoría</h3>
-                    <p className="fs-sm mb-0">
-                      Te asesoramos en todo lo relacionado con facturación, uso
-                      del POS y configuración de comprobantes fiscales (NCF) según las normativas.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
           <section className="bg-secondary pt-lg-4 pt-xl-5 overflow-hidden">
             <div className="container pt-5">
               <div className="row pt-2 pt-sm-3 pt-md-4">
@@ -1573,10 +743,11 @@ function Index() {
                     rel="noreferrer"
                   >
                     <img
-                      src="assets/img/market/pistola-codigos-barras.png"
+                      src="/assets/img/market/pistola-codigos-barras.png"
                       width="618"
                       className="rellax d-block mx-auto mb-10"
-                      alt=""
+                      alt="Pistola de códigos de barras portátil USB para punto de venta ProVenta"
+                      loading="lazy"
                     />
                   </a>
                   <div
@@ -1599,9 +770,34 @@ function Index() {
               </div>
             </div>
           </section>
+
           <section className="container py-5" id="todos-nuestros-modulos" aria-labelledby="all-modules-title">
             <h2 className="h3 mb-4" id="all-modules-title">Todos nuestros módulos</h2>
             <div className="row g-4">
+              <div className="col-md-6 col-lg-3">
+                <h3 className="h5 mb-2">
+                  <Link to="/funcionalidades/inventario/">Inventario y Facturación <i className="bx bx-right-arrow-alt" aria-hidden="true"></i></Link>
+                </h3>
+                <p className="text-muted mb-0">Existencias, kardex, costos, variantes, combos y rentabilidad.</p>
+              </div>
+              <div className="col-md-6 col-lg-3">
+                <h3 className="h5 mb-2">
+                  <Link to="/pos/">Punto de Venta POS <i className="bx bx-right-arrow-alt" aria-hidden="true"></i></Link>
+                </h3>
+                <p className="text-muted mb-0">Cobro rápido, promociones, impresión silenciosa, Azul y CardNet.</p>
+              </div>
+              <div className="col-md-6 col-lg-3">
+                <h3 className="h5 mb-2">
+                  <Link to="/funcionalidades/facturacion-electronica/">Facturación Electrónica <i className="bx bx-right-arrow-alt" aria-hidden="true"></i></Link>
+                </h3>
+                <p className="text-muted mb-0">Emisión y seguimiento de comprobantes e-CF integrados con la DGII.</p>
+              </div>
+              <div className="col-md-6 col-lg-3">
+                <h3 className="h5 mb-2">
+                  <Link to="/funcionalidades/ordenes-de-compra/">Órdenes de Compra <i className="bx bx-right-arrow-alt" aria-hidden="true"></i></Link>
+                </h3>
+                <p className="text-muted mb-0">Compras multimoneda, recepciones parciales y cuentas por pagar.</p>
+              </div>
               <div className="col-md-6 col-lg-3">
                 <h3 className="h5 mb-2">
                   <Link to="/proventa-auto/">ProVenta Auto <i className="bx bx-right-arrow-alt" aria-hidden="true"></i></Link>
@@ -1628,17 +824,13 @@ function Index() {
               </div>
             </div>
           </section>
-        </main >
+        </main>
 
         <Footer />
-      </div >
+      </div>
       <WhatsAppButton />
-    </HelmetProvider >
+    </HelmetProvider>
   );
 }
 
 export default Index;
-
-
-
-

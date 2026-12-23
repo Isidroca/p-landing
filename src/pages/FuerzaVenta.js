@@ -1,7 +1,6 @@
 import "../App.css";
 import "./FuerzaVenta.css";
-import { Helmet } from "react-helmet";
-import { HelmetProvider } from "react-helmet-async";
+import { Helmet, HelmetProvider } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
@@ -40,16 +39,17 @@ function ScreenFrame({ src, alt, className = "" }) {
 
 export default function FuerzaVenta() {
   const helmetContext = {};
-  const schema = { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Fuerza de Ventas con ProVenta", applicationCategory: "BusinessApplication", operatingSystem: "Windows, Android", url: "https://www.proventa.app/fuerza-de-venta/", description: "Sistema para vendedores de campo que conecta pedidos móviles, facturación, comisiones, metas y reportes en República Dominicana.", offers: { "@type": "Offer", category: "Software comercial" } };
+  const schema = { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Fuerza de Ventas con ProVenta", applicationCategory: "BusinessApplication", operatingSystem: "Windows, Android, Web", url: "https://www.proventa.app/fuerza-de-venta/", description: "Supervisa a tu equipo de vendedores, controla ventas realizadas, metas y comisiones desde ProVenta. Mide el rendimiento comercial de tu negocio en RD.", offers: { "@type": "Offer", category: "Software comercial" } };
 
   return <HelmetProvider context={helmetContext}>
     <Helmet>
-      <title>Software para Fuerza de Ventas y Pedidos Móviles | ProVenta</title>
-      <meta name="description" content="Tus vendedores toman pedidos desde el celular y ProVenta conecta facturación, comisiones, metas y reportes para distribuidoras y surtidoras en República Dominicana." />
+      <title>Gestión de Fuerza de Ventas y Vendedores en RD | ProVenta</title>
+      <meta name="description" content="Supervisa a tu equipo de vendedores, controla ventas realizadas, metas y comisiones desde ProVenta. Mide el rendimiento comercial de tu negocio en RD." />
+      <meta name="keywords" content="gestión de fuerza de ventas, control de vendedores RD, supervisión de ventas, comisiones y metas de vendedores, rendimiento comercial, software para distribuidoras" />
       <link rel="canonical" href="https://www.proventa.app/fuerza-de-venta/" />
       <meta property="og:type" content="website" /><meta property="og:locale" content="es_DO" />
-      <meta property="og:title" content="Fuerza de Ventas con ProVenta" />
-      <meta property="og:description" content="Tu equipo vende. ProVenta conecta pedidos, despacho, facturas, comisiones, metas y reportes." />
+      <meta property="og:title" content="Gestión de Fuerza de Ventas y Vendedores en RD | ProVenta" />
+      <meta property="og:description" content="Supervisa a tu equipo de vendedores, controla ventas realizadas, metas y comisiones desde ProVenta." />
       <meta property="og:url" content="https://www.proventa.app/fuerza-de-venta/" />
       <meta property="og:image" content="https://www.proventa.app/assets/img/fuerza-venta/dashboard-fuerza-venta.png" />
       <meta name="twitter:card" content="summary_large_image" />
@@ -62,12 +62,12 @@ export default function FuerzaVenta() {
         <div className="fv-orb fv-orb-a"></div><div className="fv-orb fv-orb-b"></div>
         <div className="container position-relative"><div className="row align-items-center g-5">
           <div className="col-lg-6">
-            <span className="fv-kicker"><i className="bx bx-check-circle"></i> Incluida con ProVenta</span>
-            <h1>Fuerza de Ventas <span>con ProVenta</span></h1>
-            <p className="fv-hero-line">Tu equipo vende. <strong>ProVenta conecta todo lo demás.</strong></p>
-            <p className="fv-hero-copy">Tus vendedores toman pedidos desde el móvil; tú controlas sus metas, conviertes pedidos en facturas, calculas comisiones y analizas sus resultados.</p>
-            <div className="fv-actions"><a className="btn btn-primary btn-lg" href={demoUrl} target="_blank" rel="noreferrer"><i className="bx bxl-whatsapp"></i> Solicitar una demostración</a><Link className="btn btn-outline-light btn-lg" to="/android/">Conocer ProVenta Móvil</Link></div>
-            <div className="fv-proof"><span><i className="bx bxl-android"></i> Android</span><span><i className="bx bx-buildings"></i> Operación conectada</span><span><i className="bx bx-map"></i> Hecho en RD</span></div>
+            <span className="fv-kicker"><i className="bx bx-group"></i> Gestión de equipos comerciales · Incluida con ProVenta</span>
+            <h1>Gestión de fuerza de ventas y <span>supervisión de vendedores</span></h1>
+            <p className="fv-hero-line">Supervisa cada venta realizada. <strong>Controla metas, comisiones y rendimiento comercial.</strong></p>
+            <p className="fv-hero-copy">Administra a tu equipo comercial desde un solo panel: recibe los pedidos de tus vendedores, convierte a factura en oficina, calcula comisiones y consulta cuánto vendió cada integrante frente a su meta.</p>
+            <div className="fv-actions"><a className="btn btn-primary btn-lg" href={demoUrl} target="_blank" rel="noreferrer"><i className="bx bxl-whatsapp"></i> Solicitar una demostración</a><Link className="btn btn-outline-light btn-lg" to="/android/">App Android individual</Link></div>
+            <div className="fv-proof"><span><i className="bx bx-target-lock"></i> Metas y comisiones</span><span><i className="bx bx-bar-chart-alt-2"></i> Rendimiento comercial</span><span><i className="bx bx-map"></i> Hecho en RD</span></div>
           </div>
           <div className="col-lg-6"><div className="fv-hero-product"><ScreenFrame src="/assets/img/fuerza-venta/dashboard-fuerza-venta.png" alt="Dashboard real de Fuerza de Ventas de ProVenta con ventas, metas y comisiones" /><div className="fv-live-card"><i className="bx bx-radio-circle-marked"></i><span>OPERACIÓN EN VIVO<strong>95% de la meta</strong></span></div></div></div>
         </div></div>
@@ -107,7 +107,7 @@ export default function FuerzaVenta() {
         <div className="fv-business-grid">{businessTypes.map(([icon,title,text])=><article key={title}><i className={`bx ${icon}`}></i><div><h3>{title}</h3><p>{text}</p></div></article>)}</div>
       </div></section>
 
-      <section className="fv-final"><div className="container"><div className="fv-final-shell"><span>FUERZA DE VENTAS INCLUIDA CON PROVENTA</span><h2>¿Tienes vendedores tomando pedidos en la calle?</h2><p>Conecta tu equipo comercial con clientes, productos, pedidos, facturación, comisiones y metas desde ProVenta.</p><div className="fv-actions justify-content-center"><a className="btn btn-primary btn-lg" href={demoUrl} target="_blank" rel="noreferrer"><i className="bx bxl-whatsapp"></i> Solicitar una demostración</a><Link className="btn btn-outline-light btn-lg" to="/android/">Ver ProVenta Móvil</Link></div></div></div></section>
+      <section className="fv-final"><div className="container"><div className="fv-final-shell"><span>FUERZA DE VENTAS · GESTIÓN DE EQUIPOS</span><h2>¿Necesitas supervisar un equipo de vendedores en la calle?</h2><p>Controla vendedores, ventas realizadas, comisiones, metas y rendimiento comercial desde ProVenta. Si solo necesitas facturar de forma individual desde tu celular, conoce nuestra app para Android.</p><div className="fv-actions justify-content-center"><a className="btn btn-primary btn-lg" href={demoUrl} target="_blank" rel="noreferrer"><i className="bx bxl-whatsapp"></i> Solicitar una demostración</a><Link className="btn btn-outline-light btn-lg" to="/android/">Ver App Android individual</Link></div></div></div></section>
       <Footer />
       <ShareButton />
     </main></div>

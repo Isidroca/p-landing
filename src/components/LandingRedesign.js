@@ -19,10 +19,10 @@ const billingModes = [
 const sectors = [
   ["bx-store", "Supermercados y colmados", "Código de barras", "Cierre por cajero", "Teclas rápidas"],
   ["bx-wrench", "Ferreterías", "Venta por unidad o medida", "Cotizaciones", "Costos por sucursal"],
+  ["bx-plus-medical", "Farmacias", "Código de barras", "Stock mínimo", "Control de costos"],
   ["bx-car", "Talleres y repuestos", "Recepción de vehículos", "Productos con fotos", "Historial y factura"],
-  ["bx-book-open", "Librerías y papelerías", "Catálogo amplio", "Stock mínimo", "Ventas rápidas"],
   ["bx-cut", "Salones y barberías", "Productos y servicios", "Comisiones", "Clientes y créditos"],
-  ["bx-buildings", "Tiendas y distribuidores", "Pedidos y cotizaciones", "Multimoneda", "Cuentas por cobrar"],
+  ["bx-buildings", "Tiendas, librerías y distribuidores", "Pedidos y cotizaciones", "Multimoneda", "Cuentas por cobrar"],
 ];
 
 function LandingRedesign() {
@@ -97,14 +97,14 @@ function LandingRedesign() {
       </section>
 
       <section className="pv-section pv-fiscal">
-        <div className="container"><div className="pv-fiscal-shell"><div className="row align-items-center g-5"><div className="col-lg-6"><span className="pv-eyebrow">FACTURACIÓN ELECTRÓNICA</span><h2>Facturación electrónica integrada con la DGII</h2><p className="lead">Emite comprobantes fiscales electrónicos sin cambiar tu flujo de trabajo, desde el POS o la facturación estándar.</p><div className="pv-checks">{["Emisión y seguimiento de e-CF", "Código QR requerido", "NCF tradicionales y electrónicos", "Disponible para suscriptores activos"].map(x => <span key={x}><i className="bx bx-check-circle"></i>{x}</span>)}</div><Link to="/funcionalidades/facturacion-electronica" className="btn btn-light mt-4">Conocer facturación electrónica <i className="bx bx-right-arrow-alt ms-2"></i></Link></div><div className="col-lg-6"><div className="pv-fiscal-visual"><div className="pv-receipt-head"><i className="bx bx-receipt"></i><b>DGII</b></div><small>COMPROBANTE FISCAL ELECTRÓNICO</small><strong>e-CF recibido correctamente</strong><div className="pv-receipt-lines"><span></span><span></span><span></span></div><div className="pv-status"><i className="bx bx-check"></i> Validado y conectado a ProVenta</div></div></div></div></div></div>
+        <div className="container"><div className="pv-fiscal-shell"><div className="row align-items-center g-5"><div className="col-lg-6"><span className="pv-eyebrow">FACTURACIÓN ELECTRÓNICA</span><h2>Facturación electrónica integrada con la DGII</h2><p className="lead">Emite comprobantes fiscales electrónicos sin cambiar tu flujo de trabajo, desde el POS o la facturación estándar.</p><div className="pv-checks">{["Emisión y seguimiento de e-CF", "Código QR requerido", "NCF tradicionales y electrónicos", "Disponible para suscriptores activos"].map(x => <span key={x}><i className="bx bx-check-circle"></i>{x}</span>)}</div><Link to="/funcionalidades/facturacion-electronica/" className="btn btn-light mt-4">Conocer facturación electrónica <i className="bx bx-right-arrow-alt ms-2"></i></Link></div><div className="col-lg-6"><div className="pv-fiscal-visual"><div className="pv-receipt-head"><i className="bx bx-receipt"></i><b>DGII</b></div><small>COMPROBANTE FISCAL ELECTRÓNICO</small><strong>e-CF recibido correctamente</strong><div className="pv-receipt-lines"><span></span><span></span><span></span></div><div className="pv-status"><i className="bx bx-check"></i> Validado y conectado a ProVenta</div></div></div></div></div></div>
       </section>
 
       <section className="pv-section pv-auto-detail">
         <div className="container"><div className="row align-items-center g-5"><div className="col-lg-6"><div className="pv-auto-visual"><img loading="lazy" width="640" height="480" src="/assets/img/autopartes_pos_high.png" alt="Sistema para talleres ProVenta Auto" /><div className="pv-auto-badge"><i className="bx bx-car"></i><span><small>VEHÍCULO RECIBIDO</small><strong>Historial actualizado</strong></span></div></div></div><div className="col-lg-6"><span className="pv-eyebrow">GESTIÓN PARA TALLERES</span><h2>ProVenta Auto: la historia clínica de cada vehículo</h2><p>Recibe vehículos desde el móvil, registra fotografías, servicios y seguimiento del trabajo realizado. Todo conectado con clientes, inventario y facturación.</p><div className="pv-tags">{["Placa y VIN", "Fotografías", "Órdenes de trabajo", "Diagnóstico", "Piezas y mano de obra", "Historial de servicios"].map(x => <span key={x}><i className="bx bx-check"></i>{x}</span>)}</div><Link to="/proventa-auto/" className="btn btn-outline-primary mt-4">Conocer ProVenta Auto <i className="bx bx-right-arrow-alt ms-2"></i></Link></div></div></div>
       </section>
 
-      <section className="pv-section pv-sectors">
+      <section className="pv-section pv-sectors" id="sectores">
         <div className="container"><div className="pv-heading"><span className="pv-eyebrow">SE ADAPTA A TU SECTOR</span><h2>ProVenta se adapta a tu negocio, no al revés</h2><p>Utiliza las herramientas que necesita tu operación sin complicar el trabajo diario de tu equipo.</p></div><div className="row g-4">{sectors.map(([icon, title, ...items], index) => <div className="col-md-6 col-lg-4" key={title}><article><div className="pv-sector-top"><i className={`bx ${icon}`}></i><span>0{index + 1}</span></div><h3>{title}</h3><ul>{items.map(x => <li key={x}><i className="bx bx-check"></i>{x}</li>)}</ul></article></div>)}</div></div>
       </section>
 

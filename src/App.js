@@ -13,6 +13,7 @@ import BlogPost from "./pages/BlogPost";
 import Register from "./pages/Register";
 import FacturacionElectronica from "./pages/FacturacionElectronica";
 import OrdenesCompra from "./pages/OrdenesCompra";
+import Inventario from "./pages/Inventario";
 import ProventaAuto from "./pages/ProventaAuto";
 import FuerzaVenta from "./pages/FuerzaVenta";
 import ProventaReparaciones from "./pages/ProventaReparaciones";
@@ -42,6 +43,7 @@ function App() {
           <Route path="/privacidad-meta" element={<PrivacyMeta />} />
           <Route path="/funcionalidades/facturacion-electronica" element={<FacturacionElectronica />} />
           <Route path="/funcionalidades/ordenes-de-compra" element={<OrdenesCompra />} />
+          <Route path="/funcionalidades/inventario" element={<Inventario />} />
           <Route path="/proventa-auto" element={<ProventaAuto />} />
           <Route path="/fuerza-de-venta" element={<FuerzaVenta />} />
           <Route path="/proventa-reparaciones" element={<ProventaReparaciones />} />
