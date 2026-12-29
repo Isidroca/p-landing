@@ -1,5 +1,44 @@
 export const posts = [
   {
+    slug: "importancia-separar-finanzas-personales-negocio-rd",
+    title: "Por qué debes separar tus finanzas personales del negocio en RD",
+    metaTitle: "Finanzas claras: Separa tu dinero y el del negocio en RD",
+    metaDescription: "Aprende por qué mezclar tus cuentas afecta tu rentabilidad en RD. Descubre cómo ProVenta te ayuda a organizar tu dinero hoy mismo.",
+    keywords: ["finanzas personales y del negocio","separar dinero negocio rd","control financiero pymes republica dominicana","sistema pos proventa"],
+    excerpt: "Mezclar los gastos de la casa con los de tu colmado o tienda es un error común en RD. Te explicamos por qué debes separarlos y cómo lograrlo con orden.",
+    date: "25 de diciembre, 2026",
+    category: "Finanzas",
+    image: "/assets/img/blog/01.jpg",
+    schemaJsonLd: {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://www.proventa.app/blog/importancia-separar-finanzas-personales-negocio-rd/"
+      },
+      "headline": "Por qué debes separar tus finanzas personales del negocio en RD",
+      "description": "Aprende por qué mezclar tus cuentas afecta tu rentabilidad en RD. Descubre cómo ProVenta te ayuda a organizar tu dinero hoy mismo.",
+      "image": [
+            "https://www.proventa.app/assets/img/blog/01.jpg"
+      ],
+      "datePublished": "2026-12-25",
+      "author": {
+            "@type": "Organization",
+            "name": "Equipo ProVenta",
+            "url": "https://www.proventa.app"
+      },
+      "publisher": {
+            "@type": "Organization",
+            "name": "ProVenta",
+            "logo": {
+                  "@type": "ImageObject",
+                  "url": "https://www.proventa.app/assets/img/logo-bg-black.png"
+            }
+      }
+},
+    content: `<p>Uno de los errores más comunes que cometen los emprendedores y dueños de pequeños negocios en República Dominicana es utilizar la misma caja o cuenta bancaria tanto para pagar el colmado, la clínica de los muchachos, como para comprar la mercancía de la tienda. Al final del mes, la gran pregunta es: ¿dónde están los chelitos que vendimos? Si te identificas con esto, no te preocupes, es una situación muy común, pero que frena el crecimiento de cualquier PYME.</p><p>Cuando mezclas el dinero personal con el capital de trabajo, ocurre una ilusión óptica financiera. Crees que la caja está llena y que hay dinero de sobra, pero en realidad estás gastando los fondos que pertenecen a los suplidores o al pago de impuestos. Esto genera un descontrol que, tarde o temprano, obliga al negocio a endeudarse para poder sobrevivir. Para evitar este dolor de cabeza, el primer paso fundamental es establecer límites claros en el manejo del efectivo.</p><h3>Asignarte un sueldo fijo como dueño</h3><p>La regla de oro para poner orden en la casa es entender que tú eres el primer empleado de tu negocio. Muchas veces, los comerciantes sacan dinero de la caja registradora cada vez que lo necesitan sin llevar ningún registro. Lo ideal es definir un salario fijo mensual acorde a la realidad de tu emprendimiento y respetarlo religiosamente. Así, sabrás exactamente cuánto cuesta operar tu negocio y podrás planificar tus gastos personales sin descuidar el capital que necesita la empresa para seguir funcionando.</p><h3>El impacto en el inventario y las compras</h3><p>Cuando el dinero del negocio se usa para resolver emergencias personales, el inventario comienza a sufrir. De repente, notas que te faltan los productos que más se venden porque el efectivo destinado para reponerlos se fue en otra cosa. Aquí es donde contar con herramientas tecnológicas se vuelve indispensable. Un sistema POS como <strong>ProVenta</strong> te permite registrar cada venta al contado o a crédito, dándote una visión transparente del flujo de caja diario para que sepas con exactitud cuánto ingresa y cuánto puedes retirar sin afectar la operación.</p><h3>Beneficios clave de mantener cuentas separadas</h3><ul><li><strong>Claridad absoluta:</strong> Sabrás con precisión si tu negocio realmente está generando ganancias o si solo estás tablas.</li><li><strong>Tranquilidad fiscal:</strong> Facilitas el trabajo a la hora de reportar ingresos y gastos ante la DGII, evitando confusiones innecesarias.</li><li><strong>Acceso a financiamiento:</strong> Los bancos en República Dominicana valoran positivamente que las empresas tengan sus cuentas claras y demuestren orden financiero.</li><li><strong>Crecimiento sostenible:</strong> Podrás reinvertir las ganancias reales en expandir tu local o adquirir nuevos equipos.</li></ul><h3>Cómo empezar el cambio hoy mismo</h3><p>Ordenar tus finanzas no requiere que seas un contador experto, sino tener disciplina y las herramientas correctas. Abre una cuenta bancaria exclusiva para las operaciones de tu negocio y acostúmbrate a registrar cada movimiento. Utilizar un software punto de venta como <strong>ProVenta</strong> para Windows y Android te facilitará la vida, ya que automatiza el control de tus ventas, te muestra reportes claros y te ayuda a mantener el inventario al día sin enredos.</p><p>Recuerda que tu negocio es una fuente de ingresos que merece ser cuidada y respetada. Al separar tus finanzas personales de las comerciales, no solo ganas paz mental, sino que aseguras la sostenibilidad y el éxito a largo plazo de tu empresa en el mercado dominicano. ¡Empieza hoy a separar las cuentas y nota la diferencia en tu rentabilidad!</p>`
+  },
+  {
     slug: "como-aplicar-descuentos-y-promociones-en-caja-sin-descuadrar-el-inventario",
     title: "Cómo aplicar descuentos y promociones en caja sin descuadrar el inventario",
     metaTitle: "Descuentos en caja sin descuadrar inventario | ProVenta",
