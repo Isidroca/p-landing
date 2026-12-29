@@ -1,5 +1,44 @@
 export const posts = [
   {
+    slug: "obligaciones-laborales-tss-contratar-empleados-rd",
+    title: "Obligaciones laborales y TSS: lo que debes saber antes de contratar en RD",
+    metaTitle: "Obligaciones Laborales y TSS en RD | ProVenta",
+    metaDescription: "Conoce los costos reales de la TSS, cesantía y salario de Navidad en RD antes de contratar. Evita multas y organiza tu nómina hoy con ProVenta.",
+    keywords: ["obligaciones laborales RD","TSS Republica Dominicana","contratar empleados RD","costo laboral pymes"],
+    excerpt: "Contratar a tu primer colaborador en República Dominicana implica más que pagar un sueldo: descubre los costos de TSS, derechos laborales y cómo proteger la rentabilidad de tu negocio.",
+    date: "29 de diciembre, 2026",
+    category: "En RD",
+    image: "/assets/img/blog/02.jpg",
+    schemaJsonLd: {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://www.proventa.app/blog/obligaciones-laborales-tss-contratar-empleados-rd/"
+      },
+      "headline": "Obligaciones laborales y TSS: lo que debes saber antes de contratar en RD",
+      "description": "Conoce los costos reales de la TSS, cesantía y salario de Navidad en RD antes de contratar. Evita multas y organiza tu nómina hoy con ProVenta.",
+      "image": [
+            "https://www.proventa.app/assets/img/blog/02.jpg"
+      ],
+      "datePublished": "2026-12-29",
+      "author": {
+            "@type": "Organization",
+            "name": "Equipo ProVenta",
+            "url": "https://www.proventa.app"
+      },
+      "publisher": {
+            "@type": "Organization",
+            "name": "ProVenta",
+            "logo": {
+                  "@type": "ImageObject",
+                  "url": "https://www.proventa.app/assets/img/logo-bg-black.png"
+            }
+      }
+},
+    content: `<p>Dar el salto de atender tu negocio solo a contratar a tu primer colaborador es uno de los momentos más emocionantes para cualquier emprendedor dominicano. Significa que tus ventas están creciendo y que necesitas manos adicionales para despachar clientes, organizar anaqueles o gestionar el cobro en caja. Sin embargo, en República Dominicana, contratar personal a la ligera o de manera informal puede transformarse en un dolor de cabeza costoso si no conoces el Código de Trabajo y tus responsabilidades ante la Tesorería de la Seguridad Social (TSS).</p><p>Muchos comerciantes caen en el error de pensar que pagar un sueldo fijo quincenal o semanal es suficiente. La realidad es que todo empleado formal conlleva cargas patronales y provisiones que debes presupuestar para no comprometer la salud financiera de tu comercio.</p><h3>El costo real de un empleado: Más allá del salario nominal</h3><p>Cuando acuerdas pagar, por ejemplo, RD$20,000 mensuales a un cajero o dependiente de tienda, ese no es el costo final para tu empresa. Como empleador en RD, debes contemplar entre un 25% y un 35% adicional sobre el sueldo bruto para cubrir las prestaciones de ley y las cargas sociales:</p><ul><li><strong>Aportes patronales a la TSS:</strong> La empresa debe aportar mensualmente a la seguridad social un porcentaje sobre el salario cotizable del empleado, que incluye Seguro Familiar de Salud (SFS: 7.09%), Administradora de Fondos de Pensiones (AFP: 7.10%) y el Seguro de Riesgos Laborales (ARL: entre 1.10% y 1.30%, según el nivel de riesgo de tu actividad). En total, el aporte de tu bolsillo ronda el 15.3% mensual.</li><li><strong>Salario de Navidad (Regalía Pascual):</strong> Por ley, cada diciembre debes pagar la duodécima parte de todo lo ganado por el trabajador durante el año calendario. Lo ideal es provisionar un 8.33% del salario cada mes para que diciembre no te agarre desprevenido.</li><li><strong>Vacaciones pagadas:</strong> Tras un año ininterrumpido de labores, el empleado adquiere el derecho a 14 días laborables de descanso con disfrute de sueldo (y a partir del quinto año, 18 días).</li><li><strong>Preaviso y cesantía:</strong> Aunque solo se liquidan si decides desvincular al trabajador sin justa causa (desahucio), una empresa prevenida siempre mantiene un fondo de reserva para contingencias laborales.</li></ul><h3>El registro obligatorio en TSS y Ministerio de Trabajo</h3><p>Pensar que puedes "probar" a un empleado durante meses sin reportarlo es una apuesta arriesgada. Si un colaborador sufre un accidente en tu local comercial o camino al trabajo y no está inscrito en el Seguro de Riesgos Laborales (ARL), la empresa asume la totalidad de los gastos médicos y las indemnizaciones correspondientes.</p><p>Para operar en orden desde el primer día, debes cumplir con dos plataformas fundamentales:</p><ul><li><strong>Registro en la TSS (SUIR):</strong> Todo trabajador debe ser dado de alta en el Sistema Único de Información y Recaudo (SUIR) tan pronto inicia su jornada laboral. A través de este portal mensual se generan las facturas de pago de la seguridad social tanto de la porción retenida al empleado como del aporte patronal.</li><li><strong>Planillas del Ministerio de Trabajo (DGT-3 y DGT-4):</strong> Debes reportar el personal fijo en el formulario DGT-3 anualmente y los cambios de personal (altas o bajas) en el DGT-4 dentro de los plazos establecidos por ley.</li></ul><h3>Periodo de prueba y formalización del contrato</h3><p>El Código de Trabajo dominicano estipula que los primeros tres meses de relación laboral se consideran periodo de prueba. Durante este lapso, cualquiera de las dos partes puede dar por terminado el contrato sin tener que pagar preaviso ni cesantía. Sin embargo, el periodo de prueba no exonera al negocio de pagar los días trabajados, la proporción del salario de Navidad ni la cobertura de la seguridad social ante la TSS durante ese tiempo.</p><p>Tener un contrato de trabajo por escrito donde se especifiquen con claridad el horario, el puesto, las funciones y el sueldo acordado evita malentendidos y protege a ambas partes ante reclamos infundados en el futuro.</p><h3>Control de turnos, comisiones y responsabilidades en caja</h3><p>A medida que tu equipo crece, delegar el manejo del dinero y del inventario se vuelve una necesidad crítica. Para que la relación laboral sea transparente y cordial, las reglas operativas deben ser claras desde el entrenamiento inicial. Si manejas ventas de mostrador, necesitas un sistema que identifique qué colaborador realizó cada transacción y qué cobros ingresaron en su turno.</p><p>Aquí es donde un software de punto de venta como <strong>ProVenta</strong> marca la diferencia para las PyMEs en el país. Con <strong>ProVenta</strong>, puedes crear usuarios individuales con permisos restringidos para cada cajero o vendedor. De esta forma, cada empleado abre y cierra su propio turno con un arqueo de caja exacto, evitando confusiones por sobrantes o faltantes de efectivo. Además, el sistema calcula de forma automática el volumen de ventas por dependiente, lo que simplifica enormemente el cálculo de comisiones transparentes y justas.</p><h3>Presupuesta antes de contratar</h3><p>Antes de publicar una vacante o contratar a un conocido, analiza tus números. Revisa los reportes de ingresos diarios en tu sistema <strong>ProVenta</strong> para asegurarte de que tu negocio genera el margen suficiente para absorber el salario pactado más las cargas sociales. Contratar con orden legal y apoyarte en herramientas que controlen la operación diaria es la mejor garantía para que tu negocio crezca con bases sólidas y sin sorpresas jurídicas en República Dominicana.</p>`
+  },
+  {
     slug: "importancia-separar-finanzas-personales-negocio-rd",
     title: "Por qué debes separar tus finanzas personales del negocio en RD",
     metaTitle: "Finanzas claras: Separa tu dinero y el del negocio en RD",
