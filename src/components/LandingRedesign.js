@@ -64,7 +64,7 @@ function LandingRedesign() {
                 </span>
               </div>
               <div className="pv-image-container position-relative overflow-hidden">
-                <img loading="lazy" width="1079" height="680" src="/assets/img/pantalla_facturacion_claro.png" alt="Pantalla del software de facturación ProVenta" />
+                <img loading="lazy" width="1382" height="932" src="/assets/img/pantalla_facturacion_claro.png" alt="Pantalla del software de facturación ProVenta" />
                 <div className="pv-hover-cta">
                   <span className="btn btn-primary btn-sm rounded-pill shadow-lg d-inline-flex align-items-center px-3 py-2">
                     <i className="bx bx-globe me-2"></i>

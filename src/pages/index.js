@@ -81,7 +81,7 @@ function Index() {
     "/assets/img/facturacion_teclas_rapidas_pos.png",
     "/assets/img/kiosko/kiosko-pos-tablet.png"
   ];
-  const heroImageLabels = ["Panel de facturación", "Punto de venta", "Teclas rápidas", "ProVenta Kiosko"];
+  const heroImageLabels = ["Punto de venta", "Panel de facturación", "Teclas rápidas", "ProVenta Kiosko"];
   const [currentHeroImage, setCurrentHeroImage] = useState(0);
 
   useEffect(() => {
