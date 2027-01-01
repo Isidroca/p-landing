@@ -1,5 +1,44 @@
 export const posts = [
   {
+    slug: "como-configurar-permisos-cajeros-evitar-fraudes-pos",
+    title: "Cómo configurar permisos de cajeros para evitar fraudes en el punto de venta",
+    metaTitle: "Permisos de Cajeros en POS contra Fraudes | ProVenta",
+    metaDescription: "Aprende a configurar permisos de cajeros en tu sistema POS para proteger el dinero de tu negocio y blindar tus ventas. ¡Prueba ProVenta hoy!",
+    keywords: ["permisos cajeros punto de venta","evitar fraudes en caja","seguridad punto de venta rd","control de efectivo negocio","sistema pos republica dominicana"],
+    excerpt: "Descubre cómo blindar tu negocio dominicano configurando roles y permisos estratégicos para cajeros en tu sistema de punto de venta.",
+    date: "18 de marzo, 2025",
+    category: "Cómo lo hago",
+    image: "/assets/img/android/factura_detalle_android.jpeg",
+    schemaJsonLd: {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://www.proventa.app/blog/como-configurar-permisos-cajeros-evitar-fraudes-pos/"
+      },
+      "headline": "Cómo configurar permisos de cajeros para evitar fraudes en el punto de venta",
+      "description": "Aprende a configurar permisos de cajeros en tu sistema POS para proteger el dinero de tu negocio y blindar tus ventas. ¡Prueba ProVenta hoy!",
+      "image": [
+            "https://www.proventa.app/assets/img/android/factura_detalle_android.jpeg"
+      ],
+      "datePublished": "2027-01-01",
+      "author": {
+            "@type": "Organization",
+            "name": "Equipo ProVenta",
+            "url": "https://www.proventa.app"
+      },
+      "publisher": {
+            "@type": "Organization",
+            "name": "ProVenta",
+            "logo": {
+                  "@type": "ImageObject",
+                  "url": "https://www.proventa.app/assets/img/logo-bg-black.png"
+            }
+      }
+},
+    content: `<p>En cualquier comercio dominicano, desde una ferretería en Herrera hasta una boutique en Santiago o un minimarket en La Romana, el punto de venta es el corazón donde late el dinero del negocio. Sin embargo, también es el lugar más vulnerable a fugas de capital si no existe un control adecuado. Dejar el sistema POS abierto con privilegios ilimitados para todos los empleados es una invitación abierta a errores costosos y malas prácticas operativas.</p><p>Asignar permisos restrictivos no significa desconfiar de tu equipo de trabajo; se trata de establecer reglas claras de juego que protejan tanto el patrimonio de tu empresa como la integridad del colaborador honesto. A continuación, te mostramos los pasos clave para estructurar los accesos de tus cajeros de manera eficiente y segura.</p><h3>Identifica las acciones críticas y de alto riesgo</h3><p>Antes de mover configuraciones en tu software, analiza qué operaciones representan una salida directa de mercancía o dinero sin justificación inmediata. Las acciones más sensibles en una caja registradora suelen ser:</p><ul><li><strong>Cancelación de ítems o facturas completas:</strong> Un método habitual de fraude consiste en cobrar en efectivo al cliente, no entregar ticket o cancelar la venta posteriormente y quedarse con el efectivo.</li><li><strong>Aplicación de descuentos manuales:</strong> Otorgar rebajas excesivas a amistades o familiares sin autorización de la gerencia merma tu margen neto.</li><li><strong>Apertura del cajón sin venta:</strong> Abrir la gaveta de dinero fuera de una transacción debe estar estrictamente justificado por cambio inicial o retiro programado.</li><li><strong>Modificación de precios al vuelo:</strong> Ningún cajero debería poder cambiar el precio unitario de un artículo directamente en la pantalla de cobro.</li><li><strong>Reimpresión indiscriminada de recibos:</strong> Facilita entregar duplicados a clientes desprevenidos ocultando ventas no registradas.</li></ul><h3>Crea perfiles basados en roles definidos</h3><p>La mejor práctica de seguridad informática y operativa consiste en otorgar a cada usuario únicamente los permisos estrictamente necesarios para cumplir su labor diaria (principio de mínimo privilegio). En tu negocio, puedes estructurar al menos tres niveles:</p><ul><li><strong>Cajero básico:</strong> Puede buscar productos, escanear códigos de barra, cobrar en distintos métodos de pago (efectivo, tarjeta, transferencia bancaria), aplicar clientes registrados e imprimir la factura oficial.</li><li><strong>Supervisor o Encargado de turno:</strong> Autorizado con clave personal o tarjeta de acceso para autorizar cancelaciones excepcionales, procesar devoluciones validadas y supervisar salidas de caja menores.</li><li><strong>Administrador o Dueño:</strong> Acceso total a reportes financieros, ajustes de inventario, cambio de precios y configuración de usuarios.</li></ul><p>Cuando utilizas un sistema moderno como <strong>ProVenta</strong>, disponible para Windows y Android, esta segmentación es inmediata. Puedes crear usuarios individuales con credenciales únicas para cada cajero, evitando que compartan un mismo usuario genérico de turno.</p><h3>Configura la doble autorización para excepciones</h3><p>Los imprevistos ocurren a diario: un cliente decide a última hora no llevar un producto cuando ya está registrado, o se escanea un artículo por error dos veces. La solución no es bloquear la anulación para siempre, sino condicionarla a una aprobación superior.</p><p>Configura tu punto de venta para que, al solicitar la eliminación de una línea o la cancelación del ticket, la pantalla solicite un PIN o contraseña de supervisor. De esta manera, el cajero debe llamar al encargado, quien verificará físicamente que el producto devuelto permanezca en el mostrador antes de autorizar la anulación en el sistema.</p><h3>Implementa arqueos ciegos al cierre de turno</h3><p>Un error muy común en los negocios locales es permitir que el cajero vea el total esperado en efectivo antes de cuadrar la caja. Si el sistema muestra que debe haber RD$25,400 y en la gaveta hay RD$25,900, el cajero podría retirar el excedente sin que nadie lo note.</p><p>En <strong>ProVenta</strong> puedes aplicar cierres ciegos: el operador simplemente cuenta el dinero físico, billete por billete, e introduce el monto en el sistema. El software se encarga de comparar el reporte del sistema con lo ingresado, revelando si hubo sobrante o faltante únicamente al administrador en el reporte consolidado.</p><h3>Audita los reportes de actividad con regularidad</h3><p>La tecnología es tu mejor aliada cuando revisas las pistas que deja cada transacción. Acostúmbrate a revisar periódicamente los registros de auditoría: cuántas cancelaciones ocurrieron durante la semana, quién las autorizó y a qué horas se realizaron. Si notas que un cajero tiene un volumen de tickets anulados significativamente mayor al promedio de sus compañeros, es momento de investigar.</p><p>Blindar tu mostrador no requiere procesos complejos ni crear un ambiente de tensión laboral. Con las herramientas de control y permisos por usuario que te ofrece <strong>ProVenta</strong>, aseguras cada peso que entra a tu negocio, cuidas tu inventario y mantienes una operación transparente y profesional en todo momento.</p>`
+  },
+  {
     slug: "obligaciones-laborales-tss-contratar-empleados-rd",
     title: "Obligaciones laborales y TSS: lo que debes saber antes de contratar en RD",
     metaTitle: "Obligaciones Laborales y TSS en RD | ProVenta",
